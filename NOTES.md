@@ -1,5 +1,78 @@
 # Notes de développement — DALF Lab
 
+## 📅 Dernière mise à jour : 12/11/2026
+
+---
+
+## 🎯 État actuel du projet
+
+### ✅ Ce qui fonctionne
+- **Arbre du Thème 1** : Manuel (3 cartes A, B, C) + Cahier (11 sections).
+- **95 QCM générés par l'IA** : Grammaire (5), Compréhension orale (5), Compréhension écrite (5), À bâtons rompus (10), Quiz de révision (10), plus les 60 flashcards.
+- **60 flashcards** avec images Pixabay (les données sont dans le JSON).
+- **Minuteur de production orale** (démarrer/pause/reprendre).
+- **Pipeline IA** : Gemini + Groq avec fallbacks et scripts de fusion.
+- **Documentation** : `CHANGELOG.md`, `ARCHITECTURE.md`, `NOTES.md`.
+
+### 📁 Fichiers clés
+- `data/edito-c1.final-tree.json` : **Fichier de référence** pour l'UI (100 éléments interactifs).
+- `app.js` : UI et moteurs de leçons.
+- `app.css` : Design Duolingo.
+- `tools/` : Scripts Python de génération et fusion.
+
+---
+
+## 🚨 Problèmes connus (à corriger en priorité)
+
+### 🔴 Bug 1 : Les flashcards ne s'affichent pas
+- **Symptôme** : Quand on clique sur une bulle de vocabulaire (ex: "Les acteurs"), rien ne s'affiche (ou une alerte "Aucune flashcard générée").
+- **Cause probable** : 
+  - Soit `renderFlashcards` n'est pas appelée (problème dans `startLesson`).
+  - Soit `section.flashcards` est vide ou mal lu.
+  - Soit une erreur JS silencieuse bloque l'affichage.
+- **Diagnostic à faire** :
+  1. Ouvrir la console (F12) et cliquer sur une flashcard.
+  2. Copier l'erreur affichée (le cas échéant).
+  3. Vérifier dans le JSON que `section.flashcards` contient bien des cartes (on l'a déjà fait, 24 cartes pour "Les acteurs").
+- **Piste de correction** :
+  - Vérifier que `startLesson` passe bien `section` à `renderFlashcards`.
+  - Ajouter des `console.log` pour tracer le flux.
+  - Vérifier que `currentFlashcardIndex` est bien réinitialisé à 0.
+
+### 🔴 Bug 2 : Le texte de compréhension écrite ne s'affiche pas
+- **Symptôme** : Quand on clique sur "Compréhension écrite", les questions s'affichent mais le texte (`texte_lecture`) n'apparaît pas en haut.
+- **Cause probable** : 
+  - Le texte est bien dans le JSON (`texte_lecture: "En France, la justice restaurative..."`), mais la condition d'affichage dans `renderQuestion` ne le détecte pas.
+- **Piste de correction** :
+  - Vérifier que `currentLesson.texte_lecture` est bien défini au moment de l'appel à `renderQuestion`.
+  - Remplacer la condition par : `if (currentLesson.texte_lecture)` (sans vérifier `type === "comprehension_ecrite"`).
+  - Ajouter un `console.log(currentLesson.texte_lecture)` pour vérifier.
+
+### 🟡 Bug 3 : Fichiers audio manquants
+- **Symptôme** : Aucun audio n'est associé aux sections de compréhension orale.
+- **Cause probable** : 
+  - Le champ `audio` n'est pas présent dans les sections du JSON (ou il est vide/`"Non spécifié"`).
+- **Piste de correction** :
+  - Associer manuellement les fichiers `.mp3` (dans `audios/`) aux sections de compréhension orale.
+  - Ex: `edito-c1_piste_01.mp3` pour le film, `edito-c1_piste_02.mp3` pour l'équithérapie, etc.
+  - Ajouter le champ `audio: "edito-c1_piste_XX.mp3"` dans les sections correspondantes.
+
+---
+
+## 🗺️ Plan détaillé pour la prochaine session
+
+### Étape 1 : Diagnostic et correction des flashcards (30-45 min)
+1. **Ouvrir la console** (F12) sur la page de l'arbre.
+2. **Cliquer sur une flashcard** (ex: "Les acteurs").
+3. **Copier l'erreur** (s'il y en a une).
+4. **Vérifier dans le JSON** que `section.flashcards` est bien rempli.
+5. **Ajouter des `console.log`** dans `startLesson` et `renderFlashcards` pour tracer le flux :
+   ```javascript
+   console.log("startLesson appelé avec :", sectionIdx, "section =", section);
+   console.log("flashcards =", section.flashcards);
+
+# Notes de développement — DALF Lab
+
 ## État actuel (12/11/2026)
 - **Thème 1 (La Justice)** : Structure 100% complète.
   - Manuel : 3 cartes (A, B, C) avec sections.
