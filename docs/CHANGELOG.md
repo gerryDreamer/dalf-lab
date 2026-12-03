@@ -1,3 +1,37 @@
+## [0.6.1] — 2026-12-03 — `fix(images): images Pixabay en local`
+
+### Corrigé
+- **Bug #1 (flashcards sans visuel)** : les URLs Pixabay temporaires
+  (`webformatURL`, expirées → HTTP 400) sont remplacées par **60 images
+  locales** dans `images/`, versionnées dans Git (PWA offline).
+- **Normalisation** : 6 images avec accents/espaces/.jpeg renommées
+  en slug ASCII `.jpg` (`délibérer.jpeg` → `deliberer.jpg`, etc.).
+- **6 cartes avec `image_url` vide** (procureur, prévenu, enfreindre,
+  passible, délibérer, prévenir la récidive) reliées à leurs fichiers.
+
+### Modifié
+- `tools/fetch_images.py` → **v2** : téléchargement local (au lieu de
+  stocker l'URL temporaire), slugify, `--dry-run`, rate limit, gestion
+  des erreurs réseau.
+- `tools/normalize_images.py` → **v3** : ignore `.gitkeep` et les
+  fichiers non-images, rapport détaillé, relié automatiquement les
+  `image_url` vides aux fichiers existants.
+
+### Ajouté
+- `images/` : 60 images locales (~13 Mo), versionnées dans Git.
+- `images/.gitkeep` : pour versionner le dossier.
+
+### Résultat
+- **60/60 flashcards ont une image** ✅
+- Thème 1 : 60 flashcards avec images + 95 QCM
+- PWA **réellement offline** (images en cache local)
+
+### Notes
+- Les images sont maintenant **permanentes** (plus de risque d'expiration).
+- `sw.js` devra être mis à jour pour cacher `images/` dans le Service
+  Worker (à faire dans une prochaine session).
+
+
 ## [0.6.0] — 2026-11-12 — `feat: Arbre complet Thème 1 + sections IA + minuteur oral`
 
 ### Ajouté

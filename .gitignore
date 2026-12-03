@@ -39,7 +39,11 @@ docs/parser.txt
 IA/gemini
 IA/
 audios/*.mp3
-images/*.jpg
-images/*.png
-images/*.jpeg
+#images/*.jpg
+#images/*.png
+#images/*.jpeg
 *~
+
+# Backups
+*.bak*
+*.json.bak*
