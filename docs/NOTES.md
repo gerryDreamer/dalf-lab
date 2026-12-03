@@ -1,5 +1,71 @@
 # Notes de développement — DALF Lab
 
+Dernière mise à jour : 2026-12-03
+
+## 🎯 Stratégie actuelle
+
+- **Thème 1 = laboratoire** : on le perfectionne à 100% avant de passer aux autres.
+- **Pipeline d'audit** : PDF + JSON → Gemini/Claude → rapport d'écarts.
+- **Pipeline de correction** : scripts Python idempotents + backups.
+- **Arbres spécifiques** : chaque thème aura son propre arbre (sections variables).
+
+## ✅ État du Thème 1
+
+### Ce qui fonctionne
+- [x] Arbre complet (Manuel A/B/C + Cahier)
+- [x] 60 flashcards avec images locales
+- [x] 95 QCM (dont 10 CO Conteneur C, 10 CE Conteneur B)
+- [x] Vidéo YouTube (Manuel A + Cahier)
+- [x] Audio (Manuel A piste_01, Manuel C piste_02)
+- [x] 15 exercices officiels du livre (section Cahier)
+- [x] Minuteur production orale
+- [x] PWA offline (images + audios locaux)
+
+### Ce qui reste à faire
+- [ ] Corrections de forme (titres, fautes de frappe)
+- [ ] Vocabulaire (intrus + manquants)
+- [ ] Grammaire (reconstruction)
+- [ ] Audit + correction des Thèmes 2 à 12
+
+## 🐛 Bugs connus
+
+### Bug #1 — Flashcards sans images ✅ RÉSOLU (2026-12-03)
+URLs Pixabay temporaires → téléchargement local.
+
+### Bug #2 — texte_lecture non affiché ✅ RÉSOLU (déjà corrigé)
+Cache navigateur / ancienne version du code.
+
+### Bug #3 — Audio manquant ✅ RÉSOLU (2026-12-03)
+Champ `audio` ajouté dans le JSON + liaison via `link_audio.py`.
+
+## 🧭 Décisions d'architecture (ADR)
+
+| Date | Décision | Raison |
+|---|---|---|
+| 2026-12 | Pipeline TXT (abandon PDF pour extraction) | PDF illisible |
+| 2026-12 | Gemini + Groq avec fusion | Redondance + qualité |
+| 2026-12 | Images locales (vs URLs) | PWA offline + pas d'expiration |
+| 2026-12 | Audit via Claude (PDF vs JSON) | Trouve les écarts critiques |
+| 2026-12 | Option A (Cahier) : garder + ajouter | Ne pas casser l'UI |
+
+## 🗺️ Prochains thèmes
+
+1. ✅ Thème 1 — Justice, quelles alternatives ?
+2. 🚧 Thème 2 — SOS démocratie (pistes 03-06 identifiées)
+3. ⏳ Thème 3 à 12
+
+## 📊 Chiffres clés
+
+- **12 thèmes** dans le pipeline
+- **60 flashcards** avec images (Thème 1)
+- **95 QCM** (Thème 1)
+- **46 fichiers audio** dans `audios/`
+- **60 images locales** dans `images/` (13 Mo)
+- **15 exercices** officiels du livre (Thème 1)
+- **3 bugs** résolus (flashcards, texte_lecture, audio)
+
+# Notes de développement — DALF Lab
+
 ## 📅 Dernière mise à jour : 12/11/2026
 
 ---
