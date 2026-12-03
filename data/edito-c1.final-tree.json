@@ -55,7 +55,9 @@
                       "type": "tache_ouverte"
                     }
                   ],
-                  "titre": "Comprehension audiovisuelle"
+                  "titre": "Comprehension audiovisuelle",
+                  "audio": "editoc1_piste_01.mp3",
+                  "video_url": "https://www.youtube.com/embed/YecNA3DW334"
                 },
                 {
                   "type": "production_orale",
@@ -117,27 +119,33 @@
                     },
                     {
                       "numero": 5,
+                      "texte": "Au sein de l'Union européenne, le processus est uniformisé.",
+                      "type": "vrai_faux",
+                      "justification_requise": true
+                    },
+                    {
+                      "numero": 6,
                       "texte": "Expliquez le terme « revictimisation » (l. 53).",
                       "type": "tache_ouverte"
                     },
                     {
-                      "numero": 6,
+                      "numero": 7,
                       "texte": "En quoi consiste la phase de préparation et que permet-elle ?",
                       "type": "tache_ouverte"
                     },
                     {
-                      "numero": 7,
+                      "numero": 8,
                       "texte": "Les signataires de cette tribune soulignent la liberté offerte par la justice restaurative aux participants tout au long du processus. Citez une des phrases du texte qui l'illustre.",
                       "type": "citation"
                     },
                     {
-                      "numero": 8,
+                      "numero": 9,
                       "texte": "Il existe en France différents dispositifs en réponse à la violence.",
                       "type": "vrai_faux",
                       "justification_requise": true
                     },
                     {
-                      "numero": 9,
+                      "numero": 10,
                       "texte": "Le mot « panacée » (l. 116) est synonyme de…",
                       "type": "qcm",
                       "choix": [
@@ -148,7 +156,8 @@
                       "bonne": 1
                     }
                   ],
-                  "titre": "Comprehension ecrite"
+                  "titre": "Comprehension ecrite",
+                  "texte_lecture": "le font en con ance des principes que la lo permettent de tels résultats sont\nleur a garantis. 5 parfaitement connus et maîtrisés.\nIls sont le fruit de la méthodologie\nLa justice restaurative complémentaire de la\nmise en œuvre, caractérisée par une\nprocédure pénale\nattention toute particulière prêtée\n50 Les processus de justice restaurative sont\nà la préparation individuelle des\nanimés par des personnes spécialement\nparticipants.\nformées afin d’interdire toute forme\nCette préparation vise à permettre aux\nde revictimisation (professionnels de\nparticipants de dé nir précisément\nl’administration pénitentiaire, de la\nleurs attentes, à connaître leurs\n55 Protection judiciaire de la jeunesse et des\nlimites pour assurer leur sécurité et\nassociations d’aide aux victimes). Ils sont\nà savoir entrer en communication\nfocalisés sur les attentes de ceux et celles\nl’un avec l’autre. Elle leur permet\nqui y font appel, les animateurs et les\nde s’approprier le processus. Cette\nanimatrices entendent concrètement ce que\npréparation, restauratrice en elle-\n60 disent les personnes impliquées.\nmême, peut s’arrêter à ce stade (et malgré tout contribuer au\nCes mesures de justice restaurative appartiennent aux\n100 cheminement de la personne) ou déboucher sur un processus\nparticipants et aux participantes qui choisissent eux-mêmes\nde communication, voire de dialogue, dont la rencontre n’est\nd’y entrer et d’en sortir à tout moment, à tous les stades de la\nqu’une modalité parmi d’autres.\nprocédure, quelle que soit la nature de l’infraction, en toute\n65 con dentialité, sous le contrôle de conformité de l’autorité Faciliter le chemin de la réparation\njudiciaire ou, à sa demande, de l’administration pénitentiaire. C’est à l’issue d’une telle préparation que la parole peut\nAucun aménagement de peine ne sera automatiquement 105 devenir un moyen de répondre et de surmonter la violence.\naccordé à l’auteur du fait de sa participation à une mesure de Aujourd’hui, il convient de considérer qu’il existe de multiples\njustice restaurative. En conséquence, la justice restaurative, espaces complémentaires pour répondre aux violences de\n70 complémentaire de la procédure pénale, ne peut en aucun toutes sortes : justice pénale, justice restaurative, approches\ncas s’y substituer. […] thérapeutiques, notamment.\n110 Depuis 2010, l’IFJR et France Victimes s’engagent pour o rir\nLe lieu d’une libération par la parole\nl’approche de la justice restaurative aux personnes victimes\nAinsi, la médiation restaurative, complémentaire, ne peut en\nqui le souhaitent. Individuellement, chacun est libre de\naucun cas être assimilée à la médiation pénale, alternative au\ndé nir le chemin par lequel il accédera à la réparation, à la\n75 procès pénal. La loi reconnaît aux personnes victimes et aux\nrestauration, voire à une certaine forme de guérison.\npersonnes auteurs d’infraction un droit à accéder à la justice\n115 Nous avons toujours a rmé que la justice restaurative n’est\nrestaurative. Pour les victimes en particulier, elle constitue un\npas la panacée et qu’elle n’a pas vocation à répondre à toutes\nmoyen d’obtenir réparation de leurs préjudices de toute nature.\nles situations individuelles. Cependant, collectivement, nous\n[…] Leur permettre d’accéder e ectivement à ce droit, alors que\navons le devoir de rendre chacune de ces voies la plus ouverte\n80 ces personnes le demandent, c’est aussi les écouter et les croire.\net accessible possible, a n de faciliter ce cheminement.\nCertains peuvent être surpris de voir dans le  lm, mais aussi\ndans les retours d’expérience de participants […], l’expression Robert Cario, Benjamin Sayous, Nicole Tercq-Diriart, (IFJR),\nd’une libération par la parole. Pourtant, les mécanismes qui Le Monde, 4 mai 2023.\n5 Au sein de l’Union européenne, le processus de\nCompréhension écrite\njustice restaurative est uniformisé. Vrai ou faux ?\n1 Les signataires de cette tribune… Justifi ez.\na. s’interrogent sur les effets de la justice restaurative. 6 Expliquez le terme « revictimisation » (l. 53).\nb. défendent la justice restaurative : elle devrait peu à 7 En quoi consiste la phase de préparation et que\npeu remplacer la justice pénale. permet-elle ?\nc. mettent en avant les possibilités qu’offre la justice 8 Les signataires de cette tribune soulignent la\nrestaurative. liberté offerte par la justice restaurative aux E\nR\n2 Qui oblige les auteurs d’infraction à entamer participants tout au long du processus. Citez V\nune démarche de justice restaurative ? une des phrases du texte qui l’illustre. L I\n3 Différents acteurs en charge du milieu carcéral 9 Il existe en France différents dispositifs en\n1\nont contribué à l’introduction de la justice réponse à la violence. Vrai ou faux ? Justifi ez.\ne\nrestaurative en France. Vrai ou faux ? Justifi ez. 10 Le mot « panacée » (l. 116) est synonyme de… m\nè\n4 Pour les signataires de cette tribune, pourquoi la a. mesure alternative. h\nT\njustice restaurative est-elle nécessaire à côté de b. meilleure solution.\nla justice pénale ? c. dangereux poison.\ntreizeI 13\n\n4.\nComment se déroule un procès pénal en France ? Entourez les bonnes réponses.\nLe procès pénal se déroule devant le tribunal de police / correctionnel, s’il s’agit d’un délit et devant les cours\nd’appel / criminelle / d’assises, s’il s’agit d’un crime. Au cours de son entretien avec l’avocat / l’audience,\nla personne poursuivie est entendue sur les faits. Elle bénéfi cie de certains droits, ce sont les droits de la défense\n/ l’accusation.La présomption de culpabilité / d’innocence en fait partie. À tous les stades de la procédure /\nperquisition, la personne peut bénéfi cier d’un avocat / avocat général, le cas échéant gratuitement, en fonction\nde ses ressources. Au cours des débats, les greffi ers / témoins et experts cités, et la partie civile, s’expriment.\nEnsuite, le représentant du ministère public / des jurés prend des réquisitions. L’avocat de la défense et le\nprévenu / garde des Sceaux ont la parole en dernier. Le tribunal ou la cour se retire pour débattre / délibérer et\nrend sa décision. Le tribunal statue d’abord sur l’innocence / la culpabilité du prévenu. S’il estime qu’elle n’est pas\nétablie, il relaxe / relâche la personne, on parle d’acquittement / de non-lieu devant la cour d’assises. Dans le\ncas contraire, il la déclare coupable et statue sur le verdict / la peine.\n5.\nRetrouvez le sens des expressions avec le mot justice à partir des phrases suivantes.\na. Ces derniers mois, le nombre de citoyens tentant de retrouver eux-mêmes les agresseurs de leurs proches\nest en augmentation alors qu’il est interdit de se faire justice à soi-même.\n1\nb. Devant le juge, l’ex-président a dénoncé, dans la salle d’audience, un procès truqué, un simulacre de justice.\n1\nc. Les comparutions immédiates après les émeutes sont marquées par une grande sévérité dans les peines\nprononcées. Certains avocats dénoncent une justice expéditive.\n1\nd. Il est accusé d’entrave à la justice. Il aurait tenté de persuader sa femme de revenir sur son témoignage.\n1\ne. En Alaska, on peut être un repris de justice et être recruté dans la police. Incroyable mais vrai !\n1\nGrammaire\nChoisir la voix active ou passive pour servir son propos\nj\n6.\nQuelle voix utilise-t-on habituellement dans la presse pour parler d’une victime ou pour attirer\nl’attention sur ce qu’elle a subi ? Inventez un exemple ou trouvez-en un sur Internet et notez-le.\n7.\nObservez les phrases issues de la tribune de l’Institut Français pour la Justice Restaurative parue\ndans Le Monde (p. 12). Puis répondez aux questions.\na. Quelle voix les signataires utilisent-ils dans leur tribune pour parler des victimes ? Identifi ez d’autres\npassages du texte où c’est également le cas. Notez les numéros de ligne.\n• « Les personnes victimes y font appel (à la justice restaurative), car elles n’ont pas pu accéder, à la hauteur\nde ce qu’elles souhaitaient, à la parole. » (l. 35) 1 voix\n18 Idix-huit\n\nc. Chloé :J’aimerais revoir mon frère, j’ai pas envie de le croiser par\nhasard. Enfi n, je veux le voir pour être sûre de pas le croiser par hasard.\nd. Nawelle : J’ai été agressée dans le supermarché dans lequel je\ntravaillais il y a cinq ans. Je suis là pour vous dire ce qui se passe pour\nles victimes quand vous commettez ce genre de choses.\nR\nE\nI\nH\nA\nC\n1\ne\nm\nè\nh\nT\nvingt et unI 21\nÉMUSÉR\nProduire\nVoir fiche méthodologique page 188\nRédigez un résumé de la tribune publiée dans le journal Le Monde (p.12). Il devra faire ¼ de la longueur du texte d’origine soit environ\n233 mots (+ ou – 10 %).\n12.\nRelisez la tribune (p. 12) et relevez les idées principales de chaque paragraphe comme dans l’exemple.\nExemple : Lignes 1 à 8 : Le fi lm Je verrai toujours vos visages, de Jeanne Herry, offre un merveilleux coup de\nprojecteur sur la justice restaurative. Il décrit parfaitement le parcours des personnes victimes et auteurs qui\ns’inscrivent dans cette démarche, pour accéder à la parole, entendre et comprendre mutuellement le pourquoi\net le comment de l’infraction, quelle que soit sa nature, et pour cheminer vers un horizon d’apaisement.\nI dées principales à conserver : fi lm sur justice restaurative, victimes et auteurs, parole, apaisement\nLignes 9 à 14 :\nLignes 15 à 23 :\nLignes 24 à 33 :\nLignes 34 à 41 :\nLignes 42 à 47 :\n13.\nReformulez à présent les idées essentielles paragraphe par paragraphe comme dans les exemples.\nPensez à vous aider de la titraille (reprise en gras dans le tableau) et du vocabulaire du thème.\nGrandes parties\nIdées principales\ndu texte\nDébut du texte\nL. 1 à 8 Le fi lm de Jeanne Herry Je verrai toujours vos visages met en lumière la justice restaurative, qui\nencourage le dialogue entre victimes et auteurs d’infractions pour parvenir à une paix intérieure.\nL. 9 à 14 Cette approche volontaire et complémentaire aux mesures judiciaires offre un espace sûr de\nrencontre et de compréhension mutuelle.\nL. 15 à 23"
                 },
                 {
                   "type": "production_orale",
@@ -215,16 +224,44 @@
                     {
                       "numero": 5,
                       "texte": "La chercheuse souhaitait comprendre pour quelles raisons cette journée d'activités poussait les détenus à s'investir.",
-                      "type": "tache_ouverte"
+                      "type": "vrai_faux",
+                      "justification_requise": true
                     },
                     {
                       "numero": 6,
+                      "texte": "Comment les détenus réagissent-ils face à cette activité ?",
+                      "type": "qcm",
+                      "choix": [
+                        "a. s'interroger sur leurs émotions et s'entraider",
+                        "b. se remettre en question et envisager une thérapie",
+                        "c. témoigner de leur parcours"
+                      ],
+                      "bonne": 0
+                    },
+                    {
+                      "numero": 7,
                       "texte": "La directrice a pu observer une transformation des rapports entre détenus.",
                       "type": "vrai_faux",
                       "justification_requise": true
+                    },
+                    {
+                      "numero": 8,
+                      "texte": "Comment se constituent les groupes et quel est leur but ?",
+                      "type": "tache_ouverte"
+                    },
+                    {
+                      "numero": 9,
+                      "texte": "Selon la directrice, quelle est l'origine des crimes commis par les détenus ?",
+                      "type": "tache_ouverte"
+                    },
+                    {
+                      "numero": 10,
+                      "texte": "Quelle est la « clé » pour l'avenir selon la directrice ?",
+                      "type": "tache_ouverte"
                     }
                   ],
-                  "titre": "Comprehension orale"
+                  "titre": "Comprehension orale",
+                  "audio": "editoc1_piste_02.mp3"
                 },
                 {
                   "type": "production_orale",
@@ -237,6 +274,12 @@
                     }
                   ],
                   "titre": "Production orale"
+                },
+                {
+                  "type": "production_ecrite",
+                  "titre": "Production écrite - Essai argumenté",
+                  "consigne": "La médiation animale n'a pas sa place en prison. Rédigez un essai argumenté de 250 mots pour défendre ou réfuter cette idée.",
+                  "questions": []
                 }
               ]
             }
@@ -788,7 +831,9 @@
                   ],
                   "bonne": 1
                 }
-              ]
+              ],
+              "video_url": "https://www.youtube.com/embed/YecNA3DW334",
+              "audio": "editoc1_piste_02.mp3"
             },
             {
               "type": "comprehension_ecrite",
@@ -848,12 +893,6 @@
               "texte_lecture": "En France, la justice restaurative s’inscrit comme une alternative complémentaire au système pénal traditionnel. Elle vise à réparer le préjudice subi par la victime en rétablissant le dialogue entre les parties, plutôt qu’à se concentrer uniquement sur la sanction du délinquant. Depuis les années 2000, plusieurs dispositifs, tels que les médiations pénales, les conciliations et les cercles de parole, ont été expérimentés dans les tribunaux de proximité et les établissements pénitentiaires. L’objectif est de responsabiliser l’auteur, de reconnaître la souffrance de la victime et de favoriser la réinsertion sociale. Les résultats montrent une réduction du taux de récidive et une meilleure satisfaction des victimes, même si la mise en œuvre reste inégale selon les régions. Le cadre législatif, renforcé par la loi du 23 mars 2019, encourage les magistrats à proposer ces mesures, tout en préservant les garanties du droit pénal. Elle promet une société plus équitable et apaisée globalement."
             },
             {
-              "type": "production_orale",
-              "titre": "Production orale - Débat",
-              "consigne": "Débattez sur la place de la médiation animale en prison. Argumentez et donnez votre point de vue en 10 minutes.",
-              "questions": []
-            },
-            {
               "type": "a_batons_rompus",
               "titre": "À bâtons rompus",
               "questions": [
@@ -911,108 +950,84 @@
               ]
             },
             {
-              "type": "quiz_revision",
-              "titre": "Quiz de révision - Thème 1",
-              "questions": [
+              "type": "exercices_livre",
+              "titre": "Exercices officiels du livre",
+              "description": "Les exercices 1 à 15 du manuel (vocabulaire, grammaire, résumé).",
+              "exercices": [
                 {
-                  "texte": "Quel principe fondamental du droit garantit que nul ne peut être jugé sans être entendu ?",
-                  "choix": [
-                    "Principe de légalité",
-                    "Principe du contradictoire",
-                    "Principe de l'égalité",
-                    "Principe de la présomption d'innocence"
-                  ],
-                  "bonne": 1
+                  "id": 1,
+                  "type": "vocabulaire",
+                  "consigne": "Associez les mots aux définitions (Acteurs)."
                 },
                 {
-                  "texte": "Quelle est la fonction principale du tribunal de première instance ?",
-                  "choix": [
-                    "Réviser les décisions des cours d'appel",
-                    "Juguer les affaires civiles et pénales en première instance",
-                    "Appliquer les lois européennes",
-                    "Exécuter les peines prononcées"
-                  ],
-                  "bonne": 1
+                  "id": 2,
+                  "type": "vocabulaire",
+                  "consigne": "Complétez les phrases avec les mots des Faits."
                 },
                 {
-                  "texte": "Lequel de ces acteurs n'est pas un professionnel du système judiciaire ?",
-                  "choix": [
-                    "Le juge",
-                    "L'avocat",
-                    "Le greffier",
-                    "Le notaire"
-                  ],
-                  "bonne": 3
+                  "id": 3,
+                  "type": "vocabulaire",
+                  "consigne": "Classez les Lieux selon leur fonction."
                 },
                 {
-                  "texte": "Quel est le rôle du ministère public (procureur) dans le procès pénal ?",
-                  "choix": [
-                    "Défendre les intérêts de la partie civile",
-                    "Représenter la société et requérir la condamnation",
-                    "Assister le juge dans la rédaction du jugement",
-                    "Intervenir uniquement en appel"
-                  ],
-                  "bonne": 1
+                  "id": 4,
+                  "type": "vocabulaire",
+                  "consigne": "Reliez la procédure pénale à ses étapes."
                 },
                 {
-                  "texte": "Quelle garantie assure que la peine infligée est proportionnelle à la gravité de l'infraction ?",
-                  "choix": [
-                    "Principe de légalité",
-                    "Principe de proportionnalité",
-                    "Principe de non-rétroactivité",
-                    "Principe de l'égalité devant la loi"
-                  ],
-                  "bonne": 1
+                  "id": 5,
+                  "type": "vocabulaire",
+                  "consigne": "Trouvez les intrus dans les listes."
                 },
                 {
-                  "texte": "Dans quel cas la juridiction administrative est compétente ?",
-                  "choix": [
-                    "Pour juger un meurtre",
-                    "Pour trancher un litige entre un particulier et l'État",
-                    "Pour statuer sur un divorce",
-                    "Pour examiner une affaire de concurrence déloyale"
-                  ],
-                  "bonne": 1
+                  "id": 6,
+                  "type": "grammaire",
+                  "consigne": "Transformez à la voix passive."
                 },
                 {
-                  "texte": "Quel texte fondateur consacre le droit à un procès équitable en France ?",
-                  "choix": [
-                    "La Déclaration des Droits de l'Homme et du Citoyen de 1789",
-                    "Le Code civil de 1804",
-                    "Le Code de procédure pénale de 1958",
-                    "La Constitution de la Ve République"
-                  ],
-                  "bonne": 0
+                  "id": 7,
+                  "type": "grammaire",
+                  "consigne": "Complétez avec 'par' ou 'de'."
                 },
                 {
-                  "texte": "Quel est le délai maximal de prescription pour les crimes les plus graves (meurtre, assassinat) en droit français ?",
-                  "choix": [
-                    "10 ans",
-                    "20 ans",
-                    "30 ans",
-                    "Pas de prescription"
-                  ],
-                  "bonne": 3
+                  "id": 8,
+                  "type": "grammaire",
+                  "consigne": "Accordez les participes passés."
                 },
                 {
-                  "texte": "Quelle est la différence principale entre la médiation et l'arbitrage ?",
-                  "choix": [
-                    "La médiation impose une décision, l'arbitrage non",
-                    "L'arbitrage rend une décision contraignante, la médiation non",
-                    "La médiation est réservée aux affaires pénales, l'arbitrage aux civiles",
-                    "L'arbitrage nécessite l'approbation du juge, la médiation non"
-                  ],
-                  "bonne": 1
+                  "id": 9,
+                  "type": "grammaire",
+                  "consigne": "Réécrivez les phrases à la forme impersonnelle."
                 },
                 {
-                  "texte": "Quel organe assure le contrôle de la constitutionnalité des lois en France ?",
-                  "choix": [
-                    "Le Conseil d'État",
-                    "Le Conseil constitutionnel",
-                    "La Cour de cassation",
-                    "Le Parlement"
-                  ],
-                  "bonne": 1
+                  "id": 10,
+                  "type": "production_ecrite",
+                  "consigne": "Rédigez un texte sur l'équithérapie."
+                },
+                {
+                  "id": 11,
+                  "type": "a_batons_rompus",
+                  "consigne": "Tableau intonation, non-verbal, intentions (avec vidéo)."
+                },
+                {
+                  "id": 12,
+                  "type": "resume",
+                  "consigne": "Résumez la tribune en 233 mots."
+                },
+                {
+                  "id": 13,
+                  "type": "resume",
+                  "consigne": "Vérifiez votre résumé (un quart de la tribune)."
+                },
+                {
+                  "id": 14,
+                  "type": "resume",
+                  "consigne": "Comparez avec le résumé d'un camarade."
+                },
+                {
+                  "id": 15,
+                  "type": "resume",
+                  "consigne": "Auto-évaluation du résumé."
                 }
               ]
             }

@@ -60,10 +60,10 @@ window.showHome = function() {
         let icon = "📖";
         if (typeStr.includes("orale") || typeStr.includes("audiovisuelle")) icon = "🎧";
         if (typeStr.includes("ecrite")) icon = "✍️";
-        if (typeStr.includes("orale")) icon = "🗣️";
         
+        // Correction du label pour qu'il ne déborde pas
         let label = typeStr.split('_')[0];
-        if (label.length > 14) label = label.substring(0, 14) + "...";
+        if (label.length > 10) label = label.substring(0, 10) + "...";
         
         html += `<div class="path-bubble ${isDone ? 'completed' : ''}" 
           onclick="window.startLesson('${theme.theme}', '${conteneur.lettre}', ${idx}, 'manuel')">
@@ -94,9 +94,10 @@ window.showHome = function() {
         else if (typeStr === "comprehension_ecrite") icon = "📖";
         else if (typeStr === "production_orale") icon = "🗣️";
         else if (typeStr === "quiz_revision") icon = "🏆";
+        else if (typeStr === "exercices_livre") icon = "📚";
         
         let label = section.titre || typeStr.split('_')[0];
-        if (label.length > 16) label = label.substring(0, 16) + "...";
+        if (label.length > 12) label = label.substring(0, 12) + "...";
         
         let style = isDone ? '' : 'background: #d97706; border-color: #fef3c7; box-shadow: 0 4px 0 #92400e;';
         
@@ -155,6 +156,12 @@ window.startLesson = function(themeId, conteneurLettre, sectionIdx, partie) {
     return;
   }
 
+  // --- CAS 4b : Exercices officiels du livre ---
+  if (typeStr === "exercices_livre") {
+    window.renderExercicesLivre(section);
+    return;
+  }
+
   // --- CAS 5 : QCM classique (À bâtons rompus, Compréhension, Quiz, Manuel) ---
   validQuestions = (section.questions || []).filter(q => 
     q.texte && q.texte.trim() !== "" && q.texte.toLowerCase() !== "undefined"
@@ -192,7 +199,21 @@ window.renderQuestion = function() {
     </div>`;
   }
 
-  if (currentLesson.audio && currentLesson.audio !== "Non spécifié") {
+   // 🎬 VIDÉO YOUTUBE (si présente)
+  if (currentLesson.video_url && currentLesson.video_url.trim() !== "") {
+    html += `<div style="background:var(--cd); padding:15px; border-radius:8px; border:1px solid var(--ln); margin-bottom:20px;">
+      <p style="font-size:0.9rem; margin:0 0 10px 0;"><b>🎬 Regardez la vidéo :</b></p>
+      <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px;">
+        <iframe src="${currentLesson.video_url}" 
+          style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen></iframe>
+      </div>
+    </div>`;
+  }
+
+  // 🎧 AUDIO (si présent, et si pas de vidéo pour éviter le doublon)
+  if (currentLesson.audio && currentLesson.audio.trim() !== "" && currentLesson.audio !== "Non spécifié") {
     html += `<div style="background:var(--cd); padding:15px; border-radius:8px; border:1px solid var(--ln); margin-bottom:20px;">
       <p style="font-size:0.9rem; margin:0 0 10px 0;"><b>🎧 Écoutez l'audio :</b></p>
       <audio controls style="width:100%;">
@@ -200,7 +221,6 @@ window.renderQuestion = function() {
       </audio>
     </div>`;
   }
-
   html += `<div class="question-text">${currentQuestionIndex + 1}. ${window.escapeHtml(q.texte)}</div>`;
 
   if (q.choix && q.choix.length > 0) {
@@ -525,6 +545,35 @@ window.toggleTimer = function() {
       display.textContent = `${m}:${s}`;
     }, 1000);
   }
+};
+
+// --- 7c. MOTEUR EXERCICES DU LIVRE ---
+window.renderExercicesLivre = function(section) {
+  const exercices = section.exercices || [];
+  
+  let html = `<div class="player-screen">
+    <div class="progress-bar"><i style="width:100%"></i></div>
+    <button class="sec" onclick="window.showHome()" style="align-self:flex-start; margin-bottom:20px;">✕ Quitter</button>
+    <h2 style="margin-top:20px;">📚 ${window.escapeHtml(section.titre)}</h2>
+    <p style="color:var(--mu);">${window.escapeHtml(section.description || "")}</p>`;
+  
+  if (exercices.length === 0) {
+    html += `<p style="color:var(--mu);">Aucun exercice disponible.</p>`;
+  } else {
+    html += `<div style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">`;
+    exercices.forEach((ex, i) => {
+      html += `<div style="background:var(--cd); padding:15px; border-radius:10px; border:1px solid var(--ln); border-left:4px solid var(--ac);">
+        <p style="margin:0 0 6px 0; font-weight:bold; color:var(--ac);">Exercice ${ex.id} — ${ex.type}</p>
+        <p style="margin:0; line-height:1.6;">${window.escapeHtml(ex.consigne)}</p>
+      </div>`;
+    });
+    html += `</div>`;
+  }
+  
+  html += `<button class="btn-primary" style="margin-top:30px;" onclick="window.completeLesson()">Terminer</button>
+  </div>`;
+  
+  app.innerHTML = html;
 };
 
 // --- 8. FIN DE LEÇON ---

@@ -282,3 +282,13 @@ main {
   font-family: inherit;
   margin-bottom: 16px;
 }
+
+/* Correction pour que les bulles ne se chevauchent plus */
+.path-grid {
+  gap: 30px !important; /* Augmente l'espace entre les bulles */
+  padding-bottom: 50px !important;
+}
+
+.path-bubble {
+  flex-shrink: 0;
+}
