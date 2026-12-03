@@ -1,3 +1,86 @@
+## [0.6.3] — 2026-12-03 — `fix(theme1): correction structurelle majeure`
+
+### Corrigé
+- **Conteneur C** : 10 questions de CO (au lieu de 6) + Production écrite 
+  (essai argumenté 250 mots, Q12 du PDF)
+- **Conteneur B** : texte de la tribune (l.1-119) injecté + Q5 "UE uniformisé" 
+  restaurée (10 questions au lieu de 9)
+- **Cahier** : suppression du quiz_revision et du débat inventés
+- **Cahier** : ajout de la section "Exercices officiels du livre" (15 exercices 
+  du PDF : vocabulaire, grammaire, PE, ABR, résumé)
+
+### Ajouté
+- `tools/clean_theme1.py` : nettoyage + correction C
+- `tools/extract_tribune.py` : extraction texte du PDF → JSON
+- `tools/add_cahier_exercices.py` : ajout des 15 exercices du livre
+- `tools/audit_diff.py` : audit PDF vs JSON via Gemini
+- Moteur `renderExercicesLivre` dans `app.js`
+- Support vidéo YouTube (iframe) dans `renderQuestion`
+- Champ `video_url` dans le JSON
+
+### Modifié
+- `app.js` : labels de bulles réduits (10 chars), gestion `exercices_livre`, 
+  `video_url` + `audio` sans doublon
+- `app.css` : fix du chevauchement des bulles (`gap: 30px`)
+
+### Résultat
+- Thème 1 aligné à ~80% avec le PDF officiel
+- Conteneur C : 3 bulles visibles (CO + PO + PE)
+- Cahier : 15 exercices du livre accessibles
+
+### TODO
+- [ ] Corrections de forme (titres, fautes de frappe)
+- [ ] Vocabulaire (intrus + manquants)
+- [ ] Grammaire (reconstruction)
+- [ ] Audit + correction des Thèmes 2 à 12
+
+---
+
+## [0.6.2] — 2026-12-03 — `fix(audio): audio relié aux sections CO`
+
+### Corrigé
+- **Bug #3 (audio manquant)** : les 46 fichiers `.mp3` étaient présents 
+  dans `audios/` mais aucun n'était référencé dans le JSON.
+- Manuel A (COA) → `editoc1_piste_01.mp3`
+- Manuel C (CO) → `editoc1_piste_02.mp3`
+- Cahier → sans audio (synthèse, utilise les médias du Manuel)
+- Vidéo YouTube (bande-annonce) ajoutée au Manuel A + Cahier
+
+### Ajouté
+- `tools/link_audio.py` : script de liaison audio ↔ sections
+- Champ `video_url` dans le JSON (embed YouTube)
+- Support iframe YouTube dans `renderQuestion`
+- Garde-fou `trim()` pour ne pas afficher un lecteur audio vide
+
+### Résultat
+- Lecteur audio sur Manuel A, Manuel C, Cahier
+- Vidéo YouTube sur Manuel A + Cahier
+
+---
+
+## [0.6.1] — 2026-12-03 — `fix(images): images Pixabay en local`
+
+### Corrigé
+- **Bug #1 (flashcards sans visuel)** : les 54 URLs Pixabay étaient 
+  **temporaires** (`webformatURL`) et expirées → HTTP 400 → 
+  `onerror="this.style.display='none'"` cachait les images.
+- Téléchargement local de 60 images dans `images/` (13 Mo)
+- Normalisation des noms de fichiers (ASCII, .jpg)
+- 6 cartes avec `image_url` vide reliées à leurs fichiers
+
+### Ajouté
+- `tools/fetch_images.py` v2 (téléchargement local + dry-run + slugify)
+- `tools/normalize_images.py` v3 (normalisation + relien auto)
+- `images/` : 60 images versionnées dans Git
+
+### Modifié
+- `.gitignore` : images décommentées (nécessaires pour PWA offline)
+- Ignore les backups (`*.bak*`)
+
+### Résultat
+- 60/60 flashcards avec image locale
+- PWA fonctionne hors ligne (images en cache)
+
 ## [0.6.1] — 2026-12-03 — `fix(images): images Pixabay en local`
 
 ### Corrigé
