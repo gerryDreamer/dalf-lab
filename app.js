@@ -21,12 +21,37 @@ window.escapeHtml = function(text) {
 
 // Chargement initial
 async function loadData() {
-  app.innerHTML = '<p style="text-align:center; padding:40px; color:var(--mu)">Chargement du manuel...</p>';
+  app.innerHTML = '<p style="text-align:center; padding:40px; color:var(--mu)">Chargement des thèmes...</p>';
   try {
-    const r = await fetch("data/edito-c1.final-tree.json");
-    if (!r.ok) throw new Error("Fichier introuvable.");
-    DATA = await r.json();
-    window.showProfileSelector(); // On commence par le choix du profil
+    // Thème 1
+    const r1 = await fetch("data/edito-c1.final-tree.json");
+    if (!r1.ok) throw new Error("Thème 1 introuvable.");
+    const data1 = await r1.json();
+    
+    // Thème 2 (fichier plat : { theme: 2, ... })
+    const r2 = await fetch("data/theme2.json");
+    let themes2 = [];
+    if (r2.ok) {
+      const data2 = await r2.json();
+      // Si le fichier contient directement un thème (pas un tableau)
+      if (data2.theme) {
+        themes2 = [data2];  // On l'enveloppe dans un tableau
+      } else if (data2.themes) {
+        themes2 = data2.themes;  // Si c'est déjà un tableau
+      }
+    } else {
+      console.warn("⚠️ Thème 2 introuvable.");
+    }
+    
+    // Fusion en mémoire
+    DATA = {
+      themes: [...data1.themes, ...themes2]
+    };
+    
+    console.log(`✅ ${DATA.themes.length} thème(s) chargé(s)`);
+    DATA.themes.forEach(t => console.log(`   - Thème ${t.theme} : ${t.titre}`));
+    
+    window.showProfileSelector();
   } catch (e) {
     app.innerHTML = `<p style="color:red; padding:20px;">Erreur : ${e.message}</p>`;
   }

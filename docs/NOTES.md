@@ -1,3 +1,64 @@
+
+---
+
+### 3. `docs/NOTES.md` — Mettre à jour (si tu en as un)
+
+```markdown
+# Notes de développement — DALF Lab
+
+Dernière mise à jour : 2026-12-06
+
+## 🎯 Stratégie actuelle
+
+- **Thème 1 = laboratoire** : perfectionné à 98%, pipeline validé pour les autres thèmes.
+- **Multi-profils** : système complet (IndexedDB + Export/Import).
+- **Arbres spécifiques** : chaque thème aura son propre arbre adapté.
+
+## ✅ État du Thème 1
+
+- [x] Arbre complet (Manuel A/B/C + Cahier).
+- [x] 60 flashcards avec images locales.
+- [x] 95 QCM (dont 10 CO Conteneur C, 10 CE Conteneur B).
+- [x] Vidéo YouTube (Manuel A + Cahier).
+- [x] Audio (Manuel A, Manuel C).
+- [x] 15 exercices officiels du livre (Cahier).
+- [x] Titres et fautes corrigés.
+- [x] Vocabulaire reconstruit (6 sections).
+- [x] Grammaire reconstruite.
+- [x] Corrigés IA (partiels).
+
+## 🚧 En cours
+
+- [ ] Images manquantes (malfaiteur, réquisitoire, réinsertion).
+- [ ] Corrigés IA pour toutes les questions ouvertes.
+
+## 🗺️ Prochains thèmes
+
+1. ✅ Thème 1 — Justice, quelles alternatives ?
+2. 🚧 Thème 2 — SOS démocratie (pistes 03-06 identifiées).
+3. ⏳ Thème 3 à 12.
+
+## 🧭 Décisions d'architecture (ADR)
+
+| Date | Décision | Raison |
+|---|---|---|
+| 2026-12 | Images locales (vs URLs Pixabay) | PWA offline + pas d'expiration |
+| 2026-12 | IndexedDB (vs localStorage seul) | Structure No-SQL, multi-profils |
+| 2026-12 | Export/Import JSON (vs Google Drive) | Pas de dépendance externe |
+| 2026-12 | Audit via Claude (PDF vs JSON) | Trouve les écarts critiques |
+
+## 📊 Chiffres clés
+
+- **12 thèmes** dans le pipeline.
+- **60 flashcards** avec images (Thème 1).
+- **95 QCM** (Thème 1).
+- **83 images** dans `images/` (13 Mo).
+- **46 fichiers audio** dans `audios/`.
+- **6 sections** de vocabulaire (Thème 1).
+- **15 exercices** officiels du livre (Thème 1).
+- **3 profils** supportés (multi-comptes).
+- **Export/Import** JSON fonctionnel.
+
 # Notes de développement — DALF Lab
 
 Dernière mise à jour : 2026-12-03
