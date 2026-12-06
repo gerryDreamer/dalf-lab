@@ -1,3 +1,33 @@
+## [0.7.1] — 2026-12-06 — `feat(theme2): Thème 2 complet`
+
+### Ajouté
+- **Thème 2 (SOS démocratie)** :
+  - 5 conteneurs (A, B, C, D, E) avec titres et contenus exacts du PDF.
+  - Texte intégral de la tribune de Bruno Cautrès (Conteneur C).
+  - Audios : piste_03 (A), piste_04 (B), piste_05 (D), piste_06 (E), piste_07 (Cahier ABR).
+  - 5 sections de vocabulaire (Définitions, Dérives, Évaluer la démocratie, Systèmes politiques, Expressions).
+  - Grammaire : les connecteurs logiques (échauffement, règle, 14 QCM).
+  - À bâtons rompus : reformulation en français standard (8 QCM).
+  - Production écrite : essai argumenté (5 étapes).
+  - Corrigés IA (`corrige_ia`) pour toutes les questions ouvertes.
+- **Architecture multi-fichiers** : `data/theme2.json` séparé du Thème 1.
+
+### Modifié
+- `app.js` : `loadData` charge les 2 fichiers et les fusionne en mémoire.
+- `tools/fetch_missing_images.py` : traite les 2 fichiers JSON.
+- 28 nouvelles images téléchargées (111 au total).
+
+### Résultat
+- **2 thèmes fonctionnels** (Thème 1 à 98%, Thème 2 à 100%).
+- 111 images dans `images/`.
+- 46 audios dans `audios/`.
+- Pipeline "Claude" validé (prompt + JSON + fusion).
+
+### TODO
+- [ ] Thème 3 à 12 (pipeline Claude).
+- [ ] Google Drive (optionnel).
+- [ ] PWA offline complète (cache `sw.js`).
+
 ## [0.7.0] — 2026-12-06 — `feat(accounts): système multi-profils + Dashboard + Export/Import`
 
 ### Ajouté

@@ -1,4 +1,29 @@
+## ✅ État des Thèmes
 
+### Thème 1 — Justice, quelles alternatives ?
+- [x] Arbre complet (Manuel A/B/C + Cahier).
+- [x] 60 flashcards avec images locales.
+- [x] 95 QCM.
+- [x] Vidéo YouTube + audios.
+- [x] 15 exercices officiels du livre.
+- [x] Titres, fautes, vocabulaire, grammaire corrigés.
+- **Statut : 98%** (3 images manquantes : malfaiteur, réquisitoire, réinsertion).
+
+### Thème 2 — SOS démocratie
+- [x] 5 conteneurs (A, B, C, D, E).
+- [x] Tribune de Bruno Cautrès (texte intégral).
+- [x] 5 sections de vocabulaire.
+- [x] Grammaire (connecteurs logiques + 14 QCM).
+- [x] À bâtons rompus (8 QCM).
+- [x] Production écrite.
+- [x] Audios (pistes 03, 04, 05, 06, 07).
+- [x] 28 images téléchargées.
+- [x] Corrigés IA.
+- **Statut : 100%** (11 mots abstraits sans image).
+
+### Prochains thèmes
+3. ⏳ Thème 3 — À faire
+4. ⏳ Thème 4 à 12 — À faire
 ---
 
 ### 3. `docs/NOTES.md` — Mettre à jour (si tu en as un)
