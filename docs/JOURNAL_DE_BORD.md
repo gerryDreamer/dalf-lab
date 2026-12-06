@@ -1,3 +1,72 @@
+## Session du 6 décembre 2026 (suite)
+
+### 🎯 Objectif de la session
+Finaliser le Thème 1 (titres, vocabulaire, grammaire) et implémenter le système multi-profils + Dashboard + Export/Import.
+
+---
+
+## 1. Finalisation du Thème 1 (98%)
+
+### Corrections appliquées
+- **Titres** : "A. Je verrai toujours vos visages", "B. Vers un horizon d'apaisement", "C. L'équithérapie en prison".
+- **Fautes** : "Violater" → "Violer", "Juguer" → "Juger", "plainte, plainte" → "plainte".
+- **Vocabulaire** : 6 sections reconstruites (5 thématiques + Expressions), intrus retirés, manquants ajoutés.
+- **Grammaire** : reconstruite (voix passive, échauffement, tableau, PE).
+- **Images** : 23 nouvelles téléchargées, 42 conservées. Total 83 images.
+
+### Scripts créés
+- `tools/fix_titles_and_typos.py` : corrige les titres et fautes.
+- `tools/fix_vocabulaire.py` : reconstruit les 6 sections de vocabulaire.
+- `tools/fix_grammaire.py` : reconstruit la grammaire.
+- `tools/fetch_missing_images.py` : télécharge uniquement les images manquantes.
+
+### Résultat
+- Thème 1 à 98% aligné avec le PDF officiel.
+- 3 cartes sans image (malfaiteur, réquisitoire, réinsertion — mots abstraits).
+
+---
+
+## 2. Système multi-profils (IndexedDB)
+
+### Architecture
+- `db.js` : base IndexedDB avec 2 tables (`users`, `answers`).
+- `app.js` : gestion de `CURRENT_USER`, écran de sélection, dashboard.
+
+### Fonctionnalités
+- **Création de profil** : modal avec nom, sauvegarde dans IndexedDB.
+- **Sélection de profil** : écran "Qui apprend aujourd'hui ?" au démarrage.
+- **Sauvegarde automatique** : XP et progression sauvegardés à chaque fin de leçon.
+- **Bouton "Profil"** : retour à l'écran de sélection.
+
+### Dashboard
+- Carte XP total.
+- Carte QCM répondus (comptage réel via `answers`).
+- Carte Taux de réussite (calculé uniquement sur les QCM).
+- Barres de progression par thème (sections complétées / total).
+
+---
+
+## 3. Export / Import JSON
+
+### Fonctionnalités
+- **Export** : bouton "💾 Exporter" → télécharge un fichier `.json` avec le profil et toutes les réponses.
+- **Import** : bouton "📂 Importer" → restaure un profil depuis un fichier `.json`.
+
+### Format du fichier exporté
+```json
+{
+  "user": {
+    "id": "user_XXX",
+    "name": "Baba",
+    "xp": 20,
+    "completed": { "T1-cahier-5": true },
+    "createdAt": "2026-12-06T18:43:25.959Z"
+  },
+  "answers": [
+    { "lessonId": "T1-A-0", "questionIndex": 0, "isCorrect": true, ... }
+  ]
+}
+
 # Journal de bord — DALF Lab
 
 ## Session du 3 décembre 2026

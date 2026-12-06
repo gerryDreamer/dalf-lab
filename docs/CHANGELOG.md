@@ -1,3 +1,100 @@
+## [0.7.0] — 2026-12-06 — `feat(accounts): système multi-profils + Dashboard + Export/Import`
+
+### Ajouté
+- **Système de comptes multiples** (`db.js` + IndexedDB) :
+  - Création de profils (nom, avatar, XP, progression).
+  - Sélection de profil au démarrage ("Qui apprend aujourd'hui ?").
+  - Bouton "👤 Profil" pour changer d'utilisateur.
+- **Dashboard de progression** :
+  - Carte XP total.
+  - Carte QCM répondus (comptage réel via IndexedDB).
+  - Carte Taux de réussite (calculé uniquement sur les QCM, pas les questions ouvertes).
+  - Barres de progression par thème (sections complétées / total).
+- **Export / Import JSON** :
+  - Bouton "💾 Exporter" → télécharge un fichier `.json` avec le profil et toutes les réponses.
+  - Bouton "📂 Importer" → restaure un profil depuis un fichier `.json`.
+- **Corrigés IA** :
+  - Les questions ouvertes peuvent afficher une "Proposition de correction" après validation.
+  - Champ `corrige_ia` ajouté dans le JSON pour les questions qui en ont.
+
+### Modifié
+- `app.js` :
+  - Refactorisation pour gérer `CURRENT_USER` (plus de `STATE` global).
+  - `showProfileSelector()` : nouvel écran de sélection.
+  - `showDashboard()` : nouveau tableau de bord.
+  - `checkAnswer()` : sauvegarde chaque réponse dans IndexedDB (`saveAnswer`).
+  - `completeLesson()` : sauvegarde l'XP et la progression dans IndexedDB (`saveUser`).
+- `db.js` : ajout de `getAllUsers`, `deleteUser`, `saveAnswer`, `getUserAnswers`, `exportUserData`, `importUserData`.
+- `index.html` : ajout de `<script src="db.js">` avant `app.js`.
+
+### Résultat
+- Application **multi-utilisateurs** avec persistance locale.
+- **Dashboard** avec statistiques en temps réel.
+- **Sauvegarde manuelle** par fichier JSON (portable, sans serveur).
+
+### TODO
+- [ ] Synchronisation Google Drive (optionnelle).
+- [ ] Thème 2 (SOS démocratie) : audit + correction.
+- [ ] Service Worker : cache des images et audios pour PWA offline complète.
+
+---
+
+## [0.6.4] — 2026-12-06 — `fix(theme1): Thème 1 terminé à 98%`
+
+### Corrigé
+- **Titres des conteneurs** :
+  - A : "Je verrai toujours vos visages"
+  - B : "Vers un horizon d'apaisement"
+  - C : "L'équithérapie en prison"
+- **Fautes de frappe** : "Violater" → "Violer", "Juguer" → "Juger", "plainte, plainte" → "plainte", "Comprehension" → "Compréhension".
+- **Vocabulaire** : 6 sections reconstruites (5 thématiques + Expressions).
+  - Intrus retirés : "la défense", "le passible", "juger", "un procès".
+  - Manquants ajoutés : malfaiteur, présomption d'innocence, garde à vue, mise en examen, réquisitoire, relaxer, preuve, cour d'assises, tribunal correctionnel, viol, contravention, délit, crime...
+  - Corrigé : "aménagement de peine" (pas "arrangement"), "médiation restaurative".
+  - Ajout du bloc "Expressions" (juge et partie, ténor du barreau...).
+  - Images téléchargées : 23 nouvelles, 42 conservées.
+- **Grammaire** : reconstruite (voix passive, échauffement, tableau, PE).
+
+### Résultat
+- **Thème 1 à 98% aligné avec le PDF officiel**.
+- 83 images dans `images/`.
+- 3 cartes sans image (malfaiteur, réquisitoire, réinsertion — mots abstraits).
+
+### TODO
+- [ ] Images manquantes (malfaiteur, réquisitoire, réinsertion).
+- [ ] Pipeline Thème 2 (SOS démocratie).
+- [ ] PWA offline (cache `sw.js`).
+
+## [0.6.4] — 2026-12-06 — `fix(theme1): Thème 1 terminé à 98%`
+
+### Corrigé
+- **Titres des conteneurs** :
+  - A : "Je verrai toujours vos visages"
+  - B : "Vers un horizon d'apaisement"
+  - C : "L'équithérapie en prison"
+- **Fautes de frappe** : "Violater" → "Violer", "Juguer" → "Juger", 
+  "plainte, plainte" → "plainte", "Comprehension" → "Compréhension"
+- **Vocabulaire** : 6 sections reconstruites (5 thématiques + Expressions)
+  - Intrus retirés : "la défense", "le passible", "juger", "un procès"
+  - Manquants ajoutés : malfaiteur, présomption d'innocence, garde à vue, 
+    mise en examen, réquisitoire, relaxer, preuve, cour d'assises, 
+    tribunal correctionnel, viol, contravention, délit, crime...
+  - Corrigé : "aménagement de peine" (pas "arrangement"), 
+    "médiation restaurative" (pas juste "médiation")
+  - Ajout du bloc "Expressions" (juge et partie, ténor du barreau...)
+  - Images téléchargées : 23 nouvelles, 42 conservées
+- **Grammaire** : reconstruite (voix passive, échauffement, tableau, PE)
+
+### Résultat
+- **Thème 1 à 98% aligné avec le PDF officiel**
+- 83 images dans `images/`
+- 3 cartes sans image (malfaiteur, réquisitoire, réinsertion — mots abstraits)
+
+### TODO
+- [ ] Images manquantes (malfaiteur, réquisitoire, réinsertion)
+- [ ] Pipeline Thème 2 (SOS démocratie)
+- [ ] PWA offline (cache `sw.js`)
+
 ## [0.6.3] — 2026-12-03 — `fix(theme1): correction structurelle majeure`
 
 ### Corrigé

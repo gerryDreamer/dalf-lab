@@ -3,12 +3,10 @@ const app = $("#app");
 
 // Données globales
 let DATA = null;
-let STATE = {
-  xp: parseInt(localStorage.getItem("xp") || "0"),
-  completed: JSON.parse(localStorage.getItem("completed") || "{}")
-};
+let CURRENT_USER = null; // L'utilisateur actif
+let STATE = { xp: 0, completed: {} };
 
-// Variables de session (leçon en cours)
+// Variables de session
 let currentLesson = null;
 let currentQuestionIndex = 0;
 let currentScore = 0;
@@ -16,31 +14,129 @@ let currentSelection = null;
 let validQuestions = [];
 let currentFlashcardIndex = 0;
 
-// Petit utilitaire pour sécuriser l'affichage du texte
 window.escapeHtml = function(text) {
   if (!text) return "";
   return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
 };
 
-// Chargement des données
+// Chargement initial
 async function loadData() {
   app.innerHTML = '<p style="text-align:center; padding:40px; color:var(--mu)">Chargement du manuel...</p>';
   try {
     const r = await fetch("data/edito-c1.final-tree.json");
-    if (!r.ok) throw new Error("Fichier introuvable (as-tu lancé les scripts de génération ?)");
+    if (!r.ok) throw new Error("Fichier introuvable.");
     DATA = await r.json();
-    window.showHome();
+    window.showProfileSelector(); // On commence par le choix du profil
   } catch (e) {
-    app.innerHTML = `<p style="color:red; padding:20px;">Erreur de chargement : ${e.message}</p>`;
+    app.innerHTML = `<p style="color:red; padding:20px;">Erreur : ${e.message}</p>`;
   }
 }
 
-// --- 1. ACCUEIL (L'ARBRE) ---
-window.showHome = function() {
-  let html = `<header><h1>DALF Lab</h1><div class="xp">⭐ ${STATE.xp} XP</div></header><main><div class="unit-list">`;
+// --- 1. ÉCRAN DE SÉLECTION DE PROFIL ---
+window.showProfileSelector = async function() {
+  const users = await window.getAllUsers();
+  
+  let html = `<header><h1>DALF Lab</h1></header><main style="max-width:600px; margin:0 auto; padding:20px;">
+    <h2 style="text-align:center;">Qui apprend aujourd'hui ?</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-top:30px;">`;
+    
+  users.forEach(u => {
+    html += `<div class="unit-card" style="text-align:center; cursor:pointer;" onclick="window.loginUser('${u.id}')">
+      <div style="font-size:3rem;">👤</div>
+      <h3 style="margin:10px 0;">${window.escapeHtml(u.name)}</h3>
+      <p style="color:var(--mu); margin:0;">⭐ ${u.xp} XP</p>
+    </div>`;
+  });
+  
+  html += `</div>
+    <div style="margin-top:30px; text-align:center;">
+      <button class="btn-primary" style="max-width:300px; margin:0 auto;" onclick="window.createNewProfile()">+ Nouveau profil</button>
+    </div>
+  </main>`;
+  app.innerHTML = html;
+}
 
+window.createNewProfile = async function() {
+  // Créer une modal
+  const modal = document.createElement('div');
+  modal.id = 'modal-new-profile';
+  modal.style.cssText = `
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); display: flex; align-items: center;
+    justify-content: center; z-index: 1000;
+  `;
+  
+  modal.innerHTML = `
+    <div style="background: var(--cd); padding: 30px; border-radius: 16px; max-width: 400px; width: 90%; box-shadow: var(--shadow-hover);">
+      <h2 style="margin: 0 0 20px 0; color: var(--ac);">Nouveau profil</h2>
+      <input type="text" id="new-profile-name" placeholder="Ton nom..." 
+        style="width: 100%; padding: 12px; border: 2px solid var(--ln); border-radius: 10px; font-size: 1rem; margin-bottom: 20px;"
+        onkeypress="if(event.key==='Enter') window.validateNewProfile()">
+      <div style="display: flex; gap: 10px;">
+        <button class="sec" style="flex: 1;" onclick="window.closeModal()">Annuler</button>
+        <button class="btn-primary" style="flex: 1;" onclick="window.validateNewProfile()">Créer</button>
+      </div>
+    </div>
+  `;
+  
+  document.body.appendChild(modal);
+  document.getElementById('new-profile-name').focus();
+}
+
+window.validateNewProfile = async function() {
+  const name = document.getElementById('new-profile-name')?.value?.trim();
+  if (!name) {
+    alert("Entre un nom !");
+    return;
+  }
+  
+  const newUser = {
+    id: "user_" + Date.now(),
+    name: name,
+    xp: 0,
+    completed: {},
+    createdAt: new Date().toISOString()
+  };
+  
+  await window.saveUser(newUser);
+  window.closeModal();
+  window.loginUser(newUser.id);
+}
+
+window.closeModal = function() {
+  const modal = document.getElementById('modal-new-profile');
+  if (modal) modal.remove();
+}
+
+window.loginUser = async function(id) {
+  CURRENT_USER = await window.getUser(id);
+  if (!CURRENT_USER) return;
+  
+  // Mettre à jour l'état local
+  STATE.xp = CURRENT_USER.xp || 0;
+  STATE.completed = CURRENT_USER.completed || {};
+  
+  window.showHome();
+}
+
+// --- 2. ACCUEIL (L'ARBRE) ---
+window.showHome = function() {
+  if (!CURRENT_USER) {
+    window.showProfileSelector();
+    return;
+  }
+
+   let html = `<header>
+    <h1>DALF Lab</h1>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <div class="xp">⭐ ${STATE.xp} XP</div>
+      <button class="sec" onclick="window.showDashboard()" style="font-size:0.8rem; padding:5px 10px;">📊 Stats</button>
+      <button class="sec" onclick="window.logout()" style="font-size:0.8rem; padding:5px 10px;">👤 Profil</button>
+    </div>
+  </header>`;
+  
   DATA.themes.forEach(theme => {
-    // --- PARTIE MANUEL (une carte par conteneur A, B, C) ---
+    // Manuel
     const manuelConteneurs = theme.parties?.manuel?.conteneurs || [];
     manuelConteneurs.forEach(conteneur => {
       const sections = conteneur.sections || [];
@@ -61,7 +157,6 @@ window.showHome = function() {
         if (typeStr.includes("orale") || typeStr.includes("audiovisuelle")) icon = "🎧";
         if (typeStr.includes("ecrite")) icon = "✍️";
         
-        // Correction du label pour qu'il ne déborde pas
         let label = typeStr.split('_')[0];
         if (label.length > 10) label = label.substring(0, 10) + "...";
         
@@ -73,7 +168,7 @@ window.showHome = function() {
       html += `</div></div>`;
     });
 
-    // --- PARTIE CAHIER (une carte avec les niveaux de vocab, grammaire, ABR) ---
+    // Cahier
     const cahierSections = theme.parties?.cahier?.sections || [];
     if (cahierSections.length > 0) {
       html += `<div class="unit-card" style="border-left: 6px solid #d97706;">
@@ -113,7 +208,105 @@ window.showHome = function() {
   app.innerHTML = html;
 }
 
-// --- 2. DÉMARRAGE DE LA LEÇON ---
+// --- DASHBOARD DE PROGRESSION ---
+window.showDashboard = async function() {
+  const answers = await window.getUserAnswers(CURRENT_USER.id);
+  
+  // Calculer les stats
+  const totalQuestions = answers.length;
+  const correctAnswers = answers.filter(a => a.isCorrect).length;
+  const successRate = totalQuestions > 0 
+    ? Math.round((correctAnswers / totalQuestions) * 100) 
+    : 0;
+  
+  // Compter les leçons complétées par thème
+  const themesProgress = {};
+  DATA.themes.forEach(t => {
+    themesProgress[t.theme] = { 
+      total: 0, 
+      done: 0, 
+      titre: t.titre || `Thème ${t.theme}`
+    };
+  });
+  
+  // Manuel
+  DATA.themes.forEach(theme => {
+    const manuel = theme.parties?.manuel?.conteneurs || [];
+    manuel.forEach(c => {
+      c.sections?.forEach((s, idx) => {
+        const id = `T${theme.theme}-${c.lettre}-${idx}`;
+        themesProgress[theme.theme].total++;
+        if (STATE.completed[id]) themesProgress[theme.theme].done++;
+      });
+    });
+    // Cahier
+    const cahier = theme.parties?.cahier?.sections || [];
+    cahier.forEach((s, idx) => {
+      const id = `T${theme.theme}-cahier-${idx}`;
+      themesProgress[theme.theme].total++;
+      if (STATE.completed[id]) themesProgress[theme.theme].done++;
+    });
+  });
+  
+  let html = `<header>
+    <h1>DALF Lab</h1>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <div class="xp">⭐ ${STATE.xp} XP</div>
+      <button class="sec" onclick="window.showHome()" style="font-size:0.8rem; padding:5px 10px;">← Retour</button>
+    </div>
+  </header>
+  <main style="max-width:800px; margin:0 auto; padding:20px;">
+    <h2 style="color:var(--ac);">📊 Tableau de bord — ${window.escapeHtml(CURRENT_USER.name)}</h2>
+        <div style="display:flex; gap:10px; margin-bottom:20px;">
+      <button class="btn-primary" onclick="window.exportData()">💾 Exporter mes données</button>
+      <button class="sec" onclick="document.getElementById('import-file').click()" style="padding:15px;">📂 Importer</button>
+      <input type="file" id="import-file" accept=".json" style="display:none;" onchange="window.importData(event)">
+    </div>
+    
+    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:15px; margin:30px 0;">
+      <div class="unit-card" style="text-align:center; padding:20px;">
+        <div style="font-size:2.5rem;">⭐</div>
+        <h3 style="margin:10px 0;">${STATE.xp} XP</h3>
+        <p style="color:var(--mu); margin:0; font-size:0.85rem;">Total XP</p>
+      </div>
+      <div class="unit-card" style="text-align:center; padding:20px;">
+        <div style="font-size:2.5rem;">✅</div>
+        <h3 style="margin:10px 0;">${totalQuestions}</h3>
+        <p style="color:var(--mu); margin:0; font-size:0.85rem;">Questions répondues</p>
+      </div>
+      <div class="unit-card" style="text-align:center; padding:20px;">
+        <div style="font-size:2.5rem;">🎯</div>
+        <h3 style="margin:10px 0;">${successRate}%</h3>
+        <p style="color:var(--mu); margin:0; font-size:0.85rem;">Taux de réussite</p>
+      </div>
+    </div>
+    
+    <h3 style="margin-top:30px;">Progression par thème</h3>
+    <div style="display:flex; flex-direction:column; gap:12px; margin-top:15px;">`;
+  
+  Object.entries(themesProgress).forEach(([num, data]) => {
+    const pct = data.total > 0 ? Math.round((data.done / data.total) * 100) : 0;
+    html += `<div class="unit-card" style="padding:15px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong>Thème ${num} — ${window.escapeHtml(data.titre)}</strong>
+        <span style="color:var(--mu); font-size:0.85rem;">${data.done}/${data.total} sections</span>
+      </div>
+      <div style="height:8px; background:var(--ln); border-radius:4px; overflow:hidden;">
+        <div style="height:100%; width:${pct}%; background:var(--ok); border-radius:4px; transition:width 0.3s;"></div>
+      </div>
+    </div>`;
+  });
+  
+  html += `</div></main>`;
+  app.innerHTML = html;
+}
+
+window.logout = function() {
+  CURRENT_USER = null;
+  window.showProfileSelector();
+}
+
+// --- 3. DÉMARRAGE DE LA LEÇON ---
 window.startLesson = function(themeId, conteneurLettre, sectionIdx, partie) {
   const theme = DATA.themes.find(t => t.theme == themeId);
   let section;
@@ -130,39 +323,33 @@ window.startLesson = function(themeId, conteneurLettre, sectionIdx, partie) {
   currentLesson = section;
   const typeStr = (section.type || "leçon").toLowerCase().trim();
 
-  // --- CAS 1 : Vocabulaire avec flashcards (PRIORITÉ ABSOLUE) ---
   if (section.flashcards && section.flashcards.length > 0) {
     currentFlashcardIndex = 0;
     window.renderFlashcards(section);
     return;
   }
 
-  // --- CAS 2 : Grammaire ---
   if (typeStr === "grammaire") {
     window.grammaireState = { etape: "echauffement" };
     window.renderGrammaire();
     return;
   }
 
-  // --- CAS 3 : Production écrite ---
   if (typeStr === "production_ecrite") {
     window.renderProductionEcrite();
     return;
   }
 
-  // --- CAS 4 : Production orale (écran dédié avec minuteur) ---
   if (typeStr === "production_orale") {
     window.renderProductionOrale();
     return;
   }
 
-  // --- CAS 4b : Exercices officiels du livre ---
   if (typeStr === "exercices_livre") {
     window.renderExercicesLivre(section);
     return;
   }
 
-  // --- CAS 5 : QCM classique (À bâtons rompus, Compréhension, Quiz, Manuel) ---
   validQuestions = (section.questions || []).filter(q => 
     q.texte && q.texte.trim() !== "" && q.texte.toLowerCase() !== "undefined"
   );
@@ -177,7 +364,7 @@ window.startLesson = function(themeId, conteneurLettre, sectionIdx, partie) {
   window.renderQuestion();
 }
 
-// --- 3. MOTEUR DE QUESTION (QCM) ---
+// --- 4. MOTEUR DE QUESTION (QCM) ---
 window.renderQuestion = function() {
   if (currentQuestionIndex >= validQuestions.length) {
     window.completeLesson();
@@ -192,14 +379,12 @@ window.renderQuestion = function() {
     <div class="progress-bar"><i style="width:${progress}%"></i></div>
     <button class="sec" onclick="window.showHome()" style="align-self:flex-start; margin-bottom:20px;">✕ Quitter</button>`;
 
-  // CORRECTIF : On affiche le texte dès qu'il existe, peu importe le type
   if (currentLesson.texte_lecture && currentLesson.texte_lecture.trim() !== "") {
     html += `<div style="background:var(--cd); padding:15px; border-radius:8px; border:1px solid var(--ln); margin-bottom:20px; max-height:200px; overflow-y:auto;">
       <p style="font-size:0.9rem; margin:0; font-family:Georgia, serif;">${window.escapeHtml(currentLesson.texte_lecture)}</p>
     </div>`;
   }
 
-   // 🎬 VIDÉO YOUTUBE (si présente)
   if (currentLesson.video_url && currentLesson.video_url.trim() !== "") {
     html += `<div style="background:var(--cd); padding:15px; border-radius:8px; border:1px solid var(--ln); margin-bottom:20px;">
       <p style="font-size:0.9rem; margin:0 0 10px 0;"><b>🎬 Regardez la vidéo :</b></p>
@@ -212,7 +397,6 @@ window.renderQuestion = function() {
     </div>`;
   }
 
-  // 🎧 AUDIO (si présent, et si pas de vidéo pour éviter le doublon)
   if (currentLesson.audio && currentLesson.audio.trim() !== "" && currentLesson.audio !== "Non spécifié") {
     html += `<div style="background:var(--cd); padding:15px; border-radius:8px; border:1px solid var(--ln); margin-bottom:20px;">
       <p style="font-size:0.9rem; margin:0 0 10px 0;"><b>🎧 Écoutez l'audio :</b></p>
@@ -236,7 +420,7 @@ window.renderQuestion = function() {
        </div>`;
     }
     html += `${indices}
-    <textarea class="editor-area" placeholder="Rédigez votre réponse, vos idées ou vos arguments ici..."></textarea>`;
+    <textarea id="open-textarea" class="editor-area" placeholder="Rédigez votre réponse, vos idées ou vos arguments ici..."></textarea>`;
   }
 
   html += `<div id="feedback" style="min-height: 60px; margin-top:20px;"></div>
@@ -253,7 +437,7 @@ window.selectOption = function(index) {
   document.getElementById(`opt-${index}`).classList.add('selected');
 }
 
-// --- 4. VÉRIFICATION DE LA RÉPONSE ---
+// --- 5. VÉRIFICATION DE LA RÉPONSE ---
 window.checkAnswer = function() {
   const q = validQuestions[currentQuestionIndex];
   const btn = document.getElementById("btn-action");
@@ -266,6 +450,7 @@ window.checkAnswer = function() {
   }
 
   if (q.choix && q.choix.length > 0) {
+    // QCM
     if (currentSelection === null) return; 
     const isCorrect = (currentSelection === q.bonne);
     
@@ -281,18 +466,49 @@ window.checkAnswer = function() {
     } else {
       fb.innerHTML = `<div class="fb b">❌ La bonne réponse était : ${window.escapeHtml(q.choix[q.bonne])}</div>`;
     }
+    
+    // 💾 Sauvegarder dans IndexedDB
+    if (CURRENT_USER) {
+      window.saveAnswer(CURRENT_USER.id, window.currentLessonId, currentQuestionIndex, {
+        isCorrect: isCorrect,
+        userChoice: currentSelection,
+        questionText: q.texte
+      });
+    }
   } else {
-    fb.innerHTML = `<div class="fb g">✅ Réponse enregistrée. (Correction IA à venir).</div>`;
+    // Question ouverte
+    const reponseUser = document.getElementById("open-textarea")?.value || "";
+    
+    if (q.corrige_ia) {
+      fb.innerHTML = `
+        <div style="background:var(--ac-light); padding:15px; border-radius:8px; margin-bottom:15px;">
+          <p style="margin:0 0 5px 0; font-weight:bold; color:var(--ac);">🤖 Proposition de correction :</p>
+          <p style="margin:0; font-size:0.95rem; line-height:1.6;">${window.escapeHtml(q.corrige_ia)}</p>
+        </div>
+        <div class="fb g" style="background:#d1fae5; padding:10px; border-radius:8px; font-weight:bold; color:#047857;">✅ Réponse enregistrée.</div>
+      `;
+    } else {
+      fb.innerHTML = `<div class="fb g">✅ Réponse enregistrée. (Correction à venir).</div>`;
+    }
+    
+    // 💾 Sauvegarder la réponse ouverte
+    if (CURRENT_USER) {
+      window.saveAnswer(CURRENT_USER.id, window.currentLessonId, currentQuestionIndex, {
+        isCorrect: null,
+        userChoice: null,
+        userText: reponseUser,
+        questionText: q.texte
+      });
+    }
   }
 
   btn.textContent = "Continuer";
 };
-
-// --- 5. MOTEUR DE FLASHCARDS ---
+// --- 6. FLASHCARDS (Moteur simplifié) ---
 window.renderFlashcards = function(section) {
   const cards = section.flashcards;
   if (!cards || cards.length === 0) {
-    alert("Aucune flashcard générée pour cette section.");
+    alert("Aucune flashcard générée.");
     window.showHome();
     return;
   }
@@ -341,113 +557,52 @@ window.nextCard = function() {
   window.renderFlashcards(currentLesson);
 }
 
-// --- 6. MOTEUR GRAMMAIRE ---
+// --- 7. GRAMMAIRE (Simplifié) ---
 window.renderGrammaire = function() {
   const g = currentLesson;
   const etape = window.grammaireState.etape;
 
   const etapes = ["echauffement", "fonctionnement", "entrainement"];
-  const labels = {
-    echauffement: "1. Échauffement",
-    fonctionnement: "2. Règle",
-    entrainement: "3. Entraînement"
-  };
+  const labels = { echauffement: "1. Échauffement", fonctionnement: "2. Règle", entrainement: "3. Entraînement" };
   const idxEtape = etapes.indexOf(etape);
   const progress = ((idxEtape + 1) / etapes.length) * 100;
 
   let contenu = "";
 
-  // ÉTAPE 1 : ÉCHAUFFEMENT
   if (etape === "echauffement") {
     const e = g.echauffement;
-    let texte = "";
-    if (typeof e === "string") texte = e;
-    else if (e && e.consigne) texte = e.consigne;
-    else if (e && e.texte) texte = e.texte;
-    
-    contenu = `
-      <h2 style="margin-top:20px;">🔥 Échauffement</h2>
-      <p style="color:var(--mu); font-size:0.9rem;">Notion : <b>${window.escapeHtml(g.notion || "")}</b></p>
-      ${texte ? `<div style="background:var(--cd); padding:15px; border-radius:10px; border:1px solid var(--ln); margin:20px 0;">
-        <p style="margin:0; font-size:1.1rem; line-height:1.6;">${window.escapeHtml(texte)}</p>
-      </div>` : ""}
-    `;
+    let texte = typeof e === "string" ? e : (e?.consigne || e?.texte || "");
+    contenu = `<h2>🔥 Échauffement</h2><p>Notion : <b>${window.escapeHtml(g.notion || "")}</b></p>
+      ${texte ? `<div style="background:var(--cd); padding:15px; border-radius:10px; border:1px solid var(--ln);">${window.escapeHtml(texte)}</div>` : ""}`;
   }
 
-  // ÉTAPE 2 : RÈGLE
   if (etape === "fonctionnement") {
     const f = g.fonctionnement;
-    let texte = "";
-    if (typeof f === "string") texte = f;
-    else if (f && f.regle) texte = f.regle;
-    else if (f && f.texte) texte = f.texte;
-    
-    contenu = `
-      <h2 style="margin-top:20px;">📝 Règle de grammaire</h2>
-      <p style="color:var(--mu); font-size:0.9rem;">Notion : <b>${window.escapeHtml(g.notion || "")}</b></p>
-      ${texte ? `<div style="background:var(--ac-light); padding:15px; border-radius:10px; border-left:4px solid var(--ac); margin:20px 0;">
-        <p style="margin:0; font-size:1rem; line-height:1.6;">${window.escapeHtml(texte)}</p>
-      </div>` : "<p style='color:var(--mu);'>Aucune règle détaillée disponible.</p>"}
-    `;
+    let texte = typeof f === "string" ? f : (f?.regle || f?.texte || "");
+    contenu = `<h2>📝 Règle de grammaire</h2><p>Notion : <b>${window.escapeHtml(g.notion || "")}</b></p>
+      ${texte ? `<div style="background:var(--ac-light); padding:15px; border-radius:10px; border-left:4px solid var(--ac);">${window.escapeHtml(texte)}</div>` : ""}`;
   }
 
-  // ÉTAPE 3 : ENTRAÎNEMENT
   if (etape === "entrainement") {
     if (g.exercices_qcm && g.exercices_qcm.length > 0) {
       validQuestions = g.exercices_qcm;
-      currentQuestionIndex = 0;
-      currentScore = 0;
-      window.renderQuestion(); 
-      return;
+      currentQuestionIndex = 0; currentScore = 0; window.renderQuestion(); return;
     }
-
     if (g.questions && g.questions.length > 0) {
       validQuestions = g.questions;
-      currentQuestionIndex = 0;
-      currentScore = 0;
-      window.renderQuestion(); 
-      return;
+      currentQuestionIndex = 0; currentScore = 0; window.renderQuestion(); return;
     }
-
-    const e = g.entrainement;
-    let exercices = [];
-    if (typeof e === "string") exercices = [e];
-    else if (Array.isArray(e)) exercices = e;
-    else if (e && e.exercices) exercices = e.exercices;
-    else if (e && e.consigne) exercices = [e.consigne];
-    else if (e && e.texte) exercices = [e.texte];
-
-    contenu = `
-      <h2 style="margin-top:20px;">🎯 Entraînement</h2>
-      <p style="color:var(--mu); font-size:0.9rem;">Notion : <b>${window.escapeHtml(g.notion || "")}</b></p>
-    `;
-
-    if (exercices.length > 0) {
-      contenu += `<div style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">`;
-      exercices.forEach((ex, i) => {
-        let txt = typeof ex === "string" ? ex : (ex.texte || ex.consigne || "");
-        contenu += `<div style="background:var(--cd); padding:15px; border-radius:10px; border:1px solid var(--ln); font-size:1rem; line-height:1.5;">
-          ${exercices.length > 1 ? `<b>${i+1}.</b> ` : ""}${window.escapeHtml(txt)}
-        </div>`;
-      });
-      contenu += `</div>`;
-    } else {
-      contenu += `<p style="color:var(--mu);">Exercices à venir.</p>`;
-    }
+    contenu = `<h2>🎯 Entraînement</h2><p style="color:var(--mu);">Exercices à venir.</p>`;
   }
 
-  let btnLabel = "Suivant";
-  let btnAction = "window.grammaireNext()";
-  if (etape === "entrainement") {
-    btnLabel = "Terminer";
-    btnAction = "window.completeLesson()";
-  }
+  let btnLabel = etape === "entrainement" ? "Terminer" : "Suivant";
+  let btnAction = etape === "entrainement" ? "window.completeLesson()" : "window.grammaireNext()";
 
   app.innerHTML = `<div class="player-screen">
     <div class="progress-bar"><i style="width:${progress}%"></i></div>
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
       <button class="sec" onclick="window.showHome()">✕ Quitter</button>
-      <span style="color:var(--mu); font-size:0.9rem;">${labels[etape]}</span>
+      <span style="color:var(--mu);">${labels[etape]}</span>
     </div>
     ${contenu}
     <button class="btn-primary" style="margin-top:30px;" onclick="${btnAction}">${btnLabel}</button>
@@ -463,7 +618,7 @@ window.grammaireNext = function() {
   }
 };
 
-// --- 7. MOTEUR PRODUCTION ÉCRITE ---
+// --- 8. PRODUCTION ÉCRITE ---
 window.renderProductionEcrite = function() {
   const p = currentLesson;
   const storageKey = `prod_${window.currentLessonId}`;
@@ -471,66 +626,57 @@ window.renderProductionEcrite = function() {
 
   app.innerHTML = `<div class="player-screen">
     <div class="progress-bar"><i style="width:50%"></i></div>
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
       <button class="sec" onclick="window.showHome()">✕ Quitter</button>
-      <span style="color:var(--mu); font-size:0.9rem;">✍️ Production écrite</span>
+      <span style="color:var(--mu);">✍️ Production écrite</span>
     </div>
-    <h2 style="margin-top:20px;">✍️ ${window.escapeHtml(p.titre || "Production écrite")}</h2>
+    <h2>✍️ ${window.escapeHtml(p.titre || "Production écrite")}</h2>
     <div style="background:var(--cd); padding:15px; border-radius:10px; border-left:4px solid var(--ac); margin:20px 0;">
-      <p style="margin:0 0 6px 0; font-weight:bold; color:var(--ac);">Consigne</p>
-      <p style="margin:0; line-height:1.6;">${window.escapeHtml(p.consigne || "")}</p>
+      <p style="margin:0 0 6px 0; font-weight:bold;">Consigne</p>
+      <p style="margin:0;">${window.escapeHtml(p.consigne || "")}</p>
     </div>
     <textarea id="prod-textarea" class="editor-area" style="min-height:280px;"
-      placeholder="Rédigez votre texte ici..."
-      oninput="window.saveProduction()">${window.escapeHtml(saved)}</textarea>
-    <p id="prod-status" style="color:var(--mu); font-size:0.85rem; text-align:right; margin-top:-8px;">
-      ${saved ? "💾 Brouillon restauré" : ""}
-    </p>
-    <button class="btn-primary" style="margin-top:20px;" onclick="window.completeLesson()">Terminer</button>
+      placeholder="Rédigez votre texte ici..." oninput="window.saveProduction()">${window.escapeHtml(saved)}</textarea>
+    <p id="prod-status" style="color:var(--mu); font-size:0.85rem; text-align:right;">${saved ? "💾 Brouillon restauré" : ""}</p>
+    <button class="btn-primary" onclick="window.completeLesson()">Terminer</button>
   </div>`;
 };
 
 window.saveProduction = function() {
   const ta = document.getElementById("prod-textarea");
-  const status = document.getElementById("prod-status");
   if (!ta) return;
-  const key = `prod_${window.currentLessonId}`;
-  localStorage.setItem(key, ta.value);
-  if (status) {
-    status.textContent = "💾 Enregistré à " + new Date().toLocaleTimeString();
-  }
+  localStorage.setItem(`prod_${window.currentLessonId}`, ta.value);
+  const status = document.getElementById("prod-status");
+  if (status) status.textContent = "💾 Enregistré à " + new Date().toLocaleTimeString();
 };
 
-// --- 7b. MOTEUR PRODUCTION ORALE (avec minuteur) ---
+// --- 9. PRODUCTION ORALE ---
 window.renderProductionOrale = function() {
   const p = currentLesson;
-  
   app.innerHTML = `<div class="player-screen">
     <div class="progress-bar"><i style="width:100%"></i></div>
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
       <button class="sec" onclick="window.showHome()">✕ Quitter</button>
-      <span style="color:var(--mu); font-size:0.9rem;">🗣️ Production orale</span>
+      <span style="color:var(--mu);">🗣️ Production orale</span>
     </div>
-    <h2 style="margin-top:20px;">🗣️ ${window.escapeHtml(p.titre || "Production orale")}</h2>
+    <h2>🗣️ ${window.escapeHtml(p.titre || "Production orale")}</h2>
     <div style="background:var(--cd); padding:15px; border-radius:10px; border-left:4px solid #d97706; margin:20px 0;">
-      <p style="margin:0 0 6px 0; font-weight:bold; color:#d97706;">Consigne</p>
-      <p style="margin:0; line-height:1.6;">${window.escapeHtml(p.consigne || "Préparez votre intervention orale.")}</p>
+      <p style="margin:0 0 6px 0; font-weight:bold;">Consigne</p>
+      <p style="margin:0;">${window.escapeHtml(p.consigne || "Préparez votre intervention.")}</p>
     </div>
     <div style="text-align:center; margin:30px 0;">
       <div id="timer-display" style="font-size:4rem; font-weight:bold; color:var(--ac);">00:00</div>
-      <p style="color:var(--mu); font-size:0.9rem;">Temps de préparation</p>
-      <button id="btn-timer" class="btn-primary" style="margin-top:15px; max-width:200px;" onclick="window.toggleTimer()">Démarrer le minuteur</button>
+      <p style="color:var(--mu);">Temps de préparation</p>
+      <button id="btn-timer" class="btn-primary" style="max-width:200px; margin:15px auto;" onclick="window.toggleTimer()">Démarrer</button>
     </div>
-    <button class="btn-primary" style="margin-top:20px;" onclick="window.completeLesson()">Terminer</button>
+    <button class="btn-primary" onclick="window.completeLesson()">Terminer</button>
   </div>`;
-  
   window.timerState = { active: false, seconds: 0, interval: null };
 };
 
 window.toggleTimer = function() {
   const btn = document.getElementById("btn-timer");
   const display = document.getElementById("timer-display");
-  
   if (window.timerState.active) {
     clearInterval(window.timerState.interval);
     window.timerState.active = false;
@@ -547,37 +693,33 @@ window.toggleTimer = function() {
   }
 };
 
-// --- 7c. MOTEUR EXERCICES DU LIVRE ---
+// --- 10. EXERCICES DU LIVRE ---
 window.renderExercicesLivre = function(section) {
   const exercices = section.exercices || [];
-  
   let html = `<div class="player-screen">
     <div class="progress-bar"><i style="width:100%"></i></div>
-    <button class="sec" onclick="window.showHome()" style="align-self:flex-start; margin-bottom:20px;">✕ Quitter</button>
-    <h2 style="margin-top:20px;">📚 ${window.escapeHtml(section.titre)}</h2>
+    <button class="sec" onclick="window.showHome()" style="margin-bottom:20px;">✕ Quitter</button>
+    <h2>📚 ${window.escapeHtml(section.titre)}</h2>
     <p style="color:var(--mu);">${window.escapeHtml(section.description || "")}</p>`;
   
   if (exercices.length === 0) {
-    html += `<p style="color:var(--mu);">Aucun exercice disponible.</p>`;
+    html += `<p style="color:var(--mu);">Aucun exercice.</p>`;
   } else {
     html += `<div style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">`;
-    exercices.forEach((ex, i) => {
+    exercices.forEach((ex) => {
       html += `<div style="background:var(--cd); padding:15px; border-radius:10px; border:1px solid var(--ln); border-left:4px solid var(--ac);">
         <p style="margin:0 0 6px 0; font-weight:bold; color:var(--ac);">Exercice ${ex.id} — ${ex.type}</p>
-        <p style="margin:0; line-height:1.6;">${window.escapeHtml(ex.consigne)}</p>
+        <p style="margin:0;">${window.escapeHtml(ex.consigne)}</p>
       </div>`;
     });
     html += `</div>`;
   }
-  
-  html += `<button class="btn-primary" style="margin-top:30px;" onclick="window.completeLesson()">Terminer</button>
-  </div>`;
-  
+  html += `<button class="btn-primary" style="margin-top:30px;" onclick="window.completeLesson()">Terminer</button></div>`;
   app.innerHTML = html;
 };
 
-// --- 8. FIN DE LEÇON ---
-window.completeLesson = function() {
+// --- 11. FIN DE LEÇON (Sauvegarde IndexedDB) ---
+window.completeLesson = async function() {
   currentFlashcardIndex = 0;
 
   let gainedXP = 20;
@@ -599,6 +741,15 @@ window.completeLesson = function() {
 
   STATE.xp += gainedXP;
   STATE.completed[window.currentLessonId] = true;
+
+  // Sauvegarde dans IndexedDB (via db.js)
+  if (CURRENT_USER) {
+    CURRENT_USER.xp = STATE.xp;
+    CURRENT_USER.completed = STATE.completed;
+    await window.saveUser(CURRENT_USER);
+  }
+
+  // (Optionnel) Sauvegarde dans localStorage pour compatibilité
   localStorage.setItem("xp", STATE.xp);
   localStorage.setItem("completed", JSON.stringify(STATE.completed));
 
@@ -609,6 +760,59 @@ window.completeLesson = function() {
     <p style="color:var(--ac); font-weight:bold; font-size:1.2rem;">+${gainedXP} XP</p>
     <button class="btn-primary" style="margin-top:30px;" onclick="window.showHome()">Retour à l'accueil</button>
   </div>`;
+}
+
+// --- EXPORT / IMPORT ---
+window.exportData = async function() {
+  try {
+    const data = await window.exportUserData(CURRENT_USER.id);
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `dalf-lab_${CURRENT_USER.name}_${new Date().toISOString().split('T')[0]}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    
+    alert("✅ Sauvegarde téléchargée !");
+  } catch (e) {
+    alert("❌ Erreur lors de l'export : " + e.message);
+  }
+}
+
+window.importData = async function(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      
+      if (!data.user || !data.user.name) {
+        alert("❌ Fichier invalide.");
+        return;
+      }
+      
+      const confirmImport = confirm(
+        `Importer le profil "${data.user.name}" ?\n` +
+        `Cela va écraser les données existantes si le profil existe déjà.`
+      );
+      
+      if (!confirmImport) return;
+      
+      const newId = await window.importUserData(data);
+      alert("✅ Importation réussie !");
+      
+      // Recharger le profil
+      window.loginUser(newId);
+      
+    } catch (err) {
+      alert("❌ Erreur d'importation : " + err.message);
+    }
+  };
+  reader.readAsText(file);
 }
 
 // Démarrage de l'application
