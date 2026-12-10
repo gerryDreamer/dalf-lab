@@ -12,3 +12,39 @@ video/
 # Système
 node_modules/
 .DS_Store
+oldapp.js
+oldindex.html
+*.cassé
+*.casse
+old.sw.js
+python-server.txt
+tools/extract.v1.py.bak
+tools/extract.v2.py.bak
+text-editor.txt
+text-edito.txt
+text-edito.txt
+old-text-edito.txt
+__pycache__/
+*.pyc
+tools/__pycache__/
+edito.html
+oldREADME.md
+# Outils archivés / temporaires
+tools/debug-theme.py
+tools/poc.mjs
+tools/test-layout.py
+tools/out/
+docs/*.old
+docs/parser.txt
+IA/gemini
+IA/
+audios/*.mp3
+#images/*.jpg
+#images/*.png
+#images/*.jpeg
+*~
+
+# Backups
+*.bak*
+*.json.bak*
+.env

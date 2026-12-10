@@ -1,0 +1,1361 @@
+{
+  "theme": 3,
+  "titre": "Osé, le changement !",
+  "objectifs": [
+    "Comprendre le concept de changement",
+    "Débattre du changement",
+    "Distinguer les différentes valeurs de tout"
+  ],
+  "parties": {
+    "manuel": {
+      "conteneurs": [
+        {
+          "lettre": "A",
+          "titre": "A. Change toujours, tu m’intéresses…",
+          "sections": [
+            {
+              "type": "comprehension_ecrite",
+              "origine": "pdf",
+              "titre": "Compréhension écrite",
+              "texte_lecture": "CHANGEMENT : aucun mot n’est plus trompeur, insuffisant, ramasse-tout – et peut-être inutile. On ne change pas de coiffure comme on change de vie, de conjoint, de métier ou de nationalité. Il y a tant de changements possibles ! Choisis ou subis (mais de tout changement, même choisi, nous aurons à subir les imprévus) ; petits ou grands (mais chacun sait que de petits changements peuvent parfois conduire à de grands bouleversements) ; heureux ou douloureux (mais toutes les écoles de sagesse nous recommandent de suspendre nos jugements sur le changement : qui sait si ce qui nous afflige aujourd’hui ne se révélera pas une chance demain ?) ... Alors, peut-être devrions-nous renoncer à l’usage du mot, et lui préférer des termes plus précis, des synonymes nuancés : modifier, ajuster (changements de détail) ; évoluer, se renouveler (changements de surface) ; chambouler, révolutionner...\n\nIl n’existe d’ailleurs pas de terme opposé aussi fourre-tout que « changement » : on peut faire preuve d’immobilisme (on ne change rien par passivité), de conservatisme (on ne change rien par lutte active contre la nouveauté), de passivité (on n’est ni pour ni contre le changement, juste contre toute forme d’effort et de décision)... Les études de psychologie scientifique montrent la coexistence dans nos cerveaux à la fois d’une aversion à l’incertitude et d’un appétit pour la nouveauté. D’où la tension en chacun de nous entre l’envie et la peur du changement. Mais le changement reste plus valorisé que le non-changement, comme s’il révélait chez l’humain une obscure nécessité.\n\nC’est pourquoi nous avons construit à propos du changement des savoirs et des règles, qui relèvent souvent plus d’un art que d’une science. Nous identifions ses étapes, de difficulté croissante : d’abord décider, puis initier, enfin maintenir le changement (prendre une résolution ou une décision n’est rien, c’est s’y tenir qui est tout). Puis ses obstacles : le manque de méthode et de persévérance, certes, mais aussi la peur du changement (que vais-je perdre et que vais-je gagner ?), la paresse, les regrets...\n\nEt une dernière interrogation, lancinante : tout changement n’est-il qu’une illusion ? Une de mes patientes, déprimée chronique, me racontait ainsi : « Tous mes proches me disent de changer des choses dans ma vie : mon logement, mon travail, m’occuper de moi, partir en vacances... Ils ne se rendent pas compte que je peux déprimer partout ! » Au fond, la finalité de tout changement de vie extérieure est d’aller vers un mieux intérieur, d’être plus heureux, plus épanoui, moins stressé.\n\nAlors n’y aurait-il de vrai changement que psychologique ? Bien sûr que non, les liens sont simplement à double sens : le changement environnemental facilite le changement mental mais ne le garantit pas ; et le changement psychique a besoin, pour s’accomplir, de s’appuyer sur des changements physiques ou symboliques. Quand je vous le disais, que ce terme « changement » est plein de fourberie !\n\nMais il y a pourtant une certitude : le changement est inévitable dans nos vies. Car la vie, par définition, est le changement même, elle est une suite de changements constants. Montaigne le notait avec malice et poésie : « Le monde n’est qu’une branloire pérenne : toutes choses y branlent sans cesse, la terre, les rochers du Caucase, les pyramides d’Égypte : et du branle public, et du leur. La constance même n’est autre chose qu’un branle plus languissant. » (Essais, III, 2.) Que nous le voulions ou non, notre vie change, et nous avec, et il n’est en notre pouvoir que d’accélérer ou de freiner le phénomène. Ce qui n’est déjà pas si mal...\n\nChristophe André, Le 1 hebdo, 14 août 2018.",
+              "questions": [
+                {
+                  "numero": 1,
+                  "texte": "Observez l’image de l’article, que vous évoque-t-elle ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 2,
+                  "texte": "Que veut dire l’auteur quand il qualifie le terme changement de « ramasse-tout » (l. 2) ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 3,
+                  "texte": "Quelle suggestion émet-il pour éviter cet écueil ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 4,
+                  "texte": "Comment pourrait-on caractériser l’attitude de l’être humain par rapport au changement ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 5,
+                  "texte": "Comment cela se traduit-il concrètement quand on opte pour le changement ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 6,
+                  "texte": "Quelle relation l’auteur établit-il entre changement de vie et bien-être psychique ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 7,
+                  "texte": "Selon vous, pourquoi l’auteur qualifie-t-il les propos de Montaigne de « malicieux » ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 8,
+                  "texte": "Quelle conclusion l’auteur tire-t-il sur le changement ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 9,
+                  "texte": "Le titre du document fait référence à l’expression « cause toujours, tu m’intéresses » que l’on emploie de façon ironique pour signaler à son interlocuteur(-trice) que l’on est conscient(e) qu’il/elle n’est pas intéressé(e) par ce qu’on lui dit. Ici, quelle est la tonalité du titre ? Comment peut-on l’interpréter ? Quel autre titre pourriez-vous donner à cet article ?",
+                  "type": "tache_ouverte"
+                }
+              ]
+            },
+            {
+              "type": "production_orale",
+              "origine": "pdf",
+              "titre": "Production orale",
+              "questions": [
+                {
+                  "numero": 10,
+                  "texte": "À deux ! Discutez du changement à l’aide des questions suivantes.",
+                  "type": "tache_ouverte",
+                  "sous_questions": [
+                    {
+                      "numero": "a",
+                      "texte": "Aimez-vous le changement ? Pourquoi ?"
+                    },
+                    {
+                      "numero": "b",
+                      "texte": "Comment votre rapport au changement a-t-il évolué au fil du temps ?"
+                    },
+                    {
+                      "numero": "c",
+                      "texte": "D’après vous, quels sont les grands changements qu’un être humain peut être amené à vivre dans une vie ?"
+                    },
+                    {
+                      "numero": "d",
+                      "texte": "Quels grands changements sociétaux, religieux, économiques ont marqué votre pays ? Présentez celui de votre choix."
+                    },
+                    {
+                      "numero": "e",
+                      "texte": "À votre avis, quels sont les grands changements à venir ?"
+                    },
+                    {
+                      "numero": "f",
+                      "texte": "Actuellement, le changement est plus valorisé qu’avant. Selon vous, pourquoi ?"
+                    },
+                    {
+                      "numero": "g",
+                      "texte": "Que pensez-vous du lien entre changement intérieur et changement extérieur évoqué par Christophe André ?"
+                    },
+                    {
+                      "numero": "h",
+                      "texte": "Pour vous, changer de vie, ce serait changer de… ?"
+                    }
+                  ]
+                },
+                {
+                  "numero": 11,
+                  "texte": "Débat DALF C1 : Changer de vie pour s’épanouir, se réaliser est un luxe que tout le monde ne peut pas se permettre.",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 12,
+                  "texte": "Monologue suivi : Présentez un livre ou un article de développement personnel sur le changement de vie, puis donnez votre avis.",
+                  "type": "tache_ouverte"
+                }
+              ]
+            },
+            {
+              "type": "production_ecrite",
+              "origine": "pdf",
+              "titre": "Production écrite",
+              "questions": [
+                {
+                  "numero": 13,
+                  "texte": "Face à la crise climatique, qu’est-ce que le/la militant(e) (tourné(e) vers le terrain) et le/la méditant(e) (tourné(e) vers son intériorité) peuvent apporter comme changements ?",
+                  "type": "tache_ouverte"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "lettre": "B",
+          "titre": "B. Changer de métier, oui…",
+          "sections": [
+            {
+              "type": "comprehension_orale",
+              "origine": "pdf",
+              "titre": "Compréhension orale",
+              "audio": "editoc1_piste_08.mp3",
+              "consigne": "Écoutez un extrait de l’émission Grand bien vous fasse, consacrée au changement de métier. Répondez aux questions ci-dessous. Puis réécoutez-le et complétez vos réponses.",
+              "questions": [
+                {
+                  "numero": 1,
+                  "texte": "Quel changement professionnel Christophe Vasseur a-t-il effectué ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 2,
+                  "texte": "Quels constats a-t-il faits quant à la formation ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 3,
+                  "texte": "Face à cela, comment a-t-il rebondi pour apprendre son nouveau métier ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 4,
+                  "texte": "Comment a-t-il assuré sa subsistance pendant cette phase de transition professionnelle et pourquoi ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 5,
+                  "texte": "De quoi Christophe Vasseur qualifie-t-il cette activité transitoire et plus largement, qu’en pense-t-il dans le cadre d’une reconversion professionnelle ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 6,
+                  "texte": "Qu’apprend-on sur sa boutique ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 7,
+                  "texte": "Que diriez-vous de son style ? Justifiez.",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 8,
+                  "texte": "Quel concept développé par Matthew Crawford le témoignage de Christophe Vasseur illustre-t-il selon Marie Robert ?",
+                  "type": "tache_ouverte"
+                }
+              ]
+            },
+            {
+              "type": "production_orale",
+              "origine": "pdf",
+              "titre": "Production orale",
+              "questions": [
+                {
+                  "numero": 9,
+                  "texte": "À deux ! Discutez du changement professionnel à l’aide des questions suivantes.",
+                  "type": "tache_ouverte",
+                  "sous_questions": [
+                    {
+                      "numero": "a",
+                      "texte": "Aimeriez-vous changer de métier ? Pourquoi ? Et pour faire quoi ?"
+                    },
+                    {
+                      "numero": "b",
+                      "texte": "Qu’est-ce qui vous en empêche ? Que pensez-vous de ces freins ?"
+                    },
+                    {
+                      "numero": "c",
+                      "texte": "À quoi seriez-vous prêt(e) à renoncer ? À quoi ne seriez-vous pas prêt(e) à renoncer ?"
+                    },
+                    {
+                      "numero": "d",
+                      "texte": "D’après vous, quels sont les signes qui indiquent qu’il est temps de changer de métier ?"
+                    },
+                    {
+                      "numero": "e",
+                      "texte": "Quelles questions doit-on se poser quand on envisage de changer de profession ?"
+                    },
+                    {
+                      "numero": "f",
+                      "texte": "Quels écueils doit-on éviter ?"
+                    },
+                    {
+                      "numero": "g",
+                      "texte": "Quelle est la place de l’accompagnement dans un changement professionnel réussi, selon vous ?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "production_ecrite",
+              "origine": "pdf",
+              "titre": "Production écrite",
+              "questions": [
+                {
+                  "numero": 10,
+                  "texte": "En France, de nombreuses personnes ont tout quitté pour ouvrir une chambre d’hôtes ; on parle d’ailleurs de « syndrome de la chambre d’hôtes ». À votre avis, quelles envies, quels fantasmes se cachent derrière ce choix ?",
+                  "type": "tache_ouverte"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "lettre": "C",
+          "titre": "C. Le changement, ça s’accompagne !",
+          "sections": [
+            {
+              "type": "comprehension_orale",
+              "origine": "pdf",
+              "titre": "Compréhension orale",
+              "audio": "editoc1_piste_09.mp3",
+              "consigne": "Écoutez ce dialogue et répondez aux questions.",
+              "questions": [
+                {
+                  "numero": 1,
+                  "texte": "Quelles raisons poussent les managers à suivre des formations en gestion du changement ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 2,
+                  "texte": "Relevez l’expression employée synonyme de « se défendre, résister ».",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 3,
+                  "texte": "Comment peut-on faire accepter le changement ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 4,
+                  "texte": "Quel risque une organisation court-elle si elle néglige la phase de suivi du changement ?",
+                  "type": "tache_ouverte"
+                }
+              ]
+            },
+            {
+              "type": "production_orale",
+              "origine": "pdf",
+              "titre": "Production orale",
+              "questions": [
+                {
+                  "numero": 5,
+                  "texte": "Automatisation, intelligence artificielle, télétravail, apprentissage en continu, inclusion, etc. sont d’importants changements survenus dans le monde du travail. Choisissez-en deux : quels avantages et inconvénients ont-ils amenés ? Comment vous ou votre entourage les avez-vous vécus ?",
+                  "type": "tache_ouverte"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "cahier": {
+      "sections": [
+        {
+          "type": "vocabulaire",
+          "origine": "pdf",
+          "titre": "1. Changer",
+          "flashcards": [
+            {
+              "recto": "adapter",
+              "verso": "Modifier quelque chose pour le rendre adapté à une situation.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/adapter.jpg"
+            },
+            {
+              "recto": "ajuster",
+              "verso": "Modifier avec précision pour obtenir un résultat approprié.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/ajuster.jpg"
+            },
+            {
+              "recto": "améliorer",
+              "verso": "Rendre quelque chose meilleur.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/ameliorer.jpg"
+            },
+            {
+              "recto": "bifurquer",
+              "verso": "Prendre une direction différente ; changer de voie.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/bifurquer.jpg"
+            },
+            {
+              "recto": "changer de cap",
+              "verso": "Modifier son orientation ou sa direction.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/changer-de-cap.jpg"
+            },
+            {
+              "recto": "bouleverser",
+              "verso": "Modifier profondément une situation ou une organisation.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/bouleverser.jpg"
+            },
+            {
+              "recto": "chambouler",
+              "verso": "Perturber ou transformer fortement une situation.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/chambouler.jpg"
+            },
+            {
+              "recto": "évoluer",
+              "verso": "Se transformer progressivement.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/evoluer.jpg"
+            },
+            {
+              "recto": "innover",
+              "verso": "Introduire une nouveauté ou une nouvelle manière de faire.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/innover.jpg"
+            },
+            {
+              "recto": "la métamorphose",
+              "verso": "Transformation profonde d'une personne ou d'une chose.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/la-metamorphose.jpg"
+            },
+            {
+              "recto": "modifier",
+              "verso": "Apporter un changement à quelque chose.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/modifier.jpg"
+            },
+            {
+              "recto": "muter",
+              "verso": "Subir une transformation importante.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/muter.jpg"
+            },
+            {
+              "recto": "la mutation",
+              "verso": "Transformation importante d'une situation ou d'un organisme.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/la-mutation.jpg"
+            },
+            {
+              "recto": "refonder",
+              "verso": "Reconstruire quelque chose sur de nouvelles bases.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/refonder.jpg"
+            },
+            {
+              "recto": "une refondation",
+              "verso": "Action de reconstruire sur de nouvelles bases.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/une-refondation.jpg"
+            },
+            {
+              "recto": "révolutionner",
+              "verso": "Transformer radicalement une situation ou un domaine.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/revolutionner.jpg"
+            },
+            {
+              "recto": "rompre avec quelque chose",
+              "verso": "Mettre fin à une habitude, une relation ou une situation.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/rompre-avec-quelque-chose.jpg"
+            },
+            {
+              "recto": "se reconvertir",
+              "verso": "Changer de profession ou de domaine d'activité.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/se-reconvertir.jpg"
+            },
+            {
+              "recto": "se régénérer",
+              "verso": "Se renouveler ou retrouver de nouvelles forces.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/se-regenerer.jpg"
+            },
+            {
+              "recto": "se renouveler",
+              "verso": "Se transformer en adoptant des éléments nouveaux.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/se-renouveler.jpg"
+            },
+            {
+              "recto": "se réinventer",
+              "verso": "Construire une nouvelle manière d'être ou de vivre.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/se-reinventer.jpg"
+            },
+            {
+              "recto": "transformer",
+              "verso": "Faire passer quelque chose ou quelqu'un à un état différent.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/transformer.jpg"
+            },
+            {
+              "recto": "la transformation",
+              "verso": "Action ou résultat d'un changement.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/la-transformation.jpg"
+            },
+            {
+              "recto": "la transition",
+              "verso": "Passage progressif d'une situation à une autre.",
+              "categorie": "Changer",
+              "image_url": "images/theme-3/la-transition.jpg"
+            }
+          ]
+        },
+        {
+          "type": "vocabulaire",
+          "origine": "pdf",
+          "titre": "2. Les facteurs de changement",
+          "flashcards": [
+            {
+              "recto": "l'ennui",
+              "verso": "Sentiment de lassitude provoqué par un manque d'intérêt.",
+              "categorie": "Les facteurs de changement",
+              "image_url": "images/theme-3/lennui.jpg"
+            },
+            {
+              "recto": "l'épuisement professionnel",
+              "verso": "État d'épuisement physique et psychologique lié au travail.",
+              "categorie": "Les facteurs de changement",
+              "image_url": "images/theme-3/lepuisement-professionnel.jpg"
+            },
+            {
+              "recto": "le burn-out",
+              "verso": "Épuisement professionnel provoqué notamment par le stress.",
+              "categorie": "Les facteurs de changement",
+              "image_url": "images/theme-3/le-burn-out.jpg"
+            },
+            {
+              "recto": "être en contradiction avec ses valeurs",
+              "verso": "Agir d'une manière qui ne correspond pas à ses principes personnels.",
+              "categorie": "Les facteurs de changement",
+              "image_url": "images/theme-3/etre-en-contradiction-avec-ses-valeurs.jpg"
+            },
+            {
+              "recto": "l'événement inattendu",
+              "verso": "Événement que l'on ne pouvait pas prévoir.",
+              "categorie": "Les facteurs de changement",
+              "image_url": "images/theme-3/levenement-inattendu.jpg"
+            },
+            {
+              "recto": "l'imprévu",
+              "verso": "Situation ou événement qui n'a pas été anticipé.",
+              "categorie": "Les facteurs de changement",
+              "image_url": "images/theme-3/limprevu.jpg"
+            },
+            {
+              "recto": "le licenciement",
+              "verso": "Rupture du contrat de travail décidée par l'employeur.",
+              "categorie": "Les facteurs de changement",
+              "image_url": "images/theme-3/le-licenciement.jpg"
+            },
+            {
+              "recto": "la peur de passer à côté de quelque chose",
+              "verso": "Crainte de manquer une occasion ou une expérience importante.",
+              "categorie": "Les facteurs de changement",
+              "image_url": "images/theme-3/la-peur-de-passer-a-cote-de-quelque-chose.jpg"
+            },
+            {
+              "recto": "la quête de sens",
+              "verso": "Recherche d'un but ou d'une signification à sa vie ou à son travail.",
+              "categorie": "Les facteurs de changement",
+              "image_url": "images/theme-3/la-quete-de-sens.jpg"
+            },
+            {
+              "recto": "réaliser un rêve",
+              "verso": "Concrétiser un projet ou une aspiration personnelle.",
+              "categorie": "Les facteurs de changement",
+              "image_url": "images/theme-3/realiser-un-reve.jpg"
+            },
+            {
+              "recto": "lancer un projet",
+              "verso": "Commencer la réalisation d'une nouvelle initiative.",
+              "categorie": "Les facteurs de changement",
+              "image_url": "images/theme-3/lancer-un-projet.jpg"
+            },
+            {
+              "recto": "ressentir un malaise",
+              "verso": "Éprouver un sentiment de gêne ou d'inconfort.",
+              "categorie": "Les facteurs de changement",
+              "image_url": "images/theme-3/ressentir-un-malaise.jpg"
+            },
+            {
+              "recto": "une rupture",
+              "verso": "Fin brutale ou séparation d'une relation ou d'une situation.",
+              "categorie": "Les facteurs de changement",
+              "image_url": "images/theme-3/une-rupture.jpg"
+            },
+            {
+              "recto": "saisir une opportunité",
+              "verso": "Profiter d'une occasion favorable.",
+              "categorie": "Les facteurs de changement",
+              "image_url": "images/theme-3/saisir-une-opportunite.jpg"
+            },
+            {
+              "recto": "la saturation",
+              "verso": "État dans lequel on ne supporte plus une situation.",
+              "categorie": "Les facteurs de changement",
+              "image_url": "images/theme-3/la-saturation.jpg"
+            },
+            {
+              "recto": "la tuile",
+              "verso": "Événement désagréable ou problème imprévu.",
+              "categorie": "Les facteurs de changement",
+              "image_url": "images/theme-3/la-tuile.jpg"
+            }
+          ]
+        },
+        {
+          "type": "vocabulaire",
+          "origine": "pdf",
+          "titre": "3. Les aspirations",
+          "flashcards": [
+            {
+              "recto": "aller vers un mieux-être",
+              "verso": "Chercher à améliorer son état physique et psychologique.",
+              "categorie": "Les aspirations",
+              "image_url": "images/theme-3/aller-vers-un-mieux-etre.jpg"
+            },
+            {
+              "recto": "améliorer sa qualité de vie",
+              "verso": "Rendre ses conditions de vie plus agréables.",
+              "categorie": "Les aspirations",
+              "image_url": "images/theme-3/ameliorer-sa-qualite-de-vie.jpg"
+            },
+            {
+              "recto": "bousculer les certitudes",
+              "verso": "Remettre en question des convictions considérées comme certaines.",
+              "categorie": "Les aspirations",
+              "image_url": "images/theme-3/bousculer-les-certitudes.jpg"
+            },
+            {
+              "recto": "changer de rythme",
+              "verso": "Adopter une autre organisation ou vitesse de vie.",
+              "categorie": "Les aspirations",
+              "image_url": "images/theme-3/changer-de-rythme.jpg"
+            },
+            {
+              "recto": "créer du sens",
+              "verso": "Donner une signification ou un objectif à ses actions.",
+              "categorie": "Les aspirations",
+              "image_url": "images/theme-3/creer-du-sens.jpg"
+            },
+            {
+              "recto": "envisager d'autres possibles",
+              "verso": "Imaginer des alternatives ou de nouvelles possibilités.",
+              "categorie": "Les aspirations",
+              "image_url": "images/theme-3/envisager-dautres-possibles.jpg"
+            },
+            {
+              "recto": "expérimenter",
+              "verso": "Essayer quelque chose pour en découvrir les effets.",
+              "categorie": "Les aspirations",
+              "image_url": "images/theme-3/experimenter.jpg"
+            },
+            {
+              "recto": "rééquilibrer temps de travail et rémunération",
+              "verso": "Rechercher un meilleur équilibre entre le travail et son salaire.",
+              "categorie": "Les aspirations",
+              "image_url": "images/theme-3/reequilibrer-temps-de-travail-et-remuneration.jpg"
+            },
+            {
+              "recto": "rééquilibrer temps de travail et temps pour soi",
+              "verso": "Trouver un équilibre entre obligations professionnelles et vie personnelle.",
+              "categorie": "Les aspirations",
+              "image_url": "images/theme-3/reequilibrer-temps-de-travail-et-temps-pour-soi.jpg"
+            },
+            {
+              "recto": "réinventer son modèle",
+              "verso": "Adopter une nouvelle manière d'organiser sa vie ou ses activités.",
+              "categorie": "Les aspirations",
+              "image_url": "images/theme-3/reinventer-son-modele.jpg"
+            },
+            {
+              "recto": "reprendre son temps",
+              "verso": "Retrouver la maîtrise de son emploi du temps.",
+              "categorie": "Les aspirations",
+              "image_url": "images/theme-3/reprendre-son-temps.jpg"
+            },
+            {
+              "recto": "s'affranchir des normes",
+              "verso": "Se libérer des règles et conventions sociales.",
+              "categorie": "Les aspirations",
+              "image_url": "images/theme-3/saffranchir-des-normes.jpg"
+            },
+            {
+              "recto": "s'épanouir",
+              "verso": "Se développer personnellement et trouver du bien-être.",
+              "categorie": "Les aspirations",
+              "image_url": "images/theme-3/sepanouir.jpg"
+            },
+            {
+              "recto": "se réaliser",
+              "verso": "Atteindre ses objectifs personnels et exprimer son potentiel.",
+              "categorie": "Les aspirations",
+              "image_url": "images/theme-3/se-realiser.jpg"
+            },
+            {
+              "recto": "se poser",
+              "verso": "Ralentir son rythme de vie et rechercher la stabilité.",
+              "categorie": "Les aspirations",
+              "image_url": "images/theme-3/se-poser.jpg"
+            },
+            {
+              "recto": "vaincre ses peurs",
+              "verso": "Surmonter les craintes qui empêchent d'agir.",
+              "categorie": "Les aspirations",
+              "image_url": "images/theme-3/vaincre-ses-peurs.jpg"
+            }
+          ]
+        },
+        {
+          "type": "vocabulaire",
+          "origine": "pdf",
+          "titre": "4. Les clés de la réussite",
+          "flashcards": [
+            {
+              "recto": "accepter l'imprévu",
+              "verso": "Être prêt à faire face à ce qui n'a pas été prévu.",
+              "categorie": "Les clés de la réussite",
+              "image_url": "images/theme-3/accepter-limprevu.jpg"
+            },
+            {
+              "recto": "anticiper les conséquences",
+              "verso": "Prévoir les effets possibles d'une décision ou d'une action.",
+              "categorie": "Les clés de la réussite",
+              "image_url": "images/theme-3/anticiper-les-consequences.jpg"
+            },
+            {
+              "recto": "avoir une motivation à toute épreuve",
+              "verso": "Posséder une détermination très forte malgré les difficultés.",
+              "categorie": "Les clés de la réussite",
+              "image_url": "images/theme-3/avoir-une-motivation-a-toute-epreuve.jpg"
+            },
+            {
+              "recto": "le compte personnel de formation (CPF)",
+              "verso": "Dispositif permettant de financer des formations professionnelles.",
+              "categorie": "Les clés de la réussite",
+              "image_url": "images/placeholder.svg"
+            },
+            {
+              "recto": "être conseillé",
+              "verso": "Recevoir des recommandations pour prendre une décision.",
+              "categorie": "Les clés de la réussite",
+              "image_url": "images/theme-3/etre-conseille.jpg"
+            },
+            {
+              "recto": "le conseiller en évolution professionnelle",
+              "verso": "Professionnel qui accompagne les personnes dans leur évolution professionnelle.",
+              "categorie": "Les clés de la réussite",
+              "image_url": "images/theme-3/le-conseiller-en-evolution-professionnelle.jpg"
+            },
+            {
+              "recto": "le coach",
+              "verso": "Personne qui accompagne quelqu'un dans l'atteinte de ses objectifs.",
+              "categorie": "Les clés de la réussite",
+              "image_url": "images/theme-3/le-coach.jpg"
+            },
+            {
+              "recto": "être soutenu",
+              "verso": "Bénéficier de l'aide et de l'encouragement d'autres personnes.",
+              "categorie": "Les clés de la réussite",
+              "image_url": "images/theme-3/etre-soutenu.jpg"
+            },
+            {
+              "recto": "être entouré",
+              "verso": "Pouvoir compter sur la présence et l'aide de son entourage.",
+              "categorie": "Les clés de la réussite",
+              "image_url": "images/theme-3/etre-entoure.jpg"
+            },
+            {
+              "recto": "faire un bilan de compétences",
+              "verso": "Analyser ses compétences, ses aptitudes et ses motivations professionnelles.",
+              "categorie": "Les clés de la réussite",
+              "image_url": "images/theme-3/faire-un-bilan-de-competences.jpg"
+            },
+            {
+              "recto": "mesurer les risques",
+              "verso": "Évaluer les dangers et les conséquences possibles d'un projet.",
+              "categorie": "Les clés de la réussite",
+              "image_url": "images/theme-3/mesurer-les-risques.jpg"
+            },
+            {
+              "recto": "la faisabilité",
+              "verso": "Caractère d'un projet qui peut être réalisé.",
+              "categorie": "Les clés de la réussite",
+              "image_url": "images/theme-3/la-faisabilite.jpg"
+            },
+            {
+              "recto": "la viabilité",
+              "verso": "Capacité d'un projet à fonctionner durablement.",
+              "categorie": "Les clés de la réussite",
+              "image_url": "images/theme-3/la-viabilite.jpg"
+            },
+            {
+              "recto": "mettre au point une stratégie",
+              "verso": "Élaborer un plan d'action organisé pour atteindre un objectif.",
+              "categorie": "Les clés de la réussite",
+              "image_url": "images/theme-3/mettre-au-point-une-strategie.jpg"
+            },
+            {
+              "recto": "prendre du recul",
+              "verso": "Considérer une situation avec davantage de distance et d'objectivité.",
+              "categorie": "Les clés de la réussite",
+              "image_url": "images/theme-3/prendre-du-recul.jpg"
+            },
+            {
+              "recto": "faire une introspection",
+              "verso": "Examiner ses propres pensées, sentiments et comportements.",
+              "categorie": "Les clés de la réussite",
+              "image_url": "images/theme-3/faire-une-introspection.jpg"
+            },
+            {
+              "recto": "prendre une année sabbatique",
+              "verso": "Interrompre temporairement ses activités professionnelles ou ses études.",
+              "categorie": "Les clés de la réussite",
+              "image_url": "images/theme-3/prendre-une-annee-sabbatique.jpg"
+            },
+            {
+              "recto": "un congé individuel de formation",
+              "verso": "Congé permettant à un salarié de suivre une formation.",
+              "categorie": "Les clés de la réussite",
+              "image_url": "images/theme-3/un-conge-individuel-de-formation.jpg"
+            },
+            {
+              "recto": "se confronter au réel",
+              "verso": "Mettre ses idées ou ses projets à l'épreuve de la réalité.",
+              "categorie": "Les clés de la réussite",
+              "image_url": "images/theme-3/se-confronter-au-reel.jpg"
+            },
+            {
+              "recto": "s'informer sur les aides à la création d'entreprise",
+              "verso": "Rechercher les dispositifs qui facilitent la création d'une entreprise.",
+              "categorie": "Les clés de la réussite",
+              "image_url": "images/theme-3/sinformer-sur-les-aides-a-la-creation-dentreprise.jpg"
+            },
+            {
+              "recto": "solliciter les aides à la création d'entreprise",
+              "verso": "Demander les soutiens disponibles pour lancer une entreprise.",
+              "categorie": "Les clés de la réussite",
+              "image_url": "images/theme-3/solliciter-les-aides-a-la-creation-dentreprise.jpg"
+            }
+          ]
+        },
+        {
+          "type": "vocabulaire",
+          "origine": "pdf",
+          "titre": "5. Les freins au changement",
+          "flashcards": [
+            {
+              "recto": "le confort",
+              "verso": "Situation agréable dans laquelle on se trouve bien.",
+              "categorie": "Les freins au changement",
+              "image_url": "images/theme-3/le-confort.jpg"
+            },
+            {
+              "recto": "le déclassement social",
+              "verso": "Perte de position ou de statut dans la société.",
+              "categorie": "Les freins au changement",
+              "image_url": "images/theme-3/le-declassement-social.jpg"
+            },
+            {
+              "recto": "le déclassement économique",
+              "verso": "Diminution de sa situation ou de ses ressources économiques.",
+              "categorie": "Les freins au changement",
+              "image_url": "images/theme-3/le-declassement-economique.jpg"
+            },
+            {
+              "recto": "les habitudes",
+              "verso": "Comportements répétés qui deviennent automatiques.",
+              "categorie": "Les freins au changement",
+              "image_url": "images/theme-3/les-habitudes.jpg"
+            },
+            {
+              "recto": "la routine",
+              "verso": "Ensemble d'habitudes répétitives.",
+              "categorie": "Les freins au changement",
+              "image_url": "images/theme-3/la-routine.jpg"
+            },
+            {
+              "recto": "l'investissement personnel",
+              "verso": "Effort personnel consacré à un projet ou à une activité.",
+              "categorie": "Les freins au changement",
+              "image_url": "images/theme-3/linvestissement-personnel.jpg"
+            },
+            {
+              "recto": "le manque de confiance en soi",
+              "verso": "Difficulté à croire en ses propres capacités.",
+              "categorie": "Les freins au changement",
+              "image_url": "images/theme-3/le-manque-de-confiance-en-soi.jpg"
+            },
+            {
+              "recto": "le manque de soutien de l'entourage",
+              "verso": "Absence d'aide ou d'encouragement de la part des proches.",
+              "categorie": "Les freins au changement",
+              "image_url": "images/theme-3/le-manque-de-soutien-de-lentourage.jpg"
+            },
+            {
+              "recto": "la précarité",
+              "verso": "Situation caractérisée par une instabilité matérielle ou financière.",
+              "categorie": "Les freins au changement",
+              "image_url": "images/theme-3/la-precarite.jpg"
+            },
+            {
+              "recto": "la pression sociale",
+              "verso": "Influence exercée par la société ou le groupe sur un individu.",
+              "categorie": "Les freins au changement",
+              "image_url": "images/theme-3/la-pression-sociale.jpg"
+            },
+            {
+              "recto": "la prise de risque",
+              "verso": "Action qui expose à des conséquences incertaines.",
+              "categorie": "Les freins au changement",
+              "image_url": "images/theme-3/la-prise-de-risque.jpg"
+            },
+            {
+              "recto": "la peur",
+              "verso": "Sentiment provoqué par la perception d'un danger ou d'une incertitude.",
+              "categorie": "Les freins au changement",
+              "image_url": "images/theme-3/la-peur.jpg"
+            },
+            {
+              "recto": "le vertige des possibles",
+              "verso": "Sentiment de désorientation face à la multiplicité des choix.",
+              "categorie": "Les freins au changement",
+              "image_url": "images/theme-3/le-vertige-des-possibles.jpg"
+            }
+          ]
+        },
+        {
+          "type": "vocabulaire",
+          "origine": "pdf",
+          "titre": "6. Les leurres & Expressions",
+          "flashcards": [
+            {
+              "recto": "la croyance de l'épanouissement",
+              "verso": "Conviction selon laquelle une situation ou un changement garantit l'épanouissement.",
+              "categorie": "Les leurres",
+              "image_url": "images/theme-3/la-croyance-de-lepanouissement.jpg"
+            },
+            {
+              "recto": "l'idéalisation",
+              "verso": "Action de présenter une personne ou une situation comme parfaite.",
+              "categorie": "Les leurres",
+              "image_url": "images/theme-3/lidealisation.jpg"
+            },
+            {
+              "recto": "l'illusion",
+              "verso": "Perception ou croyance qui ne correspond pas à la réalité.",
+              "categorie": "Les leurres",
+              "image_url": "images/theme-3/lillusion.jpg"
+            },
+            {
+              "recto": "le fantasme",
+              "verso": "Représentation imaginaire qui ne correspond pas nécessairement à la réalité.",
+              "categorie": "Les leurres",
+              "image_url": "images/theme-3/le-fantasme.jpg"
+            },
+            {
+              "recto": "le mythe",
+              "verso": "Croyance ou représentation largement répandue, parfois éloignée de la réalité.",
+              "categorie": "Les leurres",
+              "image_url": "images/theme-3/le-mythe.jpg"
+            },
+            {
+              "recto": "les tendances",
+              "verso": "Orientations ou évolutions qui se développent dans une société.",
+              "categorie": "Les leurres",
+              "image_url": "images/theme-3/les-tendances.jpg"
+            },
+            {
+              "recto": "les modes",
+              "verso": "Manières de faire ou de penser populaires pendant une période.",
+              "categorie": "Les leurres",
+              "image_url": "images/theme-3/les-modes.jpg"
+            },
+            {
+              "recto": "changer son fusil d'épaule",
+              "verso": "Adopter une autre manière d'agir ou de penser.",
+              "categorie": "Expressions",
+              "image_url": "images/theme-3/changer-son-fusil-depaule.jpg"
+            },
+            {
+              "recto": "faire peau neuve",
+              "verso": "Se transformer et adopter une nouvelle apparence ou une nouvelle manière d'être.",
+              "categorie": "Expressions",
+              "image_url": "images/theme-3/faire-peau-neuve.jpg"
+            },
+            {
+              "recto": "faire table rase",
+              "verso": "Abandonner le passé pour recommencer sur de nouvelles bases.",
+              "categorie": "Expressions",
+              "image_url": "images/theme-3/faire-table-rase.jpg"
+            },
+            {
+              "recto": "repartir à zéro",
+              "verso": "Recommencer entièrement.",
+              "categorie": "Expressions",
+              "image_url": "images/theme-3/repartir-a-zero.jpg"
+            },
+            {
+              "recto": "lâcher la proie pour l'ombre",
+              "verso": "Abandonner quelque chose de réel pour quelque chose d'incertain.",
+              "categorie": "Expressions",
+              "image_url": "images/theme-3/lacher-la-proie-pour-lombre.jpg"
+            },
+            {
+              "recto": "prendre ses cliques et ses claques",
+              "verso": "Rassembler ses affaires et partir.",
+              "categorie": "Expressions",
+              "image_url": "images/theme-3/prendre-ses-cliques-et-ses-claques.jpg"
+            },
+            {
+              "recto": "se mettre au vert",
+              "verso": "S'éloigner d'une situation désagréable pour se reposer.",
+              "categorie": "Expressions",
+              "image_url": "images/theme-3/se-mettre-au-vert.jpg"
+            },
+            {
+              "recto": "tourner la page",
+              "verso": "Laisser le passé derrière soi et passer à autre chose.",
+              "categorie": "Expressions",
+              "image_url": "images/theme-3/tourner-la-page.jpg"
+            }
+          ]
+        },
+        {
+          "type": "grammaire",
+          "origine": "pdf",
+          "titre": "Distinguer les différentes valeurs de tout",
+          "notion": "Les différentes valeurs grammaticales de tout : adjectif indéfini, pronom indéfini, adverbe et nom. Accord, prononciation et emploi dans les expressions.",
+          "echauffement": "1. Observez les phrases suivantes. Quelle est la nature de tout : pronom, nom, adverbe, adjectif ?\na. Toutes les écoles de sagesse nous recommandent de suspendre nos jugements sur le changement.\nb. Prendre une décision n’est rien, c’est s’y tenir qui est tout.\nc. Tous mes proches me disent de changer des choses dans ma vie.\nd. Anne, la patiente de Christophe André, était toute déprimée.\ne. Si l’on veut changer de vie, le tout, c’est d’oser !\n\n2. Observez les phrases suivantes. Quelle est la nature de tout ? Quelle est la différence de sens et de prononciation entre ces deux phrases ?\na. Nous sommes tous émus par ce changement de situation.\nb. Nous sommes tout émus par ce changement de situation.\n\n3. Comment s’accorde l’adverbe tout devant un adjectif féminin ? Retrouvez la règle.\na. Anne était toute honteuse pendant sa dépression. Après sa thérapie, elle était toute motivée.\nb. Nous, nous étions tout enchantées pour elle à l’idée de cette transformation.",
+          "fonctionnement": "1. Tout adjectif indéfini s’accorde en genre et en nombre avec le nom qu’il précède. Le « s » de tous est muet. Il est parfois directement suivi du nom, sans article. Dans ce cas, il signifie chaque. On l’emploie pour exprimer des choses à valeur universelle, à portée généraliste.\n\n2. Tout pronom s’accorde en genre et en nombre avec le nom qu’il remplace : tout, tous, toutes. Il n’est jamais utilisé au féminin singulier. Tout signifie « toutes les choses ». Le « s » de tous est sonore. Au passé composé, le pronom tout se place entre l’auxiliaire et le participe passé.\n\n3. Tout adverbe signifie très ou entièrement. Il s’emploie devant un adjectif ou un autre adverbe (par exemple : tout doucement). Tout, normalement invariable, s’accorde au féminin quand il est suivi d’un mot commençant par une consonne ou un h aspiré.\n\n4. Tout nom signifie le tout, l’essentiel. Il est précédé d’un article masculin défini ou indéfini. Il existe des noms composés avec tout : un fourre-tout, un mêle-tout, le tout-venant, le tout-à-l’égout, etc.\n\n5. Toute… que + adjectif s’emploie à l’écrit dans le registre soutenu pour exprimer la concession à la place de bien que.\n\n6. Locutions avec tout : du tout au tout, pas du tout, tout à fait, rien du tout, tout à l’heure, etc.",
+          "exercices_qcm": [
+            {
+              "numero": 1,
+              "texte": "Observez les phrases suivantes. Quelle est la nature de tout : pronom, nom, adverbe, adjectif ?",
+              "type": "tache_ouverte",
+              "questions": [
+                "Toutes les écoles de sagesse nous recommandent de suspendre nos jugements sur le changement.",
+                "Prendre une décision n’est rien, c’est s’y tenir qui est tout.",
+                "Tous mes proches me disent de changer des choses dans ma vie.",
+                "Anne, la patiente de Christophe André, était toute déprimée.",
+                "Si l’on veut changer de vie, le tout, c’est d’oser !"
+              ]
+            },
+            {
+              "numero": 2,
+              "texte": "Observez les phrases suivantes. Quelle est la nature de tout ? Quelle est la différence de sens et de prononciation entre ces deux phrases ?",
+              "type": "tache_ouverte",
+              "questions": [
+                "Nous sommes tous émus par ce changement de situation.",
+                "Nous sommes tout émus par ce changement de situation."
+              ]
+            },
+            {
+              "numero": 3,
+              "texte": "Comment s’accorde l’adverbe tout devant un adjectif féminin ? Retrouvez la règle.",
+              "type": "tache_ouverte",
+              "questions": [
+                "Anne était toute honteuse pendant sa dépression. Après sa thérapie, elle était toute motivée.",
+                "Nous, nous étions tout enchantées pour elle à l’idée de cette transformation."
+              ]
+            },
+            {
+              "numero": 4,
+              "texte": "Observez les exemples et complétez les règles dans le tableau.",
+              "type": "tache_ouverte",
+              "exemples": [
+                "Tous mes proches me disent de changer des choses dans ma vie.",
+                "Tout changement n’est-il qu’une illusion ?",
+                "Prendre une décision n’est rien, c’est s’y tenir qui est tout.",
+                "Les livres de Christophe André, je les ai tous lus !",
+                "Elles sont toutes venues lui demander des conseils.",
+                "Anne était toute honteuse pendant sa dépression. Après sa thérapie, elle était toute motivée.",
+                "Ses amies étaient tout enchantées pour elle de constater cette transformation.",
+                "Si l’on veut changer de vie, le tout, c’est d’oser !",
+                "Le changement environnemental favorise le changement mental : c’est un tout.",
+                "Toute malheureuse qu’elle soit, la peur du changement l’empêchait de tourner la page.",
+                "Anne a changé du tout au tout."
+              ]
+            },
+            {
+              "numero": 5,
+              "texte": "À deux ! Qu’aimeriez-vous voir changer ? Exprimez votre souhait en réemployant tout. Dès que vous utilisez tout, votre partenaire identifie s’il s’agit d’un adjectif, d’un nom, d’un pronom, d’un adverbe et le dit à haute voix. Ensuite inversez les rôles.",
+              "type": "tache_ouverte"
+            }
+          ]
+        },
+        {
+          "type": "comprehension_orale",
+          "origine": "pdf",
+          "titre": "Compréhension orale",
+          "audio": "editoc1_piste_10.mp3",
+          "consigne": "Réécoutez ce passage du dialogue et rétablissez la ponctuation dans la transcription.",
+          "texte_transcription": "Marie : C’est ça en fait il y a ces besoins de changement qui sont là car sans changement une entreprise ou une organisation est vouée à disparaître et il y a cette réticence humaine même chez les managers et même dans le top management on peut se dire qu’on a envie de changer mais dans les actes les gens ils changent pas alors ils ont besoin d’un accompagnement permanent non seulement dans la gestion du projet mais aussi dans la gestion du changement qui est plus compliquée à maintenir à plus long terme que la gestion de projet en elle-même.",
+          "questions": [
+            {
+              "numero": 11,
+              "texte": "Réécoutez ce passage du dialogue et rétablissez la ponctuation dans la transcription.",
+              "type": "tache_ouverte"
+            }
+          ]
+        },
+        {
+          "type": "exercices_cahier",
+          "origine": "pdf",
+          "titre": "Cahier d'activités",
+          "exercices": [
+            {
+              "id": 1,
+              "numero": 1,
+              "page": 45,
+              "type": "vocabulaire",
+              "consigne": "Choisissez pour chaque verbe son degré de changement parmi les suivants : positif, négatif, de détail, important ou inexistant. Vous pouvez vous aider d’un dictionnaire unilingue.",
+              "texte": "a. modifier\nb. se renouveler\nc. révolutionner\nd. évoluer\ne. progresser\nf. se dégrader\ng. se maintenir\nh. stagner\ni. s’aggraver"
+            },
+            {
+              "id": 2,
+              "numero": 2,
+              "page": 45,
+              "type": "vocabulaire",
+              "consigne": "Remplacez le verbe « changer » par un verbe plus précis. Modifiez la phrase si nécessaire.",
+              "texte": "a. Leur situation a changé : ils vivent désormais dans un quartier résidentiel beaucoup plus tranquille que leur quartier précédent. Ils s’y sentent bien mieux.\nb. Imaginez combien ces mesures changeront vos conditions de travail : une diminution de salaire, moins d’avantages et des bureaux plus vétustes. C’est une catastrophe !\nc. Cette technologie n’existe dans aucun pays européen : elle pourrait changer radicalement nos habitudes de consommation.\nd. Dans le domaine de l’environnement, les mentalités ne changent pas, et ce, malgré les nombreuses campagnes de sensibilisation."
+            },
+            {
+              "id": 3,
+              "numero": 3,
+              "page": 45,
+              "type": "vocabulaire",
+              "consigne": "Dans la liste ci-dessous, entourez les quatre mots qui expriment l’absence totale de changement.",
+              "texte": "apathie – conservatisme – constance – engourdissement – immobilisme – inaction – inertie – permanence – paralysie – passivité – sclérose – torpeur"
+            },
+            {
+              "id": 4,
+              "numero": 4,
+              "page": 45,
+              "type": "vocabulaire",
+              "consigne": "Observez ces deux phrases et répondez à la question en cochant la bonne réponse.",
+              "texte": "a. Quand elle a déménagé à la campagne, Manon a changé de voiture. Elle a désormais un monospace.\nb. Pour la course de samedi, Manon a changé sa voiture : elle a mis des pneus tout neufs et elle a repeint la carrosserie.\n\nQue signifie « changer de » ?\nA. Faire en sorte que quelqu’un ou quelque chose devienne différent.\nB. Remplacer une chose ou une personne par une autre de même nature, mais différente de la première."
+            },
+            {
+              "id": 5,
+              "numero": 5,
+              "page": 46,
+              "type": "vocabulaire",
+              "consigne": "Complétez les phrases suivantes avec « changer » (+ article ou adjectif possessif) ou « changer de ». Attention à la conjugaison du verbe !",
+              "texte": "a. Après son départ à la retraite, Jean-Michel … appartement. Il a fait des travaux pour aménager une pièce en atelier de bricolage : c’est sa passion !\nb. Après son départ à la retraite, Jean-Michel … appartement. Il habite désormais dans le centre-ville.\nc. La semaine dernière, nous … ordre de rangement des livres dans notre bibliothèque. Maintenant, ils sont classés par auteur.\nd. Marie va encore … travail ! Décidément, elle ne tient pas en place !\ne. Je sais que tu n’aimes pas trop notre nouveau voisin. Mais quand tu le connaîtras un peu mieux, tu … avis, tu verras !\nf. Quel utopiste ! Il pense que cette idée … monde."
+            },
+            {
+              "id": 6,
+              "numero": 6,
+              "page": 46,
+              "type": "grammaire",
+              "consigne": "Complétez les phrases suivantes avec l’adverbe tout suivi d’un adjectif de votre choix. Attention à l’accord !",
+              "texte": "a. Son mari ne s’attendait pas à ça, il était … (étonné, surpris, chamboulé).\nb. Tu ne peux pas lui offrir ces fleurs ! Elles sont … (fanées, flétries).\nc. Quelle robe magnifique ma chérie ! Tu es … (belle).\nd. Vraiment, je t’assure qu’ils regrettent ce qu’ils ont fait ! Ils sont … (désolés, contrits, penauds).\ne. J’ai dû jeter tes baskets bleues, elles étaient … (déchirées, abîmées, usées) !"
+            },
+            {
+              "id": 7,
+              "numero": 7,
+              "page": 46,
+              "type": "grammaire",
+              "consigne": "Attention à la prononciation de tous ! Cochez la bonne réponse.",
+              "texte": "Je prononce le s [tus] (pronom) / Le s est muet [tu] (adjectif).\na. Un pour tous, tous pour un !\nb. On a mangé tous les biscuits.\nc. Ils sont arrivés tous ensemble !\nd. Finalement, on les a tous achetés !\ne. Je vais à Bordeaux tous les ans à Noël.\nf. Tous mes proches me disent de changer.\ng. Ils m’ennuient avec tous leurs problèmes !\nh. Je vous déteste, tous autant que vous êtes !"
+            },
+            {
+              "id": 8,
+              "numero": 8,
+              "page": 47,
+              "type": "grammaire",
+              "consigne": "Entourez la forme correcte de tout, en fonction du genre, du nombre et du sens. Justifiez votre choix.",
+              "texte": "a. Tout / Tous / Toute / Toutes travail mérite salaire.\nb. Je me sens tout / tous / toute / toutes fatiguée aujourd’hui.\nc. Doriane habite tout / tous / toute / toutes près du tramway.\nd. Mes projets, ils les ont tout / tous / toute / toutes acceptés !\ne. Il a risqué le tout / tous pour le tout / tous dans cette affaire.\nf. Aude ne fume plus du tout / tous / toute / toutes. Ça fait deux ans qu’elle a arrêté.\ng. Tout / Tous / Toute / Toutes timide qu’il est, il a osé dire ses quatre vérités à son chef.\nh. Notre directrice sait comment se comporter en tout / tous / toute / toutes occasion.\ni. Tout / Tous / Toute / Toutes les reconversions professionnelles ne sont pas des réussites."
+            },
+            {
+              "id": 9,
+              "numero": 9,
+              "page": 47,
+              "type": "grammaire",
+              "consigne": "Complétez avec toutes, tout, tous, tout au tout ou le tout.",
+              "texte": "… sceptique que vous puissiez être, sachez que faire une thérapie peut être un catalyseur de changement dans … les facettes de la vie. … d’abord, la thérapie permet de mieux se comprendre et d’identifier les croyances et les réactions émotionnelles qui peuvent être à l’origine de problèmes ou de blocages. Cette prise de conscience favorise le changement personnel. De plus, le travail thérapeutique fournit des outils et des compétences pour faire face à … sortes de défis, qu’ils soient liés aux relations, au travail ou à d’autres domaines de la vie. En cela, elle permet d’avancer. Bien sûr, vous ne changerez pas du … mais vous pourrez surmonter vos peurs et sortir de votre zone de confort donc oser changer.\n\nEnfin, faire une thérapie peut transformer les relations interpersonnelles, en améliorant la communication et la compréhension mutuelle. Elle permet donc indirectement à … ceux et celles qui y participent de trouver du soutien pour réaliser un changement. Dans l’ensemble, la thérapie est une occasion précieuse pour explorer, comprendre et changer, impactant positivement … les dimensions de la vie. …, c’est de l’entamer !"
+            },
+            {
+              "id": 10,
+              "numero": 10,
+              "page": 47,
+              "type": "grammaire",
+              "consigne": "Dans ce dialogue, reformulez les phrases en italique en employant les expressions proposées : en tout cas – rien du tout – pas du tout – tout à fait – tout à l’heure.",
+              "texte": "– Tu viens à la réunion de service cet après-midi ?\n– Non, je ne viens pas, je serai en entretien pour ma prise de fonction sur le nouveau site.\n– Qu’est-ce qui va changer pour toi dans ton nouveau poste ?\n– À part le lieu, il n’y aura pas de changement.\n– Alors ce changement de boulot ce n’est qu’une formalité en fait ?\n– Bah oui, c’est vrai. Je m’en faisais une montagne et puis, je me suis aperçu que ça ne serait pas la mer à boire.\n– En fin de compte, c’est comme ça que je le perçois à présent."
+            },
+            {
+              "id": 11,
+              "numero": 11,
+              "page": 48,
+              "type": "comprehension_orale",
+              "consigne": "Réécoutez ce passage du dialogue et rétablissez la ponctuation dans la transcription.",
+              "texte": "Marie : C’est ça en fait il y a ces besoins de changement qui sont là car sans changement une entreprise ou une organisation est vouée à disparaître et il y a cette réticence humaine même chez les managers et même dans le top management on peut se dire qu’on a envie de changer mais dans les actes les gens ils changent pas alors ils ont besoin d’un accompagnement permanent non seulement dans la gestion du projet mais aussi dans la gestion du changement qui est plus compliquée à maintenir à plus long terme que la gestion de projet en elle-même."
+            },
+            {
+              "id": 12,
+              "numero": 12,
+              "page": 48,
+              "type": "production_orale",
+              "consigne": "Pour nourrir votre exposé, il faut réunir toutes les idées, les exemples et les images que cette question vous évoque. Prenez une feuille de format A3, écrivez la question au centre et notez tout ce qui vous passe par la tête. Vous pouvez bien sûr intégrer les idées et le lexique du livre et du cahier d’activités.",
+              "texte": "Vous participez à une conférence TED sur le sujet « Peut-on vraiment changer ? ». Vous préparez une intervention de 6 à 8 minutes environ. L’article et l’extrait d’émission de radio du livre servent de source documentaire pour votre exposé oral. Il faudra en extraire des arguments et des faits pertinents en recherchant les points clés de l’argumentation de l’auteur et des intervenants. Vous donnerez également des arguments et des exemples personnels."
+            },
+            {
+              "id": 13,
+              "numero": 13,
+              "page": 48,
+              "type": "production_orale",
+              "consigne": "Vous devez ensuite organiser vos idées selon un plan. Trois plans vous sont proposés. Retrouvez de quel type de plan il s’agit : analytique (causes, conséquences…), dialectique (thèse, antithèse, synthèse) ou thématique.",
+              "texte": "Proposition 1\nI. Certes, il est possible de changer certaines choses ;\nII. Cependant, une partie de nous résiste aux changements.\nIII. Donc comment changer et que changer ?\n\nProposition 2\nI. Les changements possibles au niveau social\nII. Les changements possibles au niveau psychologique\nIII. Les changements possibles au niveau professionnel\n\nProposition 3\nI. Ce qui nous permet de changer vraiment\nII. Ce qui freine nos changements\nIII. Les conséquences des vrais changements"
+            },
+            {
+              "id": 14,
+              "numero": 14,
+              "page": 49,
+              "type": "production_orale",
+              "consigne": "Vos arguments devront être étayés d’exemples. Associez les arguments et les exemples de ces deux listes.",
+              "texte": "Arguments\n a. De toute façon, qu’on le veuille ou non, on se transforme chaque jour.\n b. Il est légitime de s’interroger : tout renouvellement n’est-il qu’une illusion de progrès ?\n c. Le problème, c’est souvent notre impatience : quand le mal-être s’installe, il faudrait tout changer, tout de suite. Or, les vrais changements se font par petits pas.\n d. Notre évolution est souvent freinée par une croyance répandue, une sorte de déterminisme : notre nature nous dicte notre comportement.\n\nExemples\n1. La plupart des experts en développement personnel proposent d’ailleurs des programmes ou des guides en plusieurs étapes.\n2. Il n’est pas rare en effet, lorsqu’on reproche à quelqu’un son immobilisme, de s’entendre dire « Je suis comme je suis, et je ne peux pas changer ! »\n3. Dans ses Essais, Montaigne affirme ainsi que « Le monde n’est qu’une branloire pérenne. »\n4. Selon l’une des patientes, dépressive, du psychologue Christophe André (article du 1 hebdo), un changement d’environnement ne mène pas automatiquement au bonheur."
+            },
+            {
+              "id": 15,
+              "numero": 15,
+              "page": 49,
+              "type": "production_orale",
+              "consigne": "Vos exemples doivent être variés et précis. Complétez les catégories avec les exemples de l’exercice ci-dessus.",
+              "texte": "Exemple tiré de l’actualité :\nExemple tiré d’un article :\nAnecdote personnelle :\nRéférence culturelle :"
+            },
+            {
+              "id": 16,
+              "numero": 16,
+              "page": 49,
+              "type": "grammaire",
+              "consigne": "Voici un extrait d’intervention orale. Replacez les connecteurs : par conséquent – au profit de – tout comme – mais – grâce à – non seulement.",
+              "texte": "Notre cerveau peut … créer des nouveaux circuits neuronaux ; il peut aussi désapprendre certains circuits neuronaux et se délester de certaines habitudes ou émotions. C’est simple, tous les circuits qui ne sont plus sollicités finissent par disparaître !\n\nNos neurones ne sont pas figés. Ils évoluent ou sont remplacés par d’autres. … un sentier de montagne abandonné : si les randonneurs ne l’empruntent plus, il sera recouvert … un nouveau sentier. Et c’est … cette plasticité que nous comprenons et gérons nos émotions, et que nous cessons de culpabiliser."
+            },
+            {
+              "id": 17,
+              "numero": 17,
+              "page": 50,
+              "type": "production_orale",
+              "consigne": "Lisez cette introduction et surlignez les éléments correspondant au thème, aux mots-clés, à la problématique et à l’annonce du plan. Vous semble-t-elle assez percutante pour capter votre auditoire ? Faites des suggestions d’amélioration.",
+              "texte": "Le changement est un thème qui passionne les auteurs depuis la nuit des temps. Certains estiment que nous sommes sans cesse en évolution, indépendamment de notre volonté. D’autres au contraire croient en un déterminisme social, ou en une soumission de l’Homme à sa nature ou à sa culture d’origine. Il est donc possible de se demander si nous pouvons vraiment changer, et quelles sont les conditions qui permettent cette évolution. Nous analyserons dans un premier temps les causes du vrai changement, puis nous verrons quels en sont les freins. Enfin, nous proposerons une définition du vrai changement."
+            },
+            {
+              "id": 18,
+              "numero": 18,
+              "page": 50,
+              "type": "production_orale",
+              "consigne": "À votre tour ! Préparez votre intervention en respectant les différentes étapes. Évitez de rédiger l’intégralité de votre discours : préparez quelques notes seulement. N’oubliez pas d’employer « tout » et le lexique spécifique du thème. Employez au moins trois mots nouveaux que vous avez découverts dans les exercices précédents et aidez-vous de la page Vocabulaire du livre. N’hésitez pas à consulter l’encadré Aide méthodologique ci-dessous avec des conseils pour améliorer votre performance.",
+              "texte": "Aide méthodologique\n• Répétez votre intervention : vous devez vous exprimer avec une certaine spontanéité.\n• Rédigez l’introduction et entraînez-vous à dire ces quelques phrases sans lire.\n• Maîtrisez votre gestuelle ! Il est parfois difficile de maîtriser son corps et ses gestes durant un exposé, en raison du stress ou de l’émotion. Il faut éviter cependant de rester immobile, ou au contraire, de trop s’agiter. Maîtriser son corps, c’est maîtriser sa parole.\n• N’hésitez pas à vous enregistrer et à vous réécouter.\n• Souriez, articulez et regardez votre auditoire.\n• Reformulez si votre auditoire ne semble pas comprendre.\n• Modulez votre voix et posez des questions pour que l’auditoire soit actif.\n• Visionnez des conférences TED pour vous en inspirer (il en existe en français).\n• Allez à l’essentiel !\n• Soyez enthousiaste, énergique et passionnant(e) !"
+            }
+          ]
+        },
+        {
+          "type": "exercices_cahier",
+          "origine": "pdf",
+          "titre": "DALF C1 – Stratégies : Compréhension de l'oral",
+          "exercices": [
+            {
+              "id": 19,
+              "numero": "Stratégies",
+              "page": 51,
+              "type": "comprehension_orale",
+              "consigne": "Lisez les informations sur l'épreuve de compréhension orale du DALF C1.",
+              "texte": "L’épreuve de compréhension orale du DALF C1 évalue votre capacité à comprendre le contenu de trois documents oraux authentiques : le premier de façon approfondie, après deux écoutes, les deux autres de façon globale, après une seule écoute. Vous devrez être capable de dégager la problématique, d’identifier les intervenants et leurs rôles ainsi que leurs points de vue. Dans le premier exercice, vous entendez deux fois un enregistrement de 6 minutes environ et devez répondre à 11 questions, qui peuvent être à choix multiples ou ouvertes. Pour les exercices deux et trois, vous devez répondre à des questions à choix multiples après deux enregistrements différents de 2 minutes environ que vous n’entendrez qu’une seule fois.\n\nPour être prêt(e) le jour de l’épreuve : écoutez régulièrement divers types de supports audio de sources différentes (conférences, débats, interviews, etc.) pour vous habituer à différents accents et vitesses de parole. Prenez l’habitude de prendre des notes pour vous aider à délimiter le thème, à vous rappeler des détails importants et des points secondaires. Soyez attentif(-ive) également aux mots de liaison et autres signaux qui indiquent l’organisation des idées. Enfin, entraînez-vous à répondre aux questions dans le temps imparti pour vous familiariser avec le format de l’examen."
+            },
+            {
+              "id": 20,
+              "numero": "Type 1",
+              "page": "51-52",
+              "type": "comprehension_orale",
+              "audio": "editoc1_piste_11.mp3",
+              "consigne": "Exercice type 1. Écoutez l'enregistrement (2 écoutes) et répondez aux questions. 18 points.",
+              "questions": [
+                {
+                  "numero": 1,
+                  "texte": "D’après Annie Kensey, qu’est-ce qui différencie le nombre de condamnations de celui de la population carcérale ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 2,
+                  "texte": "Pour Annie Kensey, la surpopulation carcérale de la France est une situation…",
+                  "type": "qcm",
+                  "choix": [
+                    "A. inédite.",
+                    "B. récurrente.",
+                    "C. temporaire."
+                  ],
+                  "bonne": 1
+                },
+                {
+                  "numero": 3,
+                  "texte": "D’après Annie Kensey, l’inflation carcérale…",
+                  "type": "qcm",
+                  "choix": [
+                    "A. va se stabiliser.",
+                    "B. va continuer à augmenter.",
+                    "C. va diminuer progressivement."
+                  ],
+                  "bonne": 1
+                },
+                {
+                  "numero": 4,
+                  "texte": "Selon Annie Kensey, la hausse des incarcérations…",
+                  "type": "qcm",
+                  "choix": [
+                    "A. est traitée par l’État.",
+                    "B. est hors de contrôle.",
+                    "C. est maîtrisée localement."
+                  ],
+                  "bonne": 1
+                },
+                {
+                  "numero": 5,
+                  "texte": "Pourquoi Annie Kensey considère-t-elle que la capacité d’accueil des prisons est insuffisante ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 6,
+                  "texte": "Quels sont les deux facteurs qui permettent de calculer la densité d’une population carcérale ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 7,
+                  "texte": "Quelle évolution observe Annie Kensey sur les peines prononcées ?",
+                  "type": "qcm",
+                  "choix": [
+                    "A. Une augmentation des peines avec sursis.",
+                    "B. Un rallongement des peines d’emprisonnement.",
+                    "C. Un accroissement des peines de travaux d’intérêt général."
+                  ],
+                  "bonne": 1
+                },
+                {
+                  "numero": 8,
+                  "texte": "Selon Annie Kensey, quelle politique a été mise en place pour réduire la population carcérale ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 9,
+                  "texte": "D’après Annie Kensey, pourquoi l’interdiction des très courtes peines pose-t-elle problème aux juges ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 10,
+                  "texte": "Selon l’Observatoire International des Prisons, qu’est-ce qui différencie la comparution immédiate d’une convocation à une date ultérieure ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 11,
+                  "texte": "Pourquoi la comparution immédiate est-elle utilisée pour traiter les cas de violences intrafamiliales ?",
+                  "type": "tache_ouverte"
+                }
+              ]
+            },
+            {
+              "id": 21,
+              "numero": "Type 2",
+              "page": 52,
+              "type": "comprehension_orale",
+              "audio": "editoc1_piste_12.mp3",
+              "consigne": "Exercice type 2. Écoutez l'enregistrement (1 écoute) et répondez aux questions. 4 points.",
+              "questions": [
+                {
+                  "numero": 1,
+                  "texte": "Que décrit Clément Pétreault en utilisant l’expression « fatigue républicaine » ?",
+                  "type": "qcm",
+                  "choix": [
+                    "A. Une tendance à la passivité citoyenne.",
+                    "B. Un désintérêt croissant pour la politique.",
+                    "C. Un malaise généralisé chez les fonctionnaires."
+                  ],
+                  "bonne": 1
+                },
+                {
+                  "numero": 2,
+                  "texte": "Comment Clément Pétreault décrit-il la situation du recrutement dans la fonction publique ?",
+                  "type": "qcm",
+                  "choix": [
+                    "A. Comme un défi persistant.",
+                    "B. Comme un gouffre financier.",
+                    "C. Comme un succès remarquable."
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "numero": 3,
+                  "texte": "Comment le bonus réparation est-il présenté aux consommateurs selon Clément Pétreault ?",
+                  "type": "qcm",
+                  "choix": [
+                    "A. Comme un gain de temps.",
+                    "B. Comme une opportunité de gagner de l’argent.",
+                    "C. Comme une porte d’entrée vers la consommation responsable."
+                  ],
+                  "bonne": 2
+                },
+                {
+                  "numero": 4,
+                  "texte": "Qui doit réaliser les démarches administratives nécessaires pour bénéficier du bonus réparation ?",
+                  "type": "qcm",
+                  "choix": [
+                    "A. Le commerçant.",
+                    "B. Le Gouvernement.",
+                    "C. L’acheteur lui-même."
+                  ],
+                  "bonne": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

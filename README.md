@@ -1,47 +1,55 @@
 # DALF Lab
 
-Appli type Duolingo pour préparer le DALF C1/C2 : elle transforme des manuels (PDF, audios, vidéos, transcriptions, corrigés) en exercices interactifs et relie automatiquement les ressources entre elles.
+Application web (PWA) pour préparer le DALF C1/C2 à partir de manuels
+(Édito C1, Cosmopolite 5…). Transforme un manuel en exercices
+interactifs, relie automatiquement les ressources (transcriptions,
+corrigés) et permet de s'entraîner hors ligne.
 
 ## État actuel
-Prototype statique (`index.html`), sans serveur :
-- leçons interactives tirées du cahier (thème 1 d'Édito C1), avec XP ;
-- lecteur de texte et production écrite (compteur de mots, corrigé du manuel) ;
-- import de PDF (pdf.js) : détection des transcriptions, des corrigés et des pistes audio, bilan de ce qui manque ;
-- carte des liens entre ressources, avec validation manuelle.
 
-## Lancer
-Ouvrir `index.html` dans un navigateur, ou :
-`python3 -m http.server 8000` puis http://localhost:8000
+**Pipeline d'extraction TXT fonctionnel** ✅
 
-## Structure
-- `index.html` : le prototype
-- `profiles/` : un profil par manuel (règles de détection : fichiers, numérotation des pistes, renvois)
+- 12 thèmes structurés (conteneurs, sections, questions)
+- 34 transcriptions (audio + vidéo)
+- 48 corrigés
+- 475 questions brutes (à transformer en QCM)
+- Squelette `lecons.json` généré
 
-## Modèle de données (cible)
-- ressource : id, manuel, source (livre ou cahier), type (texte, audio, vidéo, transcription, corrigé, exercice), page, statut (officiel, ajouté, généré par IA, absent)
-- lien : de, vers, méthode (référence explicite, nom de fichier, ordre, sémantique), confiance, validé
+**Application web** (prototype statique) :
+- 4 leçons interactives (QCM + textes à trous) sur Édito C1, thème 1
+- Lecteur de texte avec surlignage
+- Production écrite avec compteur de mots
+- Import PDF (pdf.js) : détection des transcriptions/corrigés
+- Études extra avec l'IA (Gemini, Mistral, Groq, OpenRouter, DeepSeek)
+- PWA installable, fonctionne hors ligne
 
-## Règles du projet
-- Aucun manuel, audio ou vidéo dans le dépôt (voir `.gitignore`) : les fichiers restent sur l'appareil de l'utilisateur.
-- Aucune clé d'API dans le code : elle se saisit dans l'appli et reste locale.
-- Un corrigé du manuel prime toujours sur un contenu généré par IA, qui reste marqué « à vérifier ».
+## Lancer en local
 
-## Feuille de route
-1. Profils par manuel dans l'import (Édito C1, Cosmopolite 5)
-2. Sauvegarde locale (IndexedDB) et synchronisation Google Drive
-3. Correction IA des productions écrites
-4. Débats et jeux de rôle avec l'IA
-5. Groupes simulés par l'IA
+```bash
+cd ~/dalf-lab
+python3 -m http.server 8000
+# puis http://localhost:8000 dans le navigateur
 
-## Installer l'appli sur le téléphone (PWA)
-Ouvrir l'adresse GitHub Pages dans Chrome, puis menu > « Installer l'application » (ou « Ajouter à l'écran d'accueil »). L'appli fonctionne ensuite hors ligne.
-À chaque mise à jour, changer la version du cache dans `sw.js` (ligne `const C="dalf-v1"`) pour que les téléphones récupèrent la nouvelle version.
+## État actuel
+- ✅ **Extraction** : 12 thèmes, 53 conteneurs, 337 questions extraites.
+- ✅ **QCM** : 335 questions enrichies avec 4 choix par l'IA.
+- ✅ **Cahier Thème 1** : Restructuré par l'IA (54 flashcards avec images + 10 QCM).
+- ✅ **UI** : Arbre de compétences style Duolingo, Moteurs de leçons (Flashcards, Grammaire, Production Écrite, QCM), Flashcard 3D avec images.
+- 🚧 **Pipeline** : En cours pour les Thèmes 2 à 12.
+# DALF Lab — L'apprentissage du DALF C1 façon Duolingo
 
-## Profils de manuel
-L'onglet Import propose un profil par manuel (dossier `profiles/`) : il fixe la lecture des noms de fichiers audio (livre ou cahier) et affiche ce que le manuel ne contient pas.
+DALF Lab transforme vos manuels (Édito C1) en une application interactive. 
+Fini les blocs de texte illisibles : l'IA reclassifie le contenu pour créer des QCM, des textes de lecture, et des tâches d'écriture.
 
-## Ajouter des ressources à la main
-Onglet Import > « Ajouter à la main » : transcription, corrigé, texte du manuel ou note, rattachés à une leçon (et à une question au choix). Le texte peut être collé ou lu depuis des pages d'un PDF. Dans la leçon, ces ressources s'ouvrent sous la question ; un corrigé n'apparaît qu'après la vérification de la réponse.
+## État actuel
+- ✅ **Extraction** : 12 thèmes, 53 conteneurs, 337 questions extraites.
+- ✅ **QCM** : 335 questions enrichies avec 4 choix par l'IA.
+- ✅ **Nettoyage** : Le bruit (titres, pages) a été supprimé.
+- 🚧 **UI** : Refonte en cours pour un parcours type "Arbre de compétences".
 
-## Études extra avec l'IA
-Dans l'onglet Leçons, la carte « Études extra avec l'IA » se débloque quand toutes les leçons du manuel sont réussies à 70 % ou plus (ou en l'ouvrant quand même). L'utilisateur saisit sa clé API (Gemini, Mistral, Groq, OpenRouter, DeepSeek ou autre fournisseur compatible OpenAI) ; elle reste dans le navigateur de l'appareil, jamais dans le dépôt. L'IA génère des leçons jouables, des textes de compréhension, des sujets d'essai ou des jeux de rôle, toujours marqués « généré par l'IA, à vérifier ».
+## Installation (Pour les développeurs)
+
+```bash
+git clone https://github.com/gerryDreamer/dalf-lab.git
+cd dalf-lab
+pip install -r requirements.txt # requests, groq, pdfplumber

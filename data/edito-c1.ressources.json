@@ -1,0 +1,648 @@
+{
+  "transcriptions": [
+    {
+      "page_livre": 14,
+      "document": "C",
+      "titre": "L'équithérapie en prison",
+      "page_pdf": 198,
+      "source": "audio",
+      "theme": 1,
+      "texte": ""
+    },
+    {
+      "page_livre": 24,
+      "document": "A",
+      "titre": "Tu voteras oui ou oui au référendum",
+      "page_pdf": 199,
+      "source": "audio",
+      "theme": 2,
+      "texte": ""
+    },
+    {
+      "page_livre": 27,
+      "document": "D",
+      "titre": "Quand les jeunes se mêlent de politique",
+      "page_pdf": 199,
+      "source": "audio",
+      "theme": 2,
+      "texte": ""
+    },
+    {
+      "page_livre": 25,
+      "document": "B",
+      "titre": "Comment les populistes s'introduisent dans les",
+      "page_pdf": 199,
+      "source": "audio",
+      "theme": 2,
+      "texte": ""
+    },
+    {
+      "page_livre": 42,
+      "document": "C",
+      "titre": "Le changement, ça s'accompagne !",
+      "page_pdf": 201,
+      "source": "audio",
+      "theme": 3,
+      "texte": ""
+    },
+    {
+      "page_livre": 56,
+      "document": "C",
+      "titre": "Petite et grande histoire du chauffage",
+      "page_pdf": 203,
+      "source": "audio",
+      "theme": 4,
+      "texte": ""
+    },
+    {
+      "page_livre": 57,
+      "document": "D",
+      "titre": "Kumulus, le générateur d'eau atmosphérique",
+      "page_pdf": 204,
+      "source": "audio",
+      "theme": 4,
+      "texte": ""
+    },
+    {
+      "page_livre": 58,
+      "document": "F",
+      "titre": "Ça nous paraît aberrant d'arroser l'hiver !",
+      "page_pdf": 204,
+      "source": "audio",
+      "theme": 4,
+      "texte": ""
+    },
+    {
+      "page_livre": 71,
+      "document": "B",
+      "titre": "Les publics des musées, visiteurs ou acteurs ?",
+      "page_pdf": 205,
+      "source": "audio",
+      "theme": 5,
+      "texte": ""
+    },
+    {
+      "page_livre": 84,
+      "document": "C",
+      "titre": "Une bibliothèque féministe",
+      "page_pdf": 205,
+      "source": "audio",
+      "theme": 6,
+      "texte": ""
+    },
+    {
+      "page_livre": 84,
+      "document": "D",
+      "titre": "Être un homme aujourd'hui",
+      "page_pdf": 206,
+      "source": "audio",
+      "theme": 6,
+      "texte": ""
+    },
+    {
+      "page_livre": 86,
+      "document": "F",
+      "titre": "On ne peut plus rien dire…",
+      "page_pdf": 207,
+      "source": "audio",
+      "theme": 6,
+      "texte": ""
+    },
+    {
+      "page_livre": 102,
+      "document": "B",
+      "titre": "Jouer pour guérir",
+      "page_pdf": 208,
+      "source": "audio",
+      "theme": 7,
+      "texte": ""
+    },
+    {
+      "page_livre": 102,
+      "document": "C",
+      "titre": "Le jeu des 1 000 euros",
+      "page_pdf": 208,
+      "source": "audio",
+      "theme": 7,
+      "texte": ""
+    },
+    {
+      "page_livre": 112,
+      "document": "A",
+      "titre": "Mode d'emploi pour les grands-parents ?",
+      "page_pdf": 209,
+      "source": "audio",
+      "theme": 8,
+      "texte": ""
+    },
+    {
+      "page_livre": 113,
+      "document": "B",
+      "titre": "Alors, cette rentrée ?",
+      "page_pdf": 210,
+      "source": "audio",
+      "theme": 8,
+      "texte": ""
+    },
+    {
+      "page_livre": 116,
+      "document": "F",
+      "titre": "Sous contrôle parental",
+      "page_pdf": 210,
+      "source": "audio",
+      "theme": 8,
+      "texte": ""
+    },
+    {
+      "page_livre": 128,
+      "document": "A",
+      "titre": "Vieillir sans en avoir le droit",
+      "page_pdf": 211,
+      "source": "audio",
+      "theme": 9,
+      "texte": ""
+    },
+    {
+      "page_livre": 130,
+      "document": "C",
+      "titre": "C'est pas tous les jours qu'on prend sa",
+      "page_pdf": 212,
+      "source": "audio",
+      "theme": 9,
+      "texte": ""
+    },
+    {
+      "page_livre": 144,
+      "document": "C",
+      "titre": "SonarVision, un guide pour les personnes",
+      "page_pdf": 212,
+      "source": "audio",
+      "theme": 9,
+      "texte": ""
+    },
+    {
+      "page_livre": 146,
+      "document": "F",
+      "titre": "Je n'arrive pas à faire mon choix…",
+      "page_pdf": 213,
+      "source": "audio",
+      "theme": 10,
+      "texte": ""
+    },
+    {
+      "page_livre": 145,
+      "document": "D",
+      "titre": "Quand marcher redevient possible",
+      "page_pdf": 213,
+      "source": "audio",
+      "theme": 10,
+      "texte": ""
+    },
+    {
+      "page_livre": 159,
+      "document": "B",
+      "titre": "Poursuivi pour délit de solidarité…",
+      "page_pdf": 214,
+      "source": "audio",
+      "theme": 11,
+      "texte": ""
+    },
+    {
+      "page_livre": 160,
+      "document": "C",
+      "titre": "Tu souhaites t'engager toi aussi ?",
+      "page_pdf": 215,
+      "source": "audio",
+      "theme": 11,
+      "texte": ""
+    },
+    {
+      "page_livre": 172,
+      "document": "C",
+      "titre": "Loup, comment vivre avec ?",
+      "page_pdf": 216,
+      "source": "audio",
+      "theme": 12,
+      "texte": ""
+    },
+    {
+      "page_livre": 173,
+      "document": "D",
+      "titre": "Madagascar : à la découverte du parc",
+      "page_pdf": 216,
+      "source": "audio",
+      "theme": 12,
+      "texte": ""
+    },
+    {
+      "page_livre": 174,
+      "document": "F",
+      "titre": "Je m'émerveille de voir un animal sauvage,",
+      "page_pdf": 217,
+      "source": "audio",
+      "theme": 12,
+      "texte": ""
+    },
+    {
+      "page_livre": 12,
+      "document": "A",
+      "titre": "Je verrai toujours vos visages",
+      "page_pdf": 218,
+      "source": "video",
+      "theme": 1,
+      "texte": ""
+    },
+    {
+      "page_livre": 57,
+      "document": "E",
+      "titre": "Tahiti, l'hôpital climatisé grâce à l'eau de mer",
+      "page_pdf": 218,
+      "source": "video",
+      "theme": 4,
+      "texte": ""
+    },
+    {
+      "page_livre": 72,
+      "document": "C",
+      "titre": "Liseuse versus livre, le match !",
+      "page_pdf": 218,
+      "source": "video",
+      "theme": 5,
+      "texte": ""
+    },
+    {
+      "page_livre": 82,
+      "document": "A",
+      "titre": "Les jouets ont-ils un genre ?",
+      "page_pdf": 219,
+      "source": "video",
+      "theme": 6,
+      "texte": ""
+    },
+    {
+      "page_livre": 113,
+      "document": "C",
+      "titre": "Ils ont un enfant à trois et ne vivent pas",
+      "page_pdf": 219,
+      "source": "video",
+      "theme": 8,
+      "texte": ""
+    },
+    {
+      "page_livre": 145,
+      "document": "E",
+      "titre": "Les technologies de la santé au service des",
+      "page_pdf": 220,
+      "source": "video",
+      "theme": 10,
+      "texte": ""
+    },
+    {
+      "page_livre": 173,
+      "document": "E",
+      "titre": "Une forêt primaire en Europe de l'Ouest",
+      "page_pdf": 221,
+      "source": "video",
+      "theme": 12,
+      "texte": ""
+    }
+  ],
+  "corriges": [
+    {
+      "page_livre": 60,
+      "titre": "Vocabulaire",
+      "page_pdf": 204,
+      "theme": 4,
+      "texte": ""
+    },
+    {
+      "page_livre": 17,
+      "titre": "Vocabulaire",
+      "page_pdf": 222,
+      "theme": 1,
+      "texte": ""
+    },
+    {
+      "page_livre": 18,
+      "titre": "Grammaire",
+      "page_pdf": 222,
+      "theme": 1,
+      "texte": ""
+    },
+    {
+      "page_livre": 20,
+      "titre": "À bâtons rompus",
+      "page_pdf": 222,
+      "theme": 1,
+      "texte": ""
+    },
+    {
+      "page_livre": 21,
+      "titre": "Produire",
+      "page_pdf": 222,
+      "theme": 1,
+      "texte": ""
+    },
+    {
+      "page_livre": 33,
+      "titre": "Grammaire",
+      "page_pdf": 223,
+      "theme": 2,
+      "texte": ""
+    },
+    {
+      "page_livre": 31,
+      "titre": "Vocabulaire",
+      "page_pdf": 223,
+      "theme": 2,
+      "texte": ""
+    },
+    {
+      "page_livre": 35,
+      "titre": "À bâtons rompus",
+      "page_pdf": 224,
+      "theme": 2,
+      "texte": ""
+    },
+    {
+      "page_livre": 35,
+      "titre": "Produire",
+      "page_pdf": 224,
+      "theme": 2,
+      "texte": ""
+    },
+    {
+      "page_livre": 45,
+      "titre": "Vocabulaire",
+      "page_pdf": 224,
+      "theme": 3,
+      "texte": ""
+    },
+    {
+      "page_livre": 46,
+      "titre": "Grammaire",
+      "page_pdf": 224,
+      "theme": 3,
+      "texte": ""
+    },
+    {
+      "page_livre": 48,
+      "titre": "À bâtons rompus",
+      "page_pdf": 225,
+      "theme": 3,
+      "texte": ""
+    },
+    {
+      "page_livre": 48,
+      "titre": "Produire",
+      "page_pdf": 225,
+      "theme": 3,
+      "texte": ""
+    },
+    {
+      "page_livre": 63,
+      "titre": "Grammaire",
+      "page_pdf": 225,
+      "theme": 4,
+      "texte": ""
+    },
+    {
+      "page_livre": 61,
+      "titre": "Vocabulaire",
+      "page_pdf": 225,
+      "theme": 4,
+      "texte": ""
+    },
+    {
+      "page_livre": 64,
+      "titre": "À bâtons rompus",
+      "page_pdf": 225,
+      "theme": 4,
+      "texte": ""
+    },
+    {
+      "page_livre": 65,
+      "titre": "Produire",
+      "page_pdf": 226,
+      "theme": 4,
+      "texte": ""
+    },
+    {
+      "page_livre": 75,
+      "titre": "Vocabulaire",
+      "page_pdf": 227,
+      "theme": 5,
+      "texte": ""
+    },
+    {
+      "page_livre": 89,
+      "titre": "Vocabulaire",
+      "page_pdf": 227,
+      "theme": 6,
+      "texte": ""
+    },
+    {
+      "page_livre": 76,
+      "titre": "Grammaire",
+      "page_pdf": 227,
+      "theme": 5,
+      "texte": ""
+    },
+    {
+      "page_livre": 78,
+      "titre": "À bâtons rompus",
+      "page_pdf": 227,
+      "theme": 5,
+      "texte": ""
+    },
+    {
+      "page_livre": 78,
+      "titre": "Produire",
+      "page_pdf": 227,
+      "theme": 5,
+      "texte": ""
+    },
+    {
+      "page_livre": 91,
+      "titre": "Grammaire",
+      "page_pdf": 227,
+      "theme": 6,
+      "texte": ""
+    },
+    {
+      "page_livre": 93,
+      "titre": "À bâtons rompus",
+      "page_pdf": 228,
+      "theme": 6,
+      "texte": ""
+    },
+    {
+      "page_livre": 105,
+      "titre": "Vocabulaire",
+      "page_pdf": 228,
+      "theme": 7,
+      "texte": ""
+    },
+    {
+      "page_livre": 106,
+      "titre": "Grammaire",
+      "page_pdf": 228,
+      "theme": 7,
+      "texte": ""
+    },
+    {
+      "page_livre": 93,
+      "titre": "Produire",
+      "page_pdf": 228,
+      "theme": 6,
+      "texte": ""
+    },
+    {
+      "page_livre": 108,
+      "titre": "À bâtons rompus",
+      "page_pdf": 228,
+      "theme": 7,
+      "texte": ""
+    },
+    {
+      "page_livre": 108,
+      "titre": "Produire",
+      "page_pdf": 229,
+      "theme": 7,
+      "texte": ""
+    },
+    {
+      "page_livre": 119,
+      "titre": "Vocabulaire",
+      "page_pdf": 229,
+      "theme": 8,
+      "texte": ""
+    },
+    {
+      "page_livre": 121,
+      "titre": "Grammaire",
+      "page_pdf": 229,
+      "theme": 8,
+      "texte": ""
+    },
+    {
+      "page_livre": 133,
+      "titre": "Vocabulaire",
+      "page_pdf": 230,
+      "theme": 9,
+      "texte": ""
+    },
+    {
+      "page_livre": 123,
+      "titre": "À bâtons rompus",
+      "page_pdf": 230,
+      "theme": 8,
+      "texte": ""
+    },
+    {
+      "page_livre": 124,
+      "titre": "Produire",
+      "page_pdf": 230,
+      "theme": 8,
+      "texte": ""
+    },
+    {
+      "page_livre": 134,
+      "titre": "Grammaire",
+      "page_pdf": 230,
+      "theme": 9,
+      "texte": ""
+    },
+    {
+      "page_livre": 136,
+      "titre": "À bâtons rompus",
+      "page_pdf": 230,
+      "theme": 9,
+      "texte": ""
+    },
+    {
+      "page_livre": 149,
+      "titre": "Vocabulaire",
+      "page_pdf": 232,
+      "theme": 10,
+      "texte": ""
+    },
+    {
+      "page_livre": 151,
+      "titre": "Grammaire",
+      "page_pdf": 232,
+      "theme": 10,
+      "texte": ""
+    },
+    {
+      "page_livre": 153,
+      "titre": "À bâtons rompus",
+      "page_pdf": 233,
+      "theme": 10,
+      "texte": ""
+    },
+    {
+      "page_livre": 153,
+      "titre": "Produire",
+      "page_pdf": 233,
+      "theme": 10,
+      "texte": ""
+    },
+    {
+      "page_livre": 163,
+      "titre": "Vocabulaire",
+      "page_pdf": 234,
+      "theme": 11,
+      "texte": ""
+    },
+    {
+      "page_livre": 164,
+      "titre": "Grammaire",
+      "page_pdf": 235,
+      "theme": 11,
+      "texte": ""
+    },
+    {
+      "page_livre": 177,
+      "titre": "Vocabulaire",
+      "page_pdf": 236,
+      "theme": 12,
+      "texte": ""
+    },
+    {
+      "page_livre": 180,
+      "titre": "À bâtons rompus",
+      "page_pdf": 236,
+      "theme": 12,
+      "texte": ""
+    },
+    {
+      "page_livre": 181,
+      "titre": "Produire",
+      "page_pdf": 236,
+      "theme": 12,
+      "texte": ""
+    },
+    {
+      "page_livre": 166,
+      "titre": "À bâtons rompus",
+      "page_pdf": 236,
+      "theme": 11,
+      "texte": ""
+    },
+    {
+      "page_livre": 167,
+      "titre": "Produire",
+      "page_pdf": 236,
+      "theme": 11,
+      "texte": ""
+    },
+    {
+      "page_livre": 179,
+      "titre": "Grammaire",
+      "page_pdf": 236,
+      "theme": 12,
+      "texte": ""
+    }
+  ]
+}

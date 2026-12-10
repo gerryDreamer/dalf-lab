@@ -1,487 +1,1210 @@
-// ═════════════════════════════════════════════════════════════
-//  DALF Lab — app.js  (1/3 : état, helpers, données)
-// ═════════════════════════════════════════════════════════════
-
-const PV = {
-  gemini:     { n:"Google Gemini",             u:"",                                m:"gemini-flash-latest" },
-  mistral:    { n:"Mistral",                   u:"https://api.mistral.ai/v1",       m:"mistral-small-latest" },
-  groq:       { n:"Groq",                      u:"https://api.groq.com/openai/v1",  m:"llama-3.3-70b-versatile" },
-  openrouter: { n:"OpenRouter",                u:"https://openrouter.ai/api/v1",    m:"" },
-  deepseek:   { n:"DeepSeek",                  u:"https://api.deepseek.com",        m:"deepseek-chat" },
-  autre:      { n:"Autre (compatible OpenAI)", u:"",                                m:"" }
-};
-
-const DEFAULTS = { xp:0, done:{}, ok:{}, txt:"", hl:{}, w:{}, m:{}, res:[], gen:[], ai:null, xo:0 };
-let S = Object.assign({}, DEFAULTS);
-try { Object.assign(S, JSON.parse(localStorage.getItem("dalf1") || "{}")); } catch (e) {}
-if (!Array.isArray(S.gen)) S.gen = [];
-if (!Array.isArray(S.res)) S.res = [];
-if (S.ai && typeof S.ai !== "object") S.ai = null;
-const save = () => { try { localStorage.setItem("dalf1", JSON.stringify(S)); } catch (e) {} };
-
 const $ = s => document.querySelector(s);
 const app = $("#app");
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const nz = s => s.toLowerCase()
-  .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-  .replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/ß/g, "ss")
-  .replace(/[’‘]/g, "'")
-  .replace(/[^a-z0-9' ]/g, " ")
-  .replace(/\s+/g, " ").trim();
 
-function ok(u, a) {
-  const x = nz(u);
-  return a.split(" / ").some(b => {
-    const y = nz(b);
-    if (x === y) return true;
-    const p = y.split(" "), q = x.split(" ");
-    if (p.length < 7) return false;
-    const i = p.filter(w => q.includes(w)).length;
-    return 2 * i / (p.length + q.length) >= .85;
-  });
-}
+// Données globales
+let DATA = null;
+let CURRENT_USER = null; // L'utilisateur actif
+let STATE = { xp: 0, completed: {} };
 
-let L = [], LK = [], TK = [], TP = [], KD = {}, CN = [];
-let DATA_READY = false;
+// Variables de session
+let currentLesson = null;
+let currentQuestionIndex = 0;
+let currentScore = 0;
+let currentSelection = null;
+let validQuestions = [];
+let currentFlashcardIndex = 0;
 
-async function loadData() {
-  try {
-    const r = await fetch("data/edito-c1.lecons.json", { cache: "no-cache" });
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    const j = await r.json();
-    L = j.lecons || []; LK = j.liens || []; TK = j.taches || [];
-    TP = j.sujets_ia || []; KD = j.types_ia || {}; CN = j.connecteurs || [];
-  } catch (e) {
-    console.error("Chargement des données impossible :", e);
-  }
-  DATA_READY = true;
-}
-
-const PFS = {};
-const PROFILE_IDS = ["edito-c1", "cosmopolite-5"];
-const PROFILES_READY = Promise.all(PROFILE_IDS.map(id =>
-  fetch("profiles/" + id + ".json")
-    .then(r => r.ok ? r.json() : null)
-    .then(j => { if (j) PFS[id] = j; })
-    .catch(() => {})
-));
-
-
-
-// ═════════════════════════════════════════════════════════════
-//  DALF Lab — app.js  (2/3 : navigation et onglets)
-// ═════════════════════════════════════════════════════════════
-
-function home(t) {
-  t = t || "l";
-  if (!DATA_READY) {
-    app.innerHTML = '<p class="mu">Chargement…</p>';
-    loadData().then(() => home(t));
-    return;
-  }
-  const TABS = [["l","Leçons"],["t","Lire"],["w","Écrire"],["r","Liens"],["i","Import"]];
-  const body =
-    t === "l" ? lessons() :
-    t === "t" ? reader()  :
-    t === "w" ? writer()  :
-    t === "i" ? importer() :
-    t === "x" ? extra()   :
-                links();
-  app.innerHTML =
-    '<div class="hd"><div><h1>Édito C1, thème 1</h1><span class="mu">Justice, quelles alternatives ?</span></div><div class="xp">' + S.xp + ' XP</div></div>' +
-    '<nav>' + TABS.map(([k, l]) => '<button class="' + (t === k ? "on" : "") + '" onclick="App.home(\'' + k + '\')">' + l + '</button>').join("") + '</nav>' +
-    body +
-    '<p class="note">Prototype : tes résultats restent dans ce navigateur.</p>';
-}
-
-function lessons() { return lessons0() + xcard(); }
-
-function opn() {
-  return L.every(l => (S.done[l.id] || 0) >= Math.ceil(l.q.length * .7));
-}
-
-function lessons0() {
-  return L.map((l, i) =>
-    '<button class="card" onclick="App.start(' + i + ')"><b>' + esc(l.t) + '</b><small>' + esc(l.s) + '</small><span>' +
-    (S.done[l.id] != null ? "Meilleur score : " + S.done[l.id] + "/" + l.q.length : "Commencer") + '</span></button>'
-  ).join("");
-}
-
-function xcard() {
-  const okk = opn() || S.xo;
-  const g = S.gen.map((l, i) =>
-    '<button class="card" onclick="App.startG(' + i + ')"><b>' + esc(l.t) + '</b><small>' + esc(l.s) + '</small><span>Commencer</span></button>'
-  ).join("");
-  return (g ? '<h3>Leçons générées par l’IA</h3>' + g : "") +
-    '<button class="card" onclick="App.home(\'x\')"><b>Études extra avec l’IA</b><small>' +
-    (okk ? "Crée des exercices à partir des sujets du manuel." : "Se débloque quand toutes les leçons sont réussies à 70 % ou plus.") +
-    '</small><span>' + (okk ? "Ouvrir" : "Voir") + '</span></button>';
-}
-
-let cur, qi, sc, ans, lock = false;
-
-function start(i)  { cur = L[i];     qi = 0; sc = 0; lock = false; show(); }
-function startG(i) { cur = S.gen[i]; qi = 0; sc = 0; lock = false; show(); }
-
-function show() {
-  if (qi >= cur.q.length) {
-    S.done[cur.id] = Math.max(S.done[cur.id] || 0, sc);
-    S.xp += sc * 10; save();
-    app.innerHTML = '<div class="end"><h2>Leçon terminée</h2><p>' + sc + ' sur ' + cur.q.length + ', +' + (sc * 10) + ' XP</p><button class="pri" onclick="App.home()">Revenir aux leçons</button></div>';
-    return;
-  }
-  const q = cur.q[qi]; ans = null; lock = false;
-  app.innerHTML =
-    '<button class="x" aria-label="Quitter" onclick="App.home()">✕</button>' +
-    '<div class="bar"><i style="width:' + (qi / cur.q.length * 100) + '%"></i></div>' +
-    '<small>' + esc(cur.s) + '</small><h2>' + esc(q[1]) + '</h2>' +
-    (q[0] === "c"
-      ? '<div class="opts">' + q[2].map((o, j) => '<button class="opt" onclick="App.pick(' + j + ',this)">' + esc(o) + '</button>').join("") + '</div>'
-      : '<input id="in" type="text" autocomplete="off" placeholder="Écris ta réponse" onkeydown="if(event.key===\'Enter\')App.check()">') +
-    '<div id="fb"></div><div id="rs">' + rl() + '</div>' +
-    '<button id="go" class="pri" onclick="App.check()">Vérifier</button>';
-}
-
-function pick(j, b) {
-  if (lock) return;
-  ans = j;
-  document.querySelectorAll(".opt").forEach(o => o.classList.remove("sel"));
-  b.classList.add("sel");
-}
-
-function check() {
-  if (lock) { qi++; show(); return; }
-  const q = cur.q[qi];
-  let g, c;
-  if (q[0] === "c") {
-    if (ans == null) return;
-    g = ans === q[3]; c = q[2][q[3]];
-  } else {
-    const v = $("#in").value;
-    if (!v.trim()) return;
-    g = ok(v, q[2]); c = q[2];
-  }
-  lock = true;
-  if (g) sc++;
-  if (q[0] === "c") {
-    document.querySelectorAll(".opt").forEach((o, j) => {
-      o.disabled = true;
-      if (j === q[3]) o.classList.add("good");
-      else if (j === ans) o.classList.add("bad");
-    });
-  } else { $("#in").disabled = true; }
-  const f = $("#fb");
-  f.className = "fb " + (g ? "g" : "b");
-  f.innerHTML = (g ? "Correct." : "Pas tout à fait.") +
-    (q[0] === "t" ? '<small>Corrigé : ' + esc(c) + '</small>' : (g ? "" : '<small>Réponse attendue : ' + esc(c) + '</small>'));
-  $("#go").textContent = "Continuer";
-  $("#rs").innerHTML = rl();
-}
-
-function rl() {
-  const a = S.res.filter(r => r.l === cur.id && (!r.q || r.q === qi + 1) && (lock || r.t !== "corrige"));
-  if (!a.length) return "";
-  return '<details class="rs"><summary>Ressources de cette étape (' + a.length + ')</summary>' +
-    a.map(r => '<p><b>' + (TY[r.t] || r.t) + '</b>' + (r.r ? " : " + esc(r.r) : "") + (r.ia ? " (généré par l’IA)" : "") + '<br>' + esc(r.x).replace(/\n/g, "<br>") + '</p>').join("") +
-    '</details>';
-}
-
-function reader() {
-  const ps = S.txt.split(/\n+/).map(s => s.trim()).filter(Boolean);
-  if (!ps.length) {
-    return '<p class="mu">Colle ici un texte de ton manuel.</p>' +
-      '<textarea id="tx" aria-label="Texte du manuel" placeholder="Colle le texte ici"></textarea>' +
-      '<button class="pri" onclick="App.sv()">Enregistrer le texte</button>';
-  }
-  return '<p class="mu">' + ps.length + ' paragraphes. Touche un paragraphe pour le surligner.</p>' +
-    ps.map((p, i) => '<div class="p ' + (S.hl[i] ? "h" : "") + '" onclick="App.hl(' + i + ')"><b>§' + (i + 1) + '</b><span>' + esc(p) + '</span></div>').join("") +
-    '<button class="sec" onclick="App.sv2()">Remplacer le texte</button>';
-}
-function sv()  { S.txt = $("#tx").value; S.hl = {}; save(); home("t"); }
-function sv2() { S.txt = ""; S.hl = {}; save(); home("t"); }
-function hl(i) { S.hl[i] = !S.hl[i]; save(); const el = document.querySelectorAll(".p")[i]; if (el) el.classList.toggle("h"); }
-
-const O = {};
-function stats(id) {
-  const k = TK.find(x => x.id === id);
-  if (!k) return "";
-  const t = S.w[id] || "";
-  const w = (t.match(/\S+/g) || []).length;
-  const lo = Math.round(k.n * .9), hi = Math.round(k.n * 1.1);
-  const n = " " + nz(t) + " ";
-  const u = CN.filter(c => n.includes(" " + nz(c) + " "));
-  const pa = t.split(/\n+/).filter(s => s.trim()).length;
-  let h = '<div class="wc ' + (w >= lo && w <= hi ? "in" : "out") + '">' + w + ' mots (cible : ' + lo + ' à ' + hi + ')</div><small>' + pa + ' paragraphe' + (pa > 1 ? "s" : "") + ', connecteurs : ' + (u.length ? u.join(", ") : "aucun") + '</small><br>';
-  if (!k.m) h += '<small>Le manuel ne fournit pas de corrigé pour cet essai.</small>';
-  else if (w < k.n / 2) h += '<small>Le corrigé s’ouvre quand tu as écrit au moins la moitié des mots.</small>';
-  else {
-    h += '<button class="sec" onclick="App.mo(\'' + id + '\')">' + (O[id] ? "Masquer" : "Voir") + ' le corrigé</button>';
-    if (O[id]) h += '<textarea aria-label="Corrigé" oninput="S.m[\'' + id + '\']=this.value;save()">' + esc(S.m[id] || "") + '</textarea>';
-  }
-  return h + '<br><button class="sec" disabled>Correction par l’IA (appli complète)</button>';
-}
-function wr(id) { S.w[id] = $("#w-" + id).value; save(); const el = $("#i-" + id); if (el) el.innerHTML = stats(id); }
-function mo(id) { O[id] = !O[id]; const el = $("#i-" + id); if (el) el.innerHTML = stats(id); }
-function writer() {
-  return TK.map(k =>
-    '<section class="card2"><h3>' + esc(k.t) + '</h3><small>' + esc(k.s) + '</small><p>' + esc(k.c) + '</p>' +
-    '<textarea id="w-' + k.id + '" aria-label="' + esc(k.t) + '" placeholder="Écris ton texte ici" oninput="App.wr(\'' + k.id + '\')">' + esc(S.w[k.id] || "") + '</textarea>' +
-    '<div id="i-' + k.id + '">' + stats(k.id) + '</div></section>'
-  ).join("");
-}
-
-function links() {
-  return '<p class="mu">Liens détectés. Touche une ligne pour la valider.</p>' +
-    LK.map((c, i) =>
-      '<section class="card2"><h3>' + esc(c.h) + '</h3><small>' + esc(c.f) + '</small>' +
-      c.r.map((r, j) => {
-        const k = i + "-" + j;
-        return '<button class="row ' + (S.ok[k] ? "v" : "") + '" onclick="App.tg(\'' + k + '\')"><span>' + esc(r[0]) + '<em>' + esc(r[1]) + '</em></span><b>' + (S.ok[k] ? "✓ validé" : "Confiance " + esc(r[2]).toLowerCase()) + '</b></button>';
-      }).join("") +
-      '</section>'
-    ).join("");
-}
-function tg(k) { S.ok[k] = !S.ok[k]; save(); home("r"); }
-
-
-// ═════════════════════════════════════════════════════════════
-//  DALF Lab — app.js  (3/3 : import, IA, démarrage)
-// ═════════════════════════════════════════════════════════════
-
-let IM = null, PF = null;
-const TY = { transcription:"Transcription", corrige:"Corrigé", texte:"Texte du manuel", note:"Note" };
-let IT = "f";
-
-function importer() {
-  return '<nav><button class="' + (IT === "f" ? "on" : "") + '" onclick="App.IT=\'f\';App.home(\'i\')">Importer un fichier</button><button class="' + (IT === "a" ? "on" : "") + '" onclick="App.IT=\'a\';App.home(\'i\')">Ajouter à la main</button></nav>' +
-    (IT === "a" ? adder() : impF());
-}
-
-function impF() {
-  return '<p class="mu">Choisis le PDF du manuel, puis tes fichiers audio et vidéo. Rien n’est envoyé.</p>' +
-    '<p class="mu">Profil du manuel</p><select id="pf" onchange="App.PF=App.PFS[this.value]||null"><option value="">Détection automatique</option>' +
-    Object.keys(PFS).map(k => '<option value="' + k + '"' + (PF && PF.id === k ? " selected" : "") + '>' + esc(PFS[k].titre) + '</option>').join("") +
-    '</select><p class="mu">PDF</p><input id="fp" type="file" accept="application/pdf" multiple>' +
-    '<p class="mu">Audio et vidéo</p><input id="fm" type="file" accept="audio/*,video/*" multiple>' +
-    '<button class="pri" onclick="App.runImp()">Analyser</button><div id="im">' + (IM ? imHtml() : "") + '</div>';
-}
-
-function adder() {
-  const o = Object.keys(TY).map(k => '<option value="' + k + '">' + TY[k] + '</option>').join("");
-  const ls = '<option value="0">Aucune (général)</option>' + L.map(l => '<option value="' + l.id + '">' + esc(l.t) + '</option>').join("");
-  return '<p class="mu">Ajoute à la main transcription, corrigé, texte ou note.</p>' +
-    '<p class="mu">Type</p><select id="xt">' + o + '</select>' +
-    '<p class="mu">Étape</p><select id="xl">' + ls + '</select>' +
-    '<p class="mu">Numéro de question (facultatif)</p><input id="xq" type="number" min="1">' +
-    '<p class="mu">Référence (facultatif)</p><input id="xr" type="text" placeholder="ex. livre p. 14">' +
-    '<p class="mu">Texte</p><textarea id="xx" aria-label="Texte de la ressource"></textarea>' +
-    '<p class="mu">Ou depuis un PDF (pages de … à …)</p><input id="xf" type="file" accept="application/pdf">' +
-    '<input id="xa" type="number" min="1" placeholder="page de"><br><br><input id="xb" type="number" min="1" placeholder="page à">' +
-    '<button class="sec" onclick="App.fromPdf()">Lire le texte du PDF</button>' +
-    '<button class="pri" onclick="App.addRes()">Enregistrer</button>' +
-    '<h3>Ressources ajoutées (' + S.res.length + ')</h3>' +
-    S.res.map((r, i) =>
-      '<div class="row"><span>' + (TY[r.t] || r.t) + (r.r ? " : " + esc(r.r) : "") + '<em>' +
-      (r.l ? esc((L.find(l => l.id === r.l) || { t: "" }).t) : "général") + (r.q ? ", question " + r.q : "") +
-      ', ' + r.x.length + ' caractères</em></span><b><button class="sec" onclick="App.dl(' + i + ')">Supprimer</button></b></div>'
-    ).join("");
-}
-function addRes() {
-  const x = $("#xx").value.trim();
-  if (!x) { $("#xx").focus(); return; }
-  if (x.length > 150000) { alert("Texte trop long (150 000 caractères max)."); return; }
-  S.res.push({ t:$("#xt").value, l:+$("#xl").value, q:+$("#xq").value || 0, r:$("#xr").value.trim(), x });
-  save(); home("i");
-}
-function dl(i) { if (!confirm("Supprimer ?")) return; S.res.splice(i, 1); save(); home("i"); }
-
-async function fromPdf() {
-  const f = $("#xf").files[0];
-  if (!f) return;
-  if (!window.pdfjsLib) { alert("pdf.js non chargé."); return; }
-  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-  try {
-    const d = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
-    const a = +$("#xa").value || 1;
-    const b = Math.min(+$("#xb").value || a, d.numPages);
-    const t = [];
-    for (let i = a; i <= b; i++) t.push(seg((await (await d.getPage(i)).getTextContent()).items).join("\n"));
-    $("#xx").value = t.join("\n\n");
-  } catch (e) { alert("Lecture impossible : " + e.message); }
-}
-
-function seg(I) {
-  const L = [];
-  I.forEach(x => {
-    if (!x.str) return;
-    const y = x.transform[5], h = Math.abs(x.transform[3]) || 10;
-    let r = L.find(q => Math.abs(q.y - y) <= h * .4);
-    if (!r) { r = { y, a: [] }; L.push(r); }
-    r.a.push({ s: x.str, x: x.transform[4], w: x.width, h });
-  });
-  const out = [];
-  L.sort((a, b) => b.y - a.y).forEach(r => {
-    r.a.sort((p, q) => p.x - q.x);
-    let cur = "", end = null, h = 10;
-    r.a.forEach(t => {
-      if (end != null) {
-        const g = t.x - end;
-        if (g > h * 1.5) { out.push(cur); cur = ""; }
-        else if (g > h * .15 && !/\s$/.test(cur) && !/^\s/.test(t.s)) cur += " ";
-      }
-      cur += t.s; end = t.x + t.w; h = t.h;
-    });
-    out.push(cur);
-  });
-  return out.map(s => s.replace(/\s+/g, " ").trim()).filter(Boolean);
-}
-
-async function runImp() {
-  const out = $("#im"), pf = [...$("#fp").files], mf = [...$("#fm").files];
-  if (!pf.length) { out.textContent = "Choisis d’abord un PDF."; return; }
-  if (!window.pdfjsLib) { out.textContent = "pdf.js non chargé."; return; }
-  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-  const P = [];
-  try {
-    for (const f of pf) {
-      const d = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
-      for (let i = 1; i <= d.numPages; i++) {
-        out.textContent = f.name + " : page " + i + " / " + d.numPages;
-        const c = await (await d.getPage(i)).getTextContent(), it = seg(c.items);
-        P.push({ f:f.name, n:i, it, num:it.filter(s => /^\d{1,2}$/.test(s)) });
-      }
-    }
-  } catch (e) { out.textContent = "Lecture impossible : " + e.message; return; }
-  IM = analyse(P, mf.map(f => f.name));
-  out.innerHTML = imHtml();
-}
-
-function analyse(P, fl) {
-  const R = { ent: [], cor: [], med: [] };
-  P.forEach(p => {
-    const z = p.it.map(nz), h = r => z.some(s => r.test(s));
-    p.k = h(/\baudios?\b/) && h(/\btranscriptions?\b/) ? "audio" :
-          h(/\bvideos?\b/) && h(/\btranscriptions?\b/) ? "video" :
-          h(/^corriges?$/) ? "corrige" : "livre";
-  });
-  P.forEach(p => {
-    if (p.k === "corrige") p.it.forEach(s => {
-      const m = s.match(/^Page\s+(\d+),\s*(.+)$/);
-      if (m) R.cor.push({ page:+m[1], s:m[2], pdf:p.n });
-    });
-  });
-  R.diag = D(P);
-  return R;
-}
-function D(P) {
-  const f = {};
-  P.forEach(p => {
-    const d = f[p.f] = f[p.f] || { pages:0, avecTexte:0, types:{} };
-    d.pages++;
-    if (p.it.length) d.avecTexte++;
-    d.types[p.k] = (d.types[p.k] || 0) + 1;
-  });
-  return f;
-}
-function imHtml() {
-  const R = IM;
-  return '<h3>Fichiers lus</h3>' +
-    Object.keys(R.diag || {}).map(k =>
-      '<div class="row"><span>' + esc(k) + '<em>' + R.diag[k].pages + ' pages, ' + R.diag[k].avecTexte + ' avec du texte</em></span></div>'
-    ).join("") +
-    '<h3>Résumé</h3><p class="mu">Corrigés : ' + R.cor.length + '</p>' +
-    '<h3>Données détectées (JSON)</h3><textarea readonly onclick="this.select()">' + esc(JSON.stringify(R)) + '</textarea>';
-}
-
-// ─── IA ───
-function extra() {
-  const c = S.ai || { p:"gemini", u:"", m:PV.gemini.m, key:"" };
-  const b = '<button class="sec" onclick="App.home(\'l\')">← Leçons</button>';
-  if (!opn() && !S.xo) {
-    return b + '<p class="mu">Se débloque quand toutes les leçons sont réussies à 70 % ou plus.</p>' +
-      '<button class="pri" onclick="S.xo=1;save();App.home(\'x\')">Ouvrir quand même</button>';
-  }
-  return b + '<h2>Études extra avec l’IA</h2>' +
-    '<details class="rs"><summary>Réglages de l’IA</summary>' +
-    '<p class="mu">Fournisseur</p><select id="ap" onchange="App.apc(this.value)">' +
-    Object.keys(PV).map(k => '<option value="' + k + '"' + (c.p === k ? " selected" : "") + '>' + PV[k].n + '</option>').join("") +
-    '</select><p class="mu">URL API</p><input id="au" type="text" value="' + esc(c.u || "") + '">' +
-    '<p class="mu">Modèle</p><input id="am" type="text" value="' + esc(c.m || "") + '">' +
-    '<p class="mu">Clé API (reste sur cet appareil)</p><input id="ak" type="password" value="' + esc(c.key || "") + '">' +
-    '<button class="sec" onclick="App.asv()">Enregistrer et tester</button><div id="at2" class="mu"></div></details>' +
-    '<p class="mu">Sujet</p><select id="gs">' + TP.map(t => '<option>' + esc(t) + '</option>').join("") + '</select>' +
-    '<p class="mu">Type</p><select id="gk">' + Object.keys(KD).map(k => '<option value="' + k + '">' + KD[k] + '</option>').join("") + '</select>' +
-    '<button class="pri" onclick="App.gen()">Générer</button><div id="gout"></div>';
-}
-function apc(v) { $("#au").value = PV[v].u; $("#am").value = PV[v].m; }
-async function asv() {
-  const c = { p:$("#ap").value, u:$("#au").value.trim(), m:$("#am").value.trim(), key:$("#ak").value.trim() };
-  if (c.p !== "gemini" && (!c.u || !c.m)) { $("#at2").textContent = "URL et modèle requis."; return; }
-  S.ai = c; save();
-  const o = $("#at2"); o.textContent = "Test…";
-  try {
-    const r = await ai("Réponds uniquement par le mot OK.");
-    o.textContent = "Connexion réussie : " + r.slice(0, 40);
-  } catch (e) { o.textContent = "Échec : " + e.message; }
-}
-async function ai(p) {
-  const c = S.ai || {};
-  if (!c.key) throw new Error("Ajoute ta clé API.");
-  const ctl = new AbortController();
-  const t = setTimeout(() => ctl.abort(), 60000);
-  try {
-    if (c.p === "gemini") {
-      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(c.m) + ":generateContent", {
-        method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": c.key },
-        body: JSON.stringify({ contents: [{ parts: [{ text: p }] }] }), signal: ctl.signal
-      });
-      const j = await r.json();
-      if (!r.ok) throw new Error(j.error && j.error.message || r.status);
-      if (!j.candidates?.[0]?.content?.parts) throw new Error(j.promptFeedback?.blockReason || "Réponse vide");
-      return j.candidates[0].content.parts.map(x => x.text).join("");
-    }
-    const r = await fetch(c.u.replace(/\/$/, "") + "/chat/completions", {
-      method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + c.key },
-      body: JSON.stringify({ model: c.m, messages: [{ role: "user", content: p }] }), signal: ctl.signal
-    });
-    const j = await r.json();
-    if (!r.ok) throw new Error(j.error && (j.error.message || j.error) || r.status);
-    return j.choices[0].message.content;
-  } finally { clearTimeout(t); }
-}
-function gen() {
-  $("#gout").textContent = "Génération…";
-  const s = $("#gs").value, k = $("#gk").value;
-  ai("Tu es professeur de FLE, niveau C1. Sujet : " + s + ". Réponds en français.")
-    .then(r => { $("#gout").textContent = r; })
-    .catch(e => { $("#gout").textContent = "Échec : " + e.message; });
-}
-
-// ─── Pont global pour les onclick inline ───
-window.App = {
-  home, start, startG, pick, check, sv, sv2, hl, wr, mo, tg,
-  importer, fromPdf, addRes, dl, runImp,
-  extra, apc, asv, gen,
-  get IT() { return IT; }, set IT(v) { IT = v; },
-  get PF() { return PF; }, set PF(v) { PF = v; },
-  PFS
+window.escapeHtml = function(text) {
+  if (!text) return "";
+  return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
 };
-window.save = save;
-window.S = S;
 
-// ─── Service worker ───
-if ("serviceWorker" in navigator) {
-  addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js")
-      .then(() => console.log("✅ SW enregistré"))
-      .catch(e => console.warn("⚠️ SW:", e));
-  });
+// Chargement initial
+async function loadData() {
+  app.innerHTML = '<p style="text-align:center; padding:40px; color:var(--mu)">Chargement des thèmes...</p>';
+  try {
+    // Thème 1
+    const r1 = await fetch("data/edito-c1.final-tree.json");
+    if (!r1.ok) throw new Error("Thème 1 introuvable.");
+    const data1 = await r1.json();
+    
+    // Thème 2 (fichier plat : { theme: 2, ... })
+    const r2 = await fetch("data/theme2.json");
+    let themes2 = [];
+    if (r2.ok) {
+      const data2 = await r2.json();
+      // Si le fichier contient directement un thème (pas un tableau)
+      if (data2.theme) {
+        themes2 = [data2];  // On l'enveloppe dans un tableau
+      } else if (data2.themes) {
+        themes2 = data2.themes;  // Si c'est déjà un tableau
+      }
+    } else {
+      console.warn("⚠️ Thème 2 introuvable.");
+    }
+    
+    // Thème 3
+const r3 = await fetch("data/theme3.json");
+let themes3 = [];
+if (r3.ok) {
+  const data3 = await r3.json();
+  if (data3.theme) themes3 = [data3];
+  else if (data3.themes) themes3 = data3.themes;
 }
 
-// ─── Démarrage ───
-(async () => {
-  await loadData();
-  home();
-})();
+const r4 = await fetch("data/theme4.json");
+let themes4 = [];
+if (r4.ok) {
+  const data4 = await r4.json();
+  if (data4.theme) themes4 = [data4];
+  else if (data4.themes) themes4 = data4.themes;
+}
+    // Fusion en mémoire (UNE SEULE FOIS, avec tous les thèmes)   
+DATA = { themes: [...data1.themes, ...themes2, ...themes3, ...themes4] };
+    
+    console.log(`✅ ${DATA.themes.length} thème(s) chargé(s)`);
+    DATA.themes.forEach(t => console.log(`   - Thème ${t.theme} : ${t.titre}`));
+    
+    window.showProfileSelector();
+  } catch (e) {
+    app.innerHTML = `<p style="color:red; padding:20px;">Erreur : ${e.message}</p>`;
+  }
+}
 
+// --- 1. ÉCRAN DE SÉLECTION DE PROFIL ---
+window.showProfileSelector = async function() {
+  const users = await window.getAllUsers();
+  
+  let html = `<header><h1>DALF Lab</h1></header><main style="max-width:600px; margin:0 auto; padding:20px;">
+    <h2 style="text-align:center;">Qui apprend aujourd'hui ?</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-top:30px;">`;
+    
+  users.forEach(u => {
+    html += `<div class="unit-card" style="text-align:center; cursor:pointer;" onclick="window.loginUser('${u.id}')">
+      <div style="font-size:3rem;">👤</div>
+      <h3 style="margin:10px 0;">${window.escapeHtml(u.name)}</h3>
+      <p style="color:var(--mu); margin:0;">⭐ ${u.xp} XP</p>
+    </div>`;
+  });
+  
+  html += `</div>
+    <div style="margin-top:30px; text-align:center;">
+      <button class="btn-primary" style="max-width:300px; margin:0 auto;" onclick="window.createNewProfile()">+ Nouveau profil</button>
+    </div>
+  </main>`;
+  app.innerHTML = html;
+}
 
+window.createNewProfile = async function() {
+  // Créer une modal
+  const modal = document.createElement('div');
+  modal.id = 'modal-new-profile';
+  modal.style.cssText = `
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); display: flex; align-items: center;
+    justify-content: center; z-index: 1000;
+  `;
+  
+  modal.innerHTML = `
+    <div style="background: var(--cd); padding: 30px; border-radius: 16px; max-width: 400px; width: 90%; box-shadow: var(--shadow-hover);">
+      <h2 style="margin: 0 0 20px 0; color: var(--ac);">Nouveau profil</h2>
+      <input type="text" id="new-profile-name" placeholder="Ton nom..." 
+        style="width: 100%; padding: 12px; border: 2px solid var(--ln); border-radius: 10px; font-size: 1rem; margin-bottom: 20px;"
+        onkeypress="if(event.key==='Enter') window.validateNewProfile()">
+      <div style="display: flex; gap: 10px;">
+        <button class="sec" style="flex: 1;" onclick="window.closeModal()">Annuler</button>
+        <button class="btn-primary" style="flex: 1;" onclick="window.validateNewProfile()">Créer</button>
+      </div>
+    </div>
+  `;
+  
+  document.body.appendChild(modal);
+  document.getElementById('new-profile-name').focus();
+}
+
+window.validateNewProfile = async function() {
+  const name = document.getElementById('new-profile-name')?.value?.trim();
+  if (!name) {
+    alert("Entre un nom !");
+    return;
+  }
+  
+  const newUser = {
+    id: "user_" + Date.now(),
+    name: name,
+    xp: 0,
+    completed: {},
+    createdAt: new Date().toISOString()
+  };
+  
+  await window.saveUser(newUser);
+  window.closeModal();
+  window.loginUser(newUser.id);
+}
+
+window.closeModal = function() {
+  const modal = document.getElementById('modal-new-profile');
+  if (modal) modal.remove();
+}
+
+window.loginUser = async function(id) {
+  CURRENT_USER = await window.getUser(id);
+  if (!CURRENT_USER) return;
+  
+  // Mettre à jour l'état local
+  STATE.xp = CURRENT_USER.xp || 0;
+  STATE.completed = CURRENT_USER.completed || {};
+  
+  window.showHome();
+}
+
+// --- 2. ACCUEIL (L'ARBRE) ---
+// --- 1. ACCUEIL (GRILLE DES 12 THÈMES) ---
+window.showHome = function() {
+  let html = `<header><h1>DALF Lab</h1><div class="xp">⭐ ${STATE.xp} XP</div></header><main>`;
+
+  html += `<div class="themes-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; padding: 20px 0;">`;
+  
+  DATA.themes.forEach(theme => {
+    // On compte rapidement les sections pour l'affichage
+    const manuelSections = theme.parties?.manuel?.conteneurs?.flatMap(c => c.sections || []) || [];
+    const cahierSections = theme.parties?.cahier?.sections || [];
+    const totalSections = manuelSections.length + cahierSections.length;
+
+    // On vérifie si le thème a au moins une section validée
+    let hasProgress = false;
+    for (let i = 0; i < totalSections; i++) {
+        if (STATE.completed[`T${theme.theme}-cahier-${i}`] || STATE.completed[`T${theme.theme}-A-${i}`]) { hasProgress = true; break; }
+    }
+
+    html += `
+      <div class="theme-card" onclick="window.showTheme(${theme.theme})" style="background: var(--cd); border: 2px solid var(--ln); border-radius: 12px; padding: 20px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h2 style="margin:0; color:var(--ac); font-size:1.2rem;">Thème ${theme.theme}</h2>
+            ${hasProgress ? '<span style="font-size:1.2rem;">⭐</span>' : ''}
+          </div>
+          <p style="font-weight: bold; font-size: 1.05rem; margin-bottom: 8px; line-height:1.3;">${theme.titre}</p>
+          <p style="color: var(--mu); font-size: 0.85rem; margin-bottom: 15px;">${totalSections} sections interactives</p>
+        </div>
+        <button class="btn-primary" style="width: 100%; padding: 10px;">Explorer</button>
+      </div>
+    `;
+  });
+
+  html += `</div></main>`;
+  app.innerHTML = html;
+};
+
+// --- 1b. AFFICHAGE D'UN THÈME SPÉCIFIQUE ---
+window.showTheme = function(themeId) {
+  const theme = DATA.themes.find(t => t.theme == themeId);
+  if (!theme) {
+    console.error("Thème introuvable :", themeId);
+    window.showHome();
+    return;
+  }
+
+  let html = `<header style="display:flex; align-items:center; gap:15px; flex-wrap:wrap;">
+    <button class="sec" onclick="window.showHome()" style="margin:0;">← Retour</button>
+    <h1 style="margin:0; flex:1;">Thème ${theme.theme} : ${theme.titre}</h1>
+    <div class="xp">⭐ ${STATE.xp} XP</div>
+  </header><main><div class="unit-list">`;
+
+  // --- PARTIE MANUEL (une carte par conteneur A, B, C) ---
+  const manuelConteneurs = theme.parties?.manuel?.conteneurs || [];
+  manuelConteneurs.forEach(conteneur => {
+    const sections = conteneur.sections || [];
+    if (sections.length === 0) return;
+    
+    html += `<div class="unit-card">
+      <div class="unit-header">
+        <div><h2 class="unit-title">${conteneur.titre || 'Conteneur ' + conteneur.lettre}</h2>
+        <span class="unit-subtitle">${sections.length} sections</span></div>
+      </div><div class="path-grid">`;
+    
+    sections.forEach((section, idx) => {
+      const id = `T${theme.theme}-${conteneur.lettre}-${idx}`;
+      const isDone = STATE.completed[id];
+      const typeNormalized = (section.type || "leçon")
+  .toLowerCase()
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "");
+      
+      let icon = "📖";
+      if (typeNormalized.includes("orale") || typeNormalized.includes("audiovisuelle")) icon = "🎧";
+      if (typeNormalized.includes("ecrite")) icon = "✍️";
+      if (typeNormalized.includes("orale") && !typeNormalized.includes("audiovisuelle")) icon = "🗣️";
+      
+      //let label = typeNormalized.split('_')[0];
+      let label = section.titre || typeNormalized.split('_')[0];
+// Si le label est trop long, on le coupe
+if (label.length > 14) label = label.substring(0, 14) + "...";
+
+      if (label.length > 14) label = label.substring(0, 14) + "...";
+      
+      html += `<div class="path-bubble ${isDone ? 'completed' : ''}" 
+        onclick="window.startLesson('${theme.theme}', '${conteneur.lettre}', ${idx}, 'manuel')">
+        <span class="icon">${icon}</span>${label}
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+
+  // --- PARTIE CAHIER ---
+  const cahierSections = theme.parties?.cahier?.sections || [];
+  if (cahierSections.length > 0) {
+    html += `<div class="unit-card" style="border-left: 6px solid #d97706;">
+      <div class="unit-header">
+        <div><h2 class="unit-title">Cahier</h2>
+        <span class="unit-subtitle">${cahierSections.length} niveaux</span></div>
+      </div><div class="path-grid">`;
+    
+    cahierSections.forEach((section, idx) => {
+      const id = `T${theme.theme}-cahier-${idx}`;
+      const isDone = STATE.completed[id];
+      const typeNormalized = (section.type || "leçon")
+  .toLowerCase()
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "");
+      
+      let icon = "🃏";
+      if (typeNormalized === "grammaire") icon = "📝";
+      else if (typeNormalized === "a_batons_rompus") icon = "🗣️";
+      else if (typeNormalized === "comprehension_orale") icon = "🎧";
+      else if (typeNormalized === "comprehension_ecrite") icon = "📖";
+      else if (typeNormalized === "production_orale") icon = "🗣️";
+      else if (typeNormalized === "quiz_revision") icon = "🏆";
+      
+      let label = section.titre || typeNormalized.split('_')[0];
+      if (label.length > 16) label = label.substring(0, 16) + "...";
+      
+      let style = isDone ? '' : 'background: #d97706; border-color: #fef3c7; box-shadow: 0 4px 0 #92400e;';
+      
+      html += `<div class="path-bubble ${isDone ? 'completed' : ''}" style="${style}"
+        onclick="window.startLesson('${theme.theme}', 'cahier', ${idx}, 'cahier')">
+        <span class="icon">${icon}</span>${label}
+      </div>`;
+    });
+    html += `</div></div>`;
+  }
+
+  html += `</div></main>`;
+  app.innerHTML = html;
+};
+
+// --- DASHBOARD DE PROGRESSION ---
+window.showDashboard = async function() {
+  const answers = await window.getUserAnswers(CURRENT_USER.id);
+  
+  // Calculer les stats
+  const totalQuestions = answers.length;
+  const correctAnswers = answers.filter(a => a.isCorrect).length;
+  const successRate = totalQuestions > 0 
+    ? Math.round((correctAnswers / totalQuestions) * 100) 
+    : 0;
+  
+  // Compter les leçons complétées par thème
+  const themesProgress = {};
+  DATA.themes.forEach(t => {
+    themesProgress[t.theme] = { 
+      total: 0, 
+      done: 0, 
+      titre: t.titre || `Thème ${t.theme}`
+    };
+  });
+  
+  // Manuel
+  DATA.themes.forEach(theme => {
+    const manuel = theme.parties?.manuel?.conteneurs || [];
+    manuel.forEach(c => {
+      c.sections?.forEach((s, idx) => {
+        const id = `T${theme.theme}-${c.lettre}-${idx}`;
+        themesProgress[theme.theme].total++;
+        if (STATE.completed[id]) themesProgress[theme.theme].done++;
+      });
+    });
+    // Cahier
+    const cahier = theme.parties?.cahier?.sections || [];
+    cahier.forEach((s, idx) => {
+      const id = `T${theme.theme}-cahier-${idx}`;
+      themesProgress[theme.theme].total++;
+      if (STATE.completed[id]) themesProgress[theme.theme].done++;
+    });
+  });
+  
+  let html = `<header>
+    <h1>DALF Lab</h1>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <div class="xp">⭐ ${STATE.xp} XP</div>
+      <button class="sec" onclick="window.showTheme(window.currentThemeId)" style="font-size:0.8rem; padding:5px 10px;">← Retour</button>
+    </div>
+  </header>
+  <main style="max-width:800px; margin:0 auto; padding:20px;">
+    <h2 style="color:var(--ac);">📊 Tableau de bord — ${window.escapeHtml(CURRENT_USER.name)}</h2>
+        <div style="display:flex; gap:10px; margin-bottom:20px;">
+      <button class="btn-primary" onclick="window.exportData()">💾 Exporter mes données</button>
+      <button class="sec" onclick="document.getElementById('import-file').click()" style="padding:15px;">📂 Importer</button>
+      <input type="file" id="import-file" accept=".json" style="display:none;" onchange="window.importData(event)">
+    </div>
+    
+    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:15px; margin:30px 0;">
+      <div class="unit-card" style="text-align:center; padding:20px;">
+        <div style="font-size:2.5rem;">⭐</div>
+        <h3 style="margin:10px 0;">${STATE.xp} XP</h3>
+        <p style="color:var(--mu); margin:0; font-size:0.85rem;">Total XP</p>
+      </div>
+      <div class="unit-card" style="text-align:center; padding:20px;">
+        <div style="font-size:2.5rem;">✅</div>
+        <h3 style="margin:10px 0;">${totalQuestions}</h3>
+        <p style="color:var(--mu); margin:0; font-size:0.85rem;">Questions répondues</p>
+      </div>
+      <div class="unit-card" style="text-align:center; padding:20px;">
+        <div style="font-size:2.5rem;">🎯</div>
+        <h3 style="margin:10px 0;">${successRate}%</h3>
+        <p style="color:var(--mu); margin:0; font-size:0.85rem;">Taux de réussite</p>
+      </div>
+    </div>
+    
+    <h3 style="margin-top:30px;">Progression par thème</h3>
+    <div style="display:flex; flex-direction:column; gap:12px; margin-top:15px;">`;
+  
+  Object.entries(themesProgress).forEach(([num, data]) => {
+    const pct = data.total > 0 ? Math.round((data.done / data.total) * 100) : 0;
+    html += `<div class="unit-card" style="padding:15px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong>Thème ${num} — ${window.escapeHtml(data.titre)}</strong>
+        <span style="color:var(--mu); font-size:0.85rem;">${data.done}/${data.total} sections</span>
+      </div>
+      <div style="height:8px; background:var(--ln); border-radius:4px; overflow:hidden;">
+        <div style="height:100%; width:${pct}%; background:var(--ok); border-radius:4px; transition:width 0.3s;"></div>
+      </div>
+    </div>`;
+  });
+  
+  html += `</div></main>`;
+  app.innerHTML = html;
+}
+
+window.logout = function() {
+  CURRENT_USER = null;
+  window.showProfileSelector();
+}
+
+// --- 3. DÉMARRAGE DE LA LEÇON ---
+window.startLesson = function(themeId, conteneurLettre, sectionIdx, partie) {
+  window.currentThemeId = themeId; //memoriser les themes
+  const theme = DATA.themes.find(t => t.theme == themeId);
+  let section;
+
+  if (partie === "manuel") {
+    const conteneur = theme.parties.manuel.conteneurs.find(c => c.lettre === conteneurLettre);
+    section = conteneur.sections[sectionIdx];
+    window.currentLessonId = `T${themeId}-${conteneurLettre}-${sectionIdx}`;
+  } else {
+    section = theme.parties.cahier.sections[sectionIdx];
+    window.currentLessonId = `T${themeId}-cahier-${sectionIdx}`;
+  }
+
+  currentLesson = section;
+  // Normalise les types avec accent ou tiret
+const typeNormalized = (section.type || "")
+  .toLowerCase()
+  .trim()
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .replace(/-/g, "_");
+
+  if (section.flashcards && section.flashcards.length > 0) {
+    currentFlashcardIndex = 0;
+    window.renderFlashcards(section);
+    return;
+  }
+
+  if (typeNormalized === "grammaire") {
+    window.grammaireState = { etape: "echauffement" };
+    window.renderGrammaire();
+    return;
+  }
+
+  if (typeNormalized === "production_ecrite") {
+    window.renderProductionEcrite();
+    return;
+  }
+
+  if (typeNormalized === "production_orale") {
+    window.renderProductionOrale();
+    return;
+  }
+
+  if (typeNormalized === "exercices_livre") {
+    window.renderExercicesLivre(section);
+    return;
+  }
+  
+  // --- CAS 6 : Exercices du cahier (nouveau format) ---
+if (typeNormalized === "exercices_cahier" || typeNormalized === "exercices_generes") {
+  window.renderExercicesCahier(section);
+  return;
+}
+
+// --- CAS 6 : Compréhension audiovisuelle (vidéo YouTube) ---
+if (typeNormalized === "comprehension_audiovisuelle") {
+  // On laisse tomber dans le QCM par défaut, mais on s'assure que les questions sont valides
+  validQuestions = (section.questions || []).filter(q => 
+    q.texte && q.texte.trim() !== "" && q.texte.toLowerCase() !== "undefined"
+  );
+  if (validQuestions.length > 0) {
+    currentQuestionIndex = 0;
+    currentScore = 0;
+    window.renderQuestion();
+    return;
+  }
+}
+
+// --- CAS 7 : À bâtons rompus (texte seul) ---
+if (typeNormalized === "a_batons_rompus" && (!section.questions || section.questions.length === 0)) {
+  let html = `<div class="player-screen">
+    <div class="progress-bar"><i style="width:100%"></i></div>
+    <button class="sec" onclick="window.showTheme(window.currentThemeId)" style="margin-bottom:20px;">✕ Quitter</button>
+    <h2>📖 ${window.escapeHtml(section.titre || "À bâtons rompus")}</h2>
+    <div style="background:var(--cd); padding:20px; border-radius:10px; margin-top:20px; line-height:1.7; font-size:1.1rem;">
+      ${window.escapeHtml(section.texte || "")}
+    </div>
+    <button class="btn-primary" style="margin-top:30px;" onclick="window.completeLesson()">Terminer</button>
+  </div>`;
+  app.innerHTML = html;
+  return;
+}
+
+// --- CAS 8 : Sections textuelles (information, strategies, mediation) ---
+if (typeNormalized === "information" || typeNormalized === "strategies" || typeNormalized === "mediation") {
+  let html = `<div class="player-screen">
+    <div class="progress-bar"><i style="width:100%"></i></div>
+    <button class="sec" onclick="window.showTheme(window.currentThemeId)" style="margin-bottom:20px;">✕ Quitter</button>
+    <h2>📖 ${window.escapeHtml(section.titre || "")}</h2>
+    <div style="background:var(--cd); padding:20px; border-radius:10px; margin-top:20px; line-height:1.7; white-space:pre-wrap;">
+      ${section.texte ? `<p>${window.escapeHtml(section.texte)}</p>` : ""}
+      ${section.objectif ? `<p><b>Objectif :</b> ${window.escapeHtml(section.objectif)}</p>` : ""}
+      ${section.situation ? `<p><b>Situation :</b> ${window.escapeHtml(section.situation)}</p>` : ""}
+      ${section.objectifs ? `<p><b>Objectifs :</b></p><ul>${section.objectifs.map(o => `<li>${window.escapeHtml(o)}</li>`).join('')}</ul>` : ""}
+      ${section.exercices ? section.exercices.map(ex => `
+        <div style="margin-top:15px; border-top:1px solid var(--ln); padding-top:10px;">
+          <b>${window.escapeHtml(ex.titre || "Exercice")}</b>
+          <p>${window.escapeHtml(ex.consigne || "")}</p>
+          ${ex.expressions ? `<ul>${ex.expressions.map(e => `<li>${window.escapeHtml(e)}</li>`).join('')}</ul>` : ""}
+        </div>
+      `).join('') : ""}
+    </div>
+    <button class="btn-primary" style="margin-top:30px;" onclick="window.completeLesson()">Terminer</button>
+  </div>`;
+  app.innerHTML = html;
+  return;
+}
+
+  validQuestions = (section.questions || []).filter(q => 
+    q.texte && q.texte.trim() !== "" && q.texte.toLowerCase() !== "undefined"
+  );
+
+  if (validQuestions.length === 0) {
+    alert("Cette section ne contient aucune question valide.");
+    window.showHome();
+    return;
+  }
+  currentQuestionIndex = 0;
+  currentScore = 0;
+  window.renderQuestion();
+}
+
+// --- 4. MOTEUR DE QUESTION (QCM) ---
+window.renderQuestion = function() {
+  if (currentQuestionIndex >= validQuestions.length) {
+    window.completeLesson();
+    return;
+  }
+
+  const q = validQuestions[currentQuestionIndex];
+  const total = validQuestions.length;
+  const progress = (currentQuestionIndex / total) * 100;
+
+  let html = `<div class="player-screen">
+    <div class="progress-bar"><i style="width:${progress}%"></i></div>
+    <button class="sec" onclick="window.showTheme(window.currentThemeId)" style="align-self:flex-start; margin-bottom:20px;">✕ Quitter</button>`;
+
+  if (currentLesson.texte_lecture && currentLesson.texte_lecture.trim() !== "") {
+    html += `<div style="background:var(--cd); padding:20px; border-radius:8px; border:1px solid var(--ln); margin-bottom:20px; max-height:400px; overflow-y:auto; line-height:1.7;">
+  <p style="font-size:1rem; margin:0; font-family:Georgia, serif; white-space:pre-wrap;">${window.escapeHtml(currentLesson.texte_lecture)}</p>
+</div>`;
+  }
+
+  if (currentLesson.video_url && currentLesson.video_url.trim() !== "") {
+    html += `<div style="background:var(--cd); padding:15px; border-radius:8px; border:1px solid var(--ln); margin-bottom:20px;">
+      <p style="font-size:0.9rem; margin:0 0 10px 0;"><b>🎬 Regardez la vidéo :</b></p>
+      <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:8px;">
+        <iframe src="${currentLesson.video_url}" 
+          style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen></iframe>
+      </div>
+    </div>`;
+  }
+
+  if (currentLesson.audio && currentLesson.audio.trim() !== "" && currentLesson.audio !== "Non spécifié") {
+    html += `<div style="background:var(--cd); padding:15px; border-radius:8px; border:1px solid var(--ln); margin-bottom:20px;">
+      <p style="font-size:0.9rem; margin:0 0 10px 0;"><b>🎧 Écoutez l'audio :</b></p>
+      <audio controls style="width:100%;">
+        <source src="audios/${currentLesson.audio}" type="audio/mpeg">
+      </audio>
+    </div>`;
+  }
+  html += `<div class="question-text">${currentQuestionIndex + 1}. ${window.escapeHtml(q.texte)}</div>`;
+
+  if (q.choix && q.choix.length > 0) {
+    html += `<div class="options-grid">
+      ${q.choix.map((c, j) => `<div class="option-btn" id="opt-${j}" onclick="window.selectOption(${j})">${window.escapeHtml(c)}</div>`).join('')}
+    </div>`;
+  } else {
+    let indices = "";
+    if (q.indices && q.indices.length > 0) {
+       indices = `<div style="background:#fffaf0; padding:15px; border-radius:8px; margin-bottom:15px; border-left:4px solid #d97706;">
+          <p style="margin:0 0 5px 0; font-weight:bold; color:#b45309;">💡 Indices pour vous aider :</p>
+          <ul style="margin:0; padding-left:20px; font-size:0.9rem;">${q.indices.map(i => `<li>${window.escapeHtml(i)}</li>`).join('')}</ul>
+       </div>`;
+    }
+    html += `${indices}
+    <textarea id="open-textarea" class="editor-area" placeholder="Rédigez votre réponse, vos idées ou vos arguments ici..."></textarea>`;
+  }
+
+  html += `<div id="feedback" style="min-height: 60px; margin-top:20px;"></div>
+    <button id="btn-action" class="btn-primary" onclick="window.checkAnswer()">Vérifier</button>
+  </div>`;
+
+  app.innerHTML = html;
+  currentSelection = null;
+}
+
+window.selectOption = function(index) {
+  currentSelection = index;
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById(`opt-${index}`).classList.add('selected');
+}
+
+// --- 5. VÉRIFICATION DE LA RÉPONSE ---
+window.checkAnswer = function() {
+  const q = validQuestions[currentQuestionIndex];
+  const btn = document.getElementById("btn-action");
+  const fb = document.getElementById("feedback");
+
+  if (btn.textContent === "Continuer") {
+    currentQuestionIndex++;
+    window.renderQuestion();
+    return;
+  }
+
+  if (q.choix && q.choix.length > 0) {
+    // QCM
+    if (currentSelection === null) return; 
+    const isCorrect = (currentSelection === q.bonne);
+    
+    document.querySelectorAll('.option-btn').forEach((b, i) => {
+      b.style.pointerEvents = "none";
+      if (i === q.bonne) b.classList.add("correct");
+      else if (i === currentSelection) b.classList.add("incorrect");
+    });
+
+    if (isCorrect) {
+      currentScore++;
+      fb.innerHTML = `<div class="fb g">✅ Excellent !</div>`;
+    } else {
+      fb.innerHTML = `<div class="fb b">❌ La bonne réponse était : ${window.escapeHtml(q.choix[q.bonne])}</div>`;
+    }
+    
+    // 💾 Sauvegarder dans IndexedDB
+    if (CURRENT_USER) {
+      window.saveAnswer(CURRENT_USER.id, window.currentLessonId, currentQuestionIndex, {
+        isCorrect: isCorrect,
+        userChoice: currentSelection,
+        questionText: q.texte
+      });
+    }
+  } else {
+    // Question ouverte
+    const reponseUser = document.getElementById("open-textarea")?.value || "";
+    
+    if (q.corrige_ia) {
+      fb.innerHTML = `
+        <div style="background:var(--ac-light); padding:15px; border-radius:8px; margin-bottom:15px;">
+          <p style="margin:0 0 5px 0; font-weight:bold; color:var(--ac);">🤖 Proposition de correction :</p>
+          <p style="margin:0; font-size:0.95rem; line-height:1.6;">${window.escapeHtml(q.corrige_ia)}</p>
+        </div>
+        <div class="fb g" style="background:#d1fae5; padding:10px; border-radius:8px; font-weight:bold; color:#047857;">✅ Réponse enregistrée.</div>
+      `;
+    } else {
+      fb.innerHTML = `<div class="fb g">✅ Réponse enregistrée. (Correction à venir).</div>`;
+    }
+    
+    // 💾 Sauvegarder la réponse ouverte
+    if (CURRENT_USER) {
+      window.saveAnswer(CURRENT_USER.id, window.currentLessonId, currentQuestionIndex, {
+        isCorrect: null,
+        userChoice: null,
+        userText: reponseUser,
+        questionText: q.texte
+      });
+    }
+  }
+
+  btn.textContent = "Continuer";
+};
+// --- 6. FLASHCARDS (Moteur simplifié) ---
+window.renderFlashcards = function(section) {
+  const cards = section.flashcards;
+  if (!cards || cards.length === 0) {
+    alert("Aucune flashcard générée.");
+    window.showHome();
+    return;
+  }
+
+  if (currentFlashcardIndex >= cards.length) {
+    window.completeLesson();
+    return;
+  }
+
+  const card = cards[currentFlashcardIndex];
+  const progress = (currentFlashcardIndex / cards.length) * 100;
+
+  app.innerHTML = `<div class="player-screen">
+    <div class="progress-bar"><i style="width:${progress}%"></i></div>
+    <button class="sec" onclick="window.showTheme(window.currentThemeId)" style="align-self:flex-start; margin-bottom:20px;">✕ Quitter</button>
+    <h2 style="margin-top:20px;">🃏 ${window.escapeHtml(section.titre || 'Flashcards')}</h2>
+    <p style="text-align:center; color:var(--mu);">Carte ${currentFlashcardIndex + 1} sur ${cards.length}</p>
+    
+    <div id="flashcard" class="flashcard" onclick="window.flipCard(this)">
+      <div class="front">
+        <div>
+          <p style="font-size:1rem; color:var(--mu); margin-bottom:10px;">${window.escapeHtml(card.categorie || "")}</p>
+          ${card.image_url ? `<img class="card-image" src="${card.image_url}" alt="${window.escapeHtml(card.recto)}" onerror="this.style.display='none'">` : ""}
+          <p style="font-size:2rem; margin: 8px 0;">${window.escapeHtml(card.recto)}</p>
+          <p style="font-size:0.8rem; color:var(--mu); margin-top:16px;">(Cliquez pour retourner)</p>
+        </div>
+      </div>
+      <div class="back">
+        <div>
+          <p style="font-size:1.5rem; color:white;">${window.escapeHtml(card.verso)}</p>
+        </div>
+      </div>
+    </div>
+
+    <button id="btn-next-card" class="btn-primary" style="display:none; margin-top:20px;" onclick="window.nextCard()">Carte suivante</button>
+  </div>`;
+}
+
+window.flipCard = function(el) {
+  el.classList.toggle("flipped");
+  document.getElementById("btn-next-card").style.display = "block";
+}
+
+window.nextCard = function() {
+  currentFlashcardIndex++;
+  window.renderFlashcards(currentLesson);
+}
+
+// --- 7. GRAMMAIRE (Simplifié) ---
+window.renderGrammaire = function() {
+  const g = currentLesson;
+  const etape = window.grammaireState.etape;
+
+  const etapes = ["echauffement", "fonctionnement", "entrainement"];
+  const labels = { echauffement: "1. Échauffement", fonctionnement: "2. Règle", entrainement: "3. Entraînement" };
+  const idxEtape = etapes.indexOf(etape);
+  const progress = ((idxEtape + 1) / etapes.length) * 100;
+
+  let contenu = "";
+
+  // ÉTAPE 1 : ÉCHAUFFEMENT
+  if (etape === "echauffement") {
+    const e = g.echauffement;
+    let texte = typeof e === "string" ? e : (e?.consigne || e?.texte || "");
+    // Amélioration : on ajoute des retours à la ligne pour aérer
+    texte = texte.replace(/\n/g, '<br>');
+    contenu = `<h2>🔥 Échauffement</h2><p>Notion : <b>${window.escapeHtml(g.notion || "")}</b></p>
+      ${texte ? `<div style="background:var(--cd); padding:15px; border-radius:10px; border:1px solid var(--ln); line-height:1.8;">${texte}</div>` : ""}`;
+  }
+
+  // ÉTAPE 2 : FONCTIONNEMENT
+  if (etape === "fonctionnement") {
+    const f = g.fonctionnement;
+    let texte = typeof f === "string" ? f : (f?.regle || f?.texte || "");
+    texte = texte.replace(/\n/g, '<br>');
+    contenu = `<h2>📝 Règle de grammaire</h2><p>Notion : <b>${window.escapeHtml(g.notion || "")}</b></p>
+      ${texte ? `<div style="background:var(--ac-light); padding:15px; border-radius:10px; border-left:4px solid var(--ac); line-height:1.8;">${texte}</div>` : ""}`;
+  }
+
+  // ÉTAPE 3 : ENTRAÎNEMENT (ou Production orale s'il n'y a pas de QCM)
+  if (etape === "entrainement") {
+    if (g.exercices_qcm && g.exercices_qcm.length > 0) {
+      validQuestions = g.exercices_qcm;
+      currentQuestionIndex = 0; currentScore = 0; window.renderQuestion(); return;
+    }
+    if (g.questions && g.questions.length > 0) {
+      validQuestions = g.questions;
+      currentQuestionIndex = 0; currentScore = 0; window.renderQuestion(); return;
+    }
+    // S'il n'y a pas de QCM, on affiche la production orale (si elle existe) ou un message
+    if (g.production_orale) {
+      contenu = `<h2>🎯 Entraînement</h2><p>${window.escapeHtml(g.production_orale)}</p>`;
+    } else {
+      contenu = `<h2>🎯 Entraînement</h2><p style="color:var(--mu);">Exercices à venir.</p>`;
+    }
+  }
+
+  let btnLabel = etape === "entrainement" ? "Terminer" : "Suivant";
+  let btnAction = etape === "entrainement" ? "window.completeLesson()" : "window.grammaireNext()";
+
+  app.innerHTML = `<div class="player-screen">
+    <div class="progress-bar"><i style="width:${progress}%"></i></div>
+    <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+      <button class="sec" onclick="window.showTheme(window.currentThemeId)">✕ Quitter</button>
+      <span style="color:var(--mu);">${labels[etape]}</span>
+    </div>
+    ${contenu}
+    <button class="btn-primary" style="margin-top:30px;" onclick="${btnAction}">${btnLabel}</button>
+  </div>`;
+};
+
+window.grammaireNext = function() {
+  const etapes = ["echauffement", "fonctionnement", "entrainement"];
+  const idx = etapes.indexOf(window.grammaireState.etape);
+  if (idx < etapes.length - 1) {
+    window.grammaireState.etape = etapes[idx + 1];
+    window.renderGrammaire();
+  }
+};
+
+// --- 8. PRODUCTION ÉCRITE ---
+// --- 8. PRODUCTION ÉCRITE ---
+window.renderProductionEcrite = function() {
+  const p = currentLesson;
+  const storageKey = `prod_${window.currentLessonId}`;
+  const saved = localStorage.getItem(storageKey) || "";
+
+  // 1. On cherche la consigne principale
+  let consigne = p.consigne || p.texte || p.description || "";
+  
+  // 2. Si pas de consigne, on prend les questions
+  if (!consigne && p.questions && p.questions.length > 0) {
+    consigne = p.questions.map(q => q.texte).join("\n\n");
+  }
+
+  // 3. Affichage
+  app.innerHTML = `<div class="player-screen">
+    <div class="progress-bar"><i style="width:50%"></i></div>
+    <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+      <button class="sec" onclick="window.showTheme(window.currentThemeId)">✕ Quitter</button>
+      <span style="color:var(--mu);">✍️ Production écrite</span>
+    </div>
+    <h2>✍️ ${window.escapeHtml(p.titre || "Production écrite")}</h2>
+    <div style="background:var(--cd); padding:15px; border-radius:10px; border-left:4px solid var(--ac); margin:20px 0;">
+      <p style="margin:0 0 6px 0; font-weight:bold;">Consigne</p>
+      <p style="margin:0; line-height:1.6; white-space:pre-wrap;">${window.escapeHtml(consigne || "Rédigez votre texte.")}</p>
+    </div>
+    <textarea id="prod-textarea" class="editor-area" style="min-height:280px;"
+      placeholder="Rédigez votre texte ici..." oninput="window.saveProduction()">${window.escapeHtml(saved)}</textarea>
+    <p id="prod-status" style="color:var(--mu); font-size:0.85rem; text-align:right;">${saved ? "💾 Brouillon restauré" : ""}</p>
+    <button class="btn-primary" onclick="window.completeLesson()">Terminer</button>
+  </div>`;
+};
+
+window.saveProduction = function() {
+  const ta = document.getElementById("prod-textarea");
+  if (!ta) return;
+  localStorage.setItem(`prod_${window.currentLessonId}`, ta.value);
+  const status = document.getElementById("prod-status");
+  if (status) status.textContent = "💾 Enregistré à " + new Date().toLocaleTimeString();
+};
+
+// --- 9. PRODUCTION ORALE ---
+window.renderProductionOrale = function() {
+  const p = currentLesson;
+  
+  // 1. On cherche la consigne principale
+  let consigne = p.consigne || p.texte || p.description || "";
+  
+  // 2. Si c'est un jeu de rôle, on affiche les rôles
+  let rolesHtml = "";
+  if (p.roles) {
+    rolesHtml = `<div style="background:white; padding:15px; border-radius:8px; margin-top:15px; font-size:0.95rem; border:1px solid var(--ln);">
+      <p style="margin:0 0 10px 0; font-weight:bold; color:var(--ac);">🎭 Les rôles :</p>
+      ${Object.entries(p.roles).map(([role, desc]) => 
+        `<div style="margin-bottom:10px;">
+          <p style="margin:0; font-weight:bold; text-transform:capitalize;">${window.escapeHtml(role)}</p>
+          <p style="margin:2px 0 0 0; font-size:0.9rem; line-height:1.5;">${window.escapeHtml(desc)}</p>
+        </div>`
+      ).join('')}
+    </div>`;
+  }
+  
+ // 3. Si pas de consigne, on prend les questions
+let questionsHtml = "";
+if (!consigne && p.questions && p.questions.length > 0) {
+  questionsHtml = `<div style="margin-top:15px;">
+   
+      ${p.questions.map(q => {
+      // 1. Texte de la question
+      const texteQuestion = q.texte || q.consigne || "(Consigne non disponible)";
+      
+      // 2. Sous-questions (a, b, c...)
+      let sousQuestionsHtml = "";
+      if (q.sous_questions && q.sous_questions.length > 0) {
+        sousQuestionsHtml = `<ul style="margin:10px 0 0 0; padding-left:20px; font-size:0.9rem; line-height:1.5; color:var(--tx);">
+          ${q.sous_questions.map(sq => `<li style="margin-bottom:4px;"><b>${window.escapeHtml(sq.numero)}.</b> ${window.escapeHtml(sq.texte)}</li>`).join('')}
+        </ul>`;
+      }
+
+      // 3. Rôles (pour les jeux de rôle)
+      let rolesQ = "";
+      if (q.roles) {
+        rolesQ = `<div style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--ln);">
+          <p style="margin:0 0 5px 0; font-size:0.85rem; font-weight:bold; color:var(--ac);">🎭 Rôles :</p>
+          ${Object.entries(q.roles).map(([role, desc]) => 
+            `<p style="margin:4px 0; font-size:0.85rem;"><b>${window.escapeHtml(role)} :</b> ${window.escapeHtml(desc)}</p>`
+          ).join('')}
+        </div>`;
+      }
+
+      return `
+        <div style="background:white; padding:12px; border-radius:8px; margin-bottom:10px; border:1px solid var(--ln);">
+          <p style="margin:0; font-weight:bold; color:var(--ac); font-size:0.9rem;">Question ${q.numero || ""}</p>
+          <p style="margin:4px 0 0 0; line-height:1.5;">${window.escapeHtml(texteQuestion)}</p>
+          ${sousQuestionsHtml}
+          ${rolesQ}
+        </div>
+      `;
+    }).join('')}
+  </div>`;
+}
+  // 4. Affichage
+  app.innerHTML = `<div class="player-screen">
+    <div class="progress-bar"><i style="width:100%"></i></div>
+    <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+      <button class="sec" onclick="window.showTheme(window.currentThemeId)">✕ Quitter</button>
+      <span style="color:var(--mu);">🗣️ Production orale</span>
+    </div>
+    <h2>🗣️ ${window.escapeHtml(p.titre || "Production orale")}</h2>
+    
+    <div style="background:var(--cd); padding:15px; border-radius:10px; border-left:4px solid #d97706; margin:20px 0;">
+      <p style="margin:0 0 6px 0; font-weight:bold;">Consigne</p>
+      <p style="margin:0; line-height:1.6; white-space:pre-wrap;">${window.escapeHtml(consigne || "Préparez votre intervention.")}</p>
+      ${rolesHtml}
+      ${questionsHtml}
+    </div>
+
+    <div style="text-align:center; margin:30px 0;">
+      <div id="timer-display" style="font-size:4rem; font-weight:bold; color:var(--ac);">00:00</div>
+      <p style="color:var(--mu);">Temps de préparation</p>
+      <button id="btn-timer" class="btn-primary" style="max-width:200px; margin:15px auto;" onclick="window.toggleTimer()">Démarrer</button>
+    </div>
+    <button class="btn-primary" onclick="window.completeLesson()">Terminer</button>
+  </div>`;
+  
+  window.timerState = { active: false, seconds: 0, interval: null };
+};
+
+window.toggleTimer = function() {
+  const btn = document.getElementById("btn-timer");
+  const display = document.getElementById("timer-display");
+  if (window.timerState.active) {
+    clearInterval(window.timerState.interval);
+    window.timerState.active = false;
+    btn.textContent = "Reprendre";
+  } else {
+    window.timerState.active = true;
+    btn.textContent = "Pause";
+    window.timerState.interval = setInterval(() => {
+      window.timerState.seconds++;
+      const m = String(Math.floor(window.timerState.seconds / 60)).padStart(2, '0');
+      const s = String(window.timerState.seconds % 60).padStart(2, '0');
+      display.textContent = `${m}:${s}`;
+    }, 1000);
+  }
+};
+
+// --- 10. EXERCICES DU LIVRE ---
+window.renderExercicesLivre = function(section) {
+  const exercices = section.exercices || [];
+  let html = `<div class="player-screen">
+    <div class="progress-bar"><i style="width:100%"></i></div>
+    <button class="sec" onclick="window.showTheme(window.currentThemeId)" style="margin-bottom:20px;">✕ Quitter</button>
+    <h2>📚 ${window.escapeHtml(section.titre)}</h2>
+    <p style="color:var(--mu);">${window.escapeHtml(section.description || "")}</p>`;
+  
+  if (exercices.length === 0) {
+    html += `<p style="color:var(--mu);">Aucun exercice.</p>`;
+  } else {
+    html += `<div style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">`;
+    exercices.forEach((ex) => {
+      html += `<div style="background:var(--cd); padding:15px; border-radius:10px; border:1px solid var(--ln); border-left:4px solid var(--ac);">
+        <p style="margin:0 0 6px 0; font-weight:bold; color:var(--ac);">Exercice ${ex.id} — ${ex.type}</p>
+        <p style="margin:0;">${window.escapeHtml(ex.consigne)}</p>
+      </div>`;
+    });
+    html += `</div>`;
+  }
+  html += `<button class="btn-primary" style="margin-top:30px;" onclick="window.completeLesson()">Terminer</button></div>`;
+  app.innerHTML = html;
+};
+
+// --- 11. FIN DE LEÇON (Sauvegarde IndexedDB) ---
+window.completeLesson = async function() {
+  currentFlashcardIndex = 0;
+
+  let gainedXP = 20;
+  let messageResultat = "Section complétée !";
+
+  const isQcmLesson = currentLesson 
+    && currentLesson.type !== "vocabulaire" 
+    && currentLesson.type !== "grammaire" 
+    && currentLesson.type !== "production_ecrite"
+    && currentLesson.type !== "production_orale";
+
+  if (isQcmLesson) {
+    const qcmCount = validQuestions.filter(q => q.choix && q.choix.length > 0).length;
+    if (qcmCount > 0) {
+      gainedXP = currentScore * 10;
+      messageResultat = `Tu as eu ${currentScore} bonne(s) réponse(s) sur ${qcmCount} QCM.`;
+    }
+  }
+
+  STATE.xp += gainedXP;
+  STATE.completed[window.currentLessonId] = true;
+
+  // Sauvegarde dans IndexedDB (via db.js)
+  if (CURRENT_USER) {
+    CURRENT_USER.xp = STATE.xp;
+    CURRENT_USER.completed = STATE.completed;
+    await window.saveUser(CURRENT_USER);
+  }
+
+  // (Optionnel) Sauvegarde dans localStorage pour compatibilité
+  localStorage.setItem("xp", STATE.xp);
+  localStorage.setItem("completed", JSON.stringify(STATE.completed));
+
+ app.innerHTML = `<div class="player-screen" style="text-align:center; justify-content:center;">
+    <h1 style="font-size:4rem; margin:0;">🎉</h1>
+    <h2>Leçon terminée !</h2>
+    <p>${messageResultat}</p>
+    <p style="color:var(--ac); font-weight:bold; font-size:1.2rem;">+${gainedXP} XP</p>
+    <div style="display:flex; gap:15px; justify-content:center; margin-top:30px; flex-wrap:wrap;">
+      <button class="btn-primary" onclick="window.showTheme(window.currentThemeId)">Retour au thème</button>
+      <button class="sec" onclick="window.showHome()">Tous les thèmes</button>
+    </div>
+  </div>`;
+}
+
+// --- EXPORT / IMPORT ---
+window.exportData = async function() {
+  try {
+    const data = await window.exportUserData(CURRENT_USER.id);
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `dalf-lab_${CURRENT_USER.name}_${new Date().toISOString().split('T')[0]}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    
+    alert("✅ Sauvegarde téléchargée !");
+  } catch (e) {
+    alert("❌ Erreur lors de l'export : " + e.message);
+  }
+}
+
+window.importData = async function(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      
+      if (!data.user || !data.user.name) {
+        alert("❌ Fichier invalide.");
+        return;
+      }
+      
+      const confirmImport = confirm(
+        `Importer le profil "${data.user.name}" ?\n` +
+        `Cela va écraser les données existantes si le profil existe déjà.`
+      );
+      
+      if (!confirmImport) return;
+      
+      const newId = await window.importUserData(data);
+      alert("✅ Importation réussie !");
+      
+      // Recharger le profil
+      window.loginUser(newId);
+      
+    } catch (err) {
+      alert("❌ Erreur d'importation : " + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+// --- 12. MOTEUR EXERCICES DU CAHIER ---
+window.renderExercicesCahier = function(section) {
+// 💾 On mémorise la section pour les boutons "Retour" et "Quitter"
+  window.currentExercicesCahierSection = section;
+  const exercices = section.exercices || [];
+  let html = `<div class="player-screen">
+    <div class="progress-bar"><i style="width:100%"></i></div>
+    <button class="sec" onclick="window.showTheme(window.currentThemeId)" style="margin-bottom:20px;">✕ Quitter</button>
+    <h2 style="margin-bottom:5px;">📚 ${window.escapeHtml(section.titre || "Exercices")}</h2>
+    <p style="color:var(--mu); margin-top:0; margin-bottom:20px;">Choisissez un exercice :</p>`;
+
+  if (exercices.length === 0) {
+    html += `<p style="color:var(--mu);">Aucun exercice.</p>`;
+  } else {
+    html += `<div style="display:flex; flex-direction:column; gap:15px;">`;
+    exercices.forEach((ex, idx) => {
+      // On vérifie si l'exercice a des questions interactives
+      const hasQuestions = ex.questions && ex.questions.length > 0;
+      
+      html += `
+        <div style="background:var(--cd); padding:20px; border-radius:10px; border:1px solid var(--ln); border-left:4px solid var(--ac); cursor:pointer; transition: transform 0.2s;" onclick="window.startExerciceCahier(${idx})">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="color:var(--ac); font-size:1.1rem;">Exercice ${ex.numero || ex.id || "?"}</strong>
+            <span style="font-size:0.8rem; color:var(--mu);">${hasQuestions ? ex.questions.length + " questions" : ""}</span>
+          </div>
+          <p style="margin:10px 0 0 0; font-weight:bold;">${window.escapeHtml(ex.consigne)}</p>
+        </div>
+      `;
+    });
+    html += `</div>`;
+  }
+  
+  html += `<button class="btn-primary" style="margin-top:30px;" onclick="window.completeLesson()">Terminer</button></div>`;
+  app.innerHTML = html;
+};
+
+// Nouvelle fonction pour démarrer un exercice spécifique du cahier
+window.startExerciceCahier = function(exIdx) {
+  const section = window.currentExercicesCahierSection;
+  const ex = section.exercices[exIdx];
+  
+  // Si l'exercice n'a pas de questions, on affiche juste le texte
+  if (!ex.questions || ex.questions.length === 0) {
+    let html = `<div class="player-screen">
+      <div class="progress-bar"><i style="width:100%"></i></div>
+      <button class="sec" onclick="window.renderExercicesCahier(window.currentExercicesCahierSection)" style="margin-bottom:20px;">✕ Quitter</button>
+      <h2>📚 Exercice ${ex.numero || ""}</h2>
+      <p style="font-weight:bold; font-size:1.1rem;">${window.escapeHtml(ex.consigne || "")}</p>
+      <div style="background:white; padding:20px; border-radius:8px; font-size:0.95rem; line-height:1.7; white-space:pre-wrap; border:1px solid #e5e7eb; margin-top:20px;">
+        ${window.escapeHtml(ex.texte || "")}
+      </div>
+      <button class="btn-primary" style="margin-top:30px;" onclick="window.renderExercicesCahier(window.currentExercicesCahierSection)">Retour</button>
+    </div>`;
+    app.innerHTML = html;
+    return;
+  }
+  
+  // Sinon, on lance le moteur QCM comme avant
+  validQuestions = ex.questions;
+  currentQuestionIndex = 0;
+  currentScore = 0;
+  window.currentExercice = ex;
+  window.renderQuestionCahier();
+};
+// Moteur QCM modifié pour les exercices du cahier (gère l'audio de l'exercice)
+// Moteur QCM modifié pour les exercices du cahier (gère l'audio de l'exercice)
+window.renderQuestionCahier = function() {
+  // 1. Si on a fini toutes les questions
+  if (currentQuestionIndex >= validQuestions.length) {
+    app.innerHTML = `<div class="player-screen" style="text-align:center; justify-content:center;">
+      <h1 style="font-size:4rem; margin:0;">🎉</h1>
+      <h2>Exercice terminé !</h2>
+      <p>Ton score : <b>${currentScore} / ${validQuestions.length}</b></p>
+      <button class="btn-primary" style="margin-top:30px;" onclick="window.renderExercicesCahier(window.currentExercicesCahierSection)">Retour aux exercices</button>
+    </div>`;
+    return;
+  }
+
+  const q = validQuestions[currentQuestionIndex];
+  const ex = window.currentExercice;
+  
+  // 2. Préparation de l'en-tête (bouton Quitter, barre de progression, titre)
+  let html = `<div class="player-screen">
+    <div class="progress-bar"><i style="width:${(currentQuestionIndex / validQuestions.length) * 100}%"></i></div>
+    <button class="sec" onclick="window.renderExercicesCahier(window.currentExercicesCahierSection)" style="align-self:flex-start; margin-bottom:20px;">✕ Quitter</button>
+    <h3 style="margin-top:0;">Exercice ${ex.numero || ""} - Question ${currentQuestionIndex + 1}/${validQuestions.length}</h3>`;
+  
+  // 3. Affichage de l'audio (si présent dans l'exercice)
+  if (ex.audio && ex.audio !== "Non spécifié") {
+    html += `<div style="background:#f0fdf4; padding:12px; border-radius:8px; margin-bottom:20px; border:1px solid #bbf7d0;">
+      <p style="margin:0 0 8px 0; font-size:0.9rem; font-weight:bold; color:#166534;">🎧 Audio :</p>
+      <audio controls style="width:100%;"><source src="audios/${ex.audio}" type="audio/mpeg"></audio>
+    </div>`;
+  }
+  
+  // 4. Affichage de la question
+  html += `<div class="question-text">${currentQuestionIndex + 1}. ${window.escapeHtml(q.texte)}</div>`;
+
+  // 5. Si c'est un QCM (avec des choix)
+  if (q.choix && q.choix.length > 0) {
+    html += `<div class="options-grid">
+      ${q.choix.map((c, j) => `<div class="option-btn" id="opt-${j}" onclick="window.selectOption(${j})">${window.escapeHtml(c)}</div>`).join('')}
+    </div>`;
+  } 
+  // 6. Sinon, c'est une question ouverte (zone de texte)
+  else {
+    html += `<textarea id="open-textarea" class="editor-area" placeholder="Rédigez votre réponse ici..."></textarea>`;
+  }
+
+  // 7. Pied de page (feedback + bouton Vérifier)
+  html += `<div id="feedback" style="min-height: 60px; margin-top:20px;"></div>
+    <button id="btn-action" class="btn-primary" onclick="window.checkAnswerCahier()">Vérifier</button>
+  </div>`;
+
+  app.innerHTML = html;
+  currentSelection = null;
+};
+
+// Vérification de la réponse (version cahier)
+window.checkAnswerCahier = function() {
+  const q = validQuestions[currentQuestionIndex];
+  const btn = document.getElementById("btn-action");
+  const fb = document.getElementById("feedback");
+
+  if (btn.textContent === "Continuer") {
+    currentQuestionIndex++;
+    window.renderQuestionCahier();
+    return;
+  }
+
+  if (q.choix && q.choix.length > 0) {
+    if (currentSelection === null) return;
+    const isCorrect = (currentSelection === q.bonne);
+    document.querySelectorAll('.option-btn').forEach((b, i) => {
+      b.style.pointerEvents = "none";
+      if (i === q.bonne) b.classList.add("correct");
+      else if (i === currentSelection) b.classList.add("incorrect");
+    });
+    if (isCorrect) {
+      currentScore++;
+      fb.innerHTML = `<div class="fb g">✅ Excellent !</div>`;
+    } else {
+      fb.innerHTML = `<div class="fb b">❌ La bonne réponse était : ${window.escapeHtml(q.choix[q.bonne])}</div>`;
+    }
+  } else {
+    fb.innerHTML = `<div class="fb g">✅ Réponse enregistrée.</div>`;
+  }
+  btn.textContent = "Continuer";
+};
+
+// Pour le debug (accès depuis la console)
+//window.currentLesson = () => currentLesson;  // ou window._getLesson = () => currentLesson
+// Démarrage de l'application
+loadData();

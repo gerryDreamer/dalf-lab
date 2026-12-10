@@ -1,0 +1,1026 @@
+{
+  "themes": [
+    {
+      "theme": 1,
+      "titre": "Justice, quelles alternatives ?",
+      "objectifs": [
+        "S’informer sur la justice restaurative",
+        "Argumenter sur la place de la médiation animale en prison",
+        "Résumer un texte sur la justice restaurative",
+        "Choisir la voix active ou passive pour servir son propos"
+      ],
+      "parties": {
+        "manuel": {
+          "conteneurs": [
+            {
+              "lettre": "A",
+              "titre": "A. Je verrai toujours vos visages",
+              "sections": [
+                {
+                  "type": "compréhension_audiovisuelle",
+                  "questions": [
+                    {
+                      "numero": 1,
+                      "texte": "Quel est le thème du film ?",
+                      "type": "tache_ouverte"
+                    },
+                    {
+                      "numero": 2,
+                      "texte": "Quel est l’objectif de ce type de processus ?",
+                      "type": "tache_ouverte"
+                    },
+                    {
+                      "numero": 3,
+                      "texte": "Quelles sont les trois « catégories » de personnes impliquées dans ce processus ?",
+                      "type": "tache_ouverte"
+                    },
+                    {
+                      "numero": 4,
+                      "texte": "Quelles règles les animateurs doivent-ils respecter ?",
+                      "type": "tache_ouverte"
+                    },
+                    {
+                      "numero": 5,
+                      "texte": "Deux façons de mettre en place ce processus sont abordées dans la bande-annonce. Lesquelles ?",
+                      "type": "tache_ouverte"
+                    },
+                    {
+                      "numero": 6,
+                      "texte": "Qu’est-ce qui favorise l’émergence d’une parole authentique ?",
+                      "type": "tache_ouverte"
+                    },
+                    {
+                      "numero": 7,
+                      "texte": "Qu’est-ce que la bande-annonce suggère des relations entre les personnes impliquées dans le processus ?",
+                      "type": "tache_ouverte"
+                    }
+                  ],
+                  "titre": "Compréhension audiovisuelle",
+                  "audio": "editoc1_piste_01.mp3",
+                  "video_url": "https://www.youtube.com/embed/YecNA3DW334"
+                },
+                {
+                  "type": "production_orale",
+                  "questions": [
+                    {
+                      "numero": 8,
+                      "modalite": "À deux !",
+                      "texte": "Cette bande-annonce vous a-t-elle donné envie de voir le film ? Pourquoi ?",
+                      "type": "tache_ouverte"
+                    },
+                    {
+                      "numero": 9,
+                      "texte": "Quels films, séries ou romans en lien avec le monde judiciaire pourriez-vous recommander et pourquoi ?",
+                      "type": "tache_ouverte"
+                    },
+                    {
+                      "numero": 10,
+                      "texte": "Comment les médias influencent-ils la perception de la justice dans la société, d’après vous ? Donnez des exemples.",
+                      "type": "tache_ouverte"
+                    }
+                  ],
+                  "titre": "Production orale"
+                }
+              ]
+            },
+            {
+              "lettre": "B",
+              "titre": "B. Vers un horizon d'apaisement",
+              "sections": [
+                {
+                  "type": "compréhension_ecrite",
+                  "questions": [
+                    {
+                      "numero": 1,
+                      "texte": "Les signataires de cette tribune…",
+                      "type": "qcm",
+                      "choix": [
+                        "a. s'interrogent sur les effets de la justice restaurative.",
+                        "b. défendent la justice restaurative : elle devrait peu à peu remplacer la justice pénale.",
+                        "c. mettent en avant les possibilités qu'offre la justice restaurative."
+                      ],
+                      "bonne": 2
+                    },
+                    {
+                      "numero": 2,
+                      "texte": "Qui oblige les auteurs d'infraction à entamer une démarche de justice restaurative ?",
+                      "type": "tache_ouverte"
+                    },
+                    {
+                      "numero": 3,
+                      "texte": "Différents acteurs en charge du milieu carcéral ont contribué à l'introduction de la justice restaurative en France.",
+                      "type": "vrai_faux",
+                      "justification_requise": true
+                    },
+                    {
+                      "numero": 4,
+                      "texte": "Pour les signataires de cette tribune, pourquoi la justice restaurative est-elle nécessaire à côté de la justice pénale ?",
+                      "type": "tache_ouverte"
+                    },
+                    {
+                      "numero": 5,
+                      "texte": "Au sein de l'Union européenne, le processus est uniformisé.",
+                      "type": "vrai_faux",
+                      "justification_requise": true
+                    },
+                    {
+                      "numero": 6,
+                      "texte": "Expliquez le terme « revictimisation » (l. 53).",
+                      "type": "tache_ouverte"
+                    },
+                    {
+                      "numero": 7,
+                      "texte": "En quoi consiste la phase de préparation et que permet-elle ?",
+                      "type": "tache_ouverte"
+                    },
+                    {
+                      "numero": 8,
+                      "texte": "Les signataires de cette tribune soulignent la liberté offerte par la justice restaurative aux participants tout au long du processus. Citez une des phrases du texte qui l'illustre.",
+                      "type": "citation"
+                    },
+                    {
+                      "numero": 9,
+                      "texte": "Il existe en France différents dispositifs en réponse à la violence.",
+                      "type": "vrai_faux",
+                      "justification_requise": true
+                    },
+                    {
+                      "numero": 10,
+                      "texte": "Le mot « panacée » (l. 116) est synonyme de…",
+                      "type": "qcm",
+                      "choix": [
+                        "a. mesure alternative.",
+                        "b. meilleure solution.",
+                        "c. dangereux poison."
+                      ],
+                      "bonne": 1
+                    }
+                  ],
+                  "titre": "Compréhension ecrite",
+                  "texte_lecture": "le font en con ance des principes que la lo permettent de tels résultats sont\nleur a garantis. 5 parfaitement connus et maîtrisés.\nIls sont le fruit de la méthodologie\nLa justice restaurative complémentaire de la\nmise en œuvre, caractérisée par une\nprocédure pénale\nattention toute particulière prêtée\n50 Les processus de justice restaurative sont\nà la préparation individuelle des\nanimés par des personnes spécialement\nparticipants.\nformées afin d’interdire toute forme\nCette préparation vise à permettre aux\nde revictimisation (professionnels de\nparticipants de dé nir précisément\nl’administration pénitentiaire, de la\nleurs attentes, à connaître leurs\n55 Protection judiciaire de la jeunesse et des\nlimites pour assurer leur sécurité et\nassociations d’aide aux victimes). Ils sont\nà savoir entrer en communication\nfocalisés sur les attentes de ceux et celles\nl’un avec l’autre. Elle leur permet\nqui y font appel, les animateurs et les\nde s’approprier le processus. Cette\nanimatrices entendent concrètement ce que\npréparation, restauratrice en elle-\n60 disent les personnes impliquées.\nmême, peut s’arrêter à ce stade (et malgré tout contribuer au\nCes mesures de justice restaurative appartiennent aux\n100 cheminement de la personne) ou déboucher sur un processus\nparticipants et aux participantes qui choisissent eux-mêmes\nde communication, voire de dialogue, dont la rencontre n’est\nd’y entrer et d’en sortir à tout moment, à tous les stades de la\nqu’une modalité parmi d’autres.\nprocédure, quelle que soit la nature de l’infraction, en toute\n65 con dentialité, sous le contrôle de conformité de l’autorité Faciliter le chemin de la réparation\njudiciaire ou, à sa demande, de l’administration pénitentiaire. C’est à l’issue d’une telle préparation que la parole peut\nAucun aménagement de peine ne sera automatiquement 105 devenir un moyen de répondre et de surmonter la violence.\naccordé à l’auteur du fait de sa participation à une mesure de Aujourd’hui, il convient de considérer qu’il existe de multiples\njustice restaurative. En conséquence, la justice restaurative, espaces complémentaires pour répondre aux violences de\n70 complémentaire de la procédure pénale, ne peut en aucun toutes sortes : justice pénale, justice restaurative, approches\ncas s’y substituer. […] thérapeutiques, notamment.\n110 Depuis 2010, l’IFJR et France Victimes s’engagent pour o rir\nLe lieu d’une libération par la parole\nl’approche de la justice restaurative aux personnes victimes\nAinsi, la médiation restaurative, complémentaire, ne peut en\nqui le souhaitent. Individuellement, chacun est libre de\naucun cas être assimilée à la médiation pénale, alternative au\ndé nir le chemin par lequel il accédera à la réparation, à la\n75 procès pénal. La loi reconnaît aux personnes victimes et aux\nrestauration, voire à une certaine forme de guérison.\npersonnes auteurs d’infraction un droit à accéder à la justice\n115 Nous avons toujours a rmé que la justice restaurative n’est\nrestaurative. Pour les victimes en particulier, elle constitue un\npas la panacée et qu’elle n’a pas vocation à répondre à toutes\nmoyen d’obtenir réparation de leurs préjudices de toute nature.\nles situations individuelles. Cependant, collectivement, nous\n[…] Leur permettre d’accéder e ectivement à ce droit, alors que\navons le devoir de rendre chacune de ces voies la plus ouverte\n80 ces personnes le demandent, c’est aussi les écouter et les croire.\net accessible possible, a n de faciliter ce cheminement.\nCertains peuvent être surpris de voir dans le  lm, mais aussi\ndans les retours d’expérience de participants […], l’expression Robert Cario, Benjamin Sayous, Nicole Tercq-Diriart, (IFJR),\nd’une libération par la parole. Pourtant, les mécanismes qui Le Monde, 4 mai 2023.\n5 Au sein de l’Union européenne, le processus de\nCompréhension écrite\njustice restaurative est uniformisé. Vrai ou faux ?\n1 Les signataires de cette tribune… Justifi ez.\na. s’interrogent sur les effets de la justice restaurative. 6 Expliquez le terme « revictimisation » (l. 53).\nb. défendent la justice restaurative : elle devrait peu à 7 En quoi consiste la phase de préparation et que\npeu remplacer la justice pénale. permet-elle ?\nc. mettent en avant les possibilités qu’offre la justice 8 Les signataires de cette tribune soulignent la\nrestaurative. liberté offerte par la justice restaurative aux E\nR\n2 Qui oblige les auteurs d’infraction à entamer participants tout au long du processus. Citez V\nune démarche de justice restaurative ? une des phrases du texte qui l’illustre. L I\n3 Différents acteurs en charge du milieu carcéral 9 Il existe en France différents dispositifs en\n1\nont contribué à l’introduction de la justice réponse à la violence. Vrai ou faux ? Justifi ez.\ne\nrestaurative en France. Vrai ou faux ? Justifi ez. 10 Le mot « panacée » (l. 116) est synonyme de… m\nè\n4 Pour les signataires de cette tribune, pourquoi la a. mesure alternative. h\nT\njustice restaurative est-elle nécessaire à côté de b. meilleure solution.\nla justice pénale ? c. dangereux poison.\ntreizeI 13\n\n4.\nComment se déroule un procès pénal en France ? Entourez les bonnes réponses.\nLe procès pénal se déroule devant le tribunal de police / correctionnel, s’il s’agit d’un délit et devant les cours\nd’appel / criminelle / d’assises, s’il s’agit d’un crime. Au cours de son entretien avec l’avocat / l’audience,\nla personne poursuivie est entendue sur les faits. Elle bénéfi cie de certains droits, ce sont les droits de la défense\n/ l’accusation.La présomption de culpabilité / d’innocence en fait partie. À tous les stades de la procédure /\nperquisition, la personne peut bénéfi cier d’un avocat / avocat général, le cas échéant gratuitement, en fonction\nde ses ressources. Au cours des débats, les greffi ers / témoins et experts cités, et la partie civile, s’expriment.\nEnsuite, le représentant du ministère public / des jurés prend des réquisitions. L’avocat de la défense et le\nprévenu / garde des Sceaux ont la parole en dernier. Le tribunal ou la cour se retire pour débattre / délibérer et\nrend sa décision. Le tribunal statue d’abord sur l’innocence / la culpabilité du prévenu. S’il estime qu’elle n’est pas\nétablie, il relaxe / relâche la personne, on parle d’acquittement / de non-lieu devant la cour d’assises. Dans le\ncas contraire, il la déclare coupable et statue sur le verdict / la peine.\n5.\nRetrouvez le sens des expressions avec le mot justice à partir des phrases suivantes.\na. Ces derniers mois, le nombre de citoyens tentant de retrouver eux-mêmes les agresseurs de leurs proches\nest en augmentation alors qu’il est interdit de se faire justice à soi-même.\n1\nb. Devant le juge, l’ex-président a dénoncé, dans la salle d’audience, un procès truqué, un simulacre de justice.\n1\nc. Les comparutions immédiates après les émeutes sont marquées par une grande sévérité dans les peines\nprononcées. Certains avocats dénoncent une justice expéditive.\n1\nd. Il est accusé d’entrave à la justice. Il aurait tenté de persuader sa femme de revenir sur son témoignage.\n1\ne. En Alaska, on peut être un repris de justice et être recruté dans la police. Incroyable mais vrai !\n1\nGrammaire\nChoisir la voix active ou passive pour servir son propos\nj\n6.\nQuelle voix utilise-t-on habituellement dans la presse pour parler d’une victime ou pour attirer\nl’attention sur ce qu’elle a subi ? Inventez un exemple ou trouvez-en un sur Internet et notez-le.\n7.\nObservez les phrases issues de la tribune de l’Institut Français pour la Justice Restaurative parue\ndans Le Monde (p. 12). Puis répondez aux questions.\na. Quelle voix les signataires utilisent-ils dans leur tribune pour parler des victimes ? Identifi ez d’autres\npassages du texte où c’est également le cas. Notez les numéros de ligne.\n• « Les personnes victimes y font appel (à la justice restaurative), car elles n’ont pas pu accéder, à la hauteur\nde ce qu’elles souhaitaient, à la parole. » (l. 35) 1 voix\n18 Idix-huit\n\nc. Chloé :J’aimerais revoir mon frère, j’ai pas envie de le croiser par\nhasard. Enfi n, je veux le voir pour être sûre de pas le croiser par hasard.\nd. Nawelle : J’ai été agressée dans le supermarché dans lequel je\ntravaillais il y a cinq ans. Je suis là pour vous dire ce qui se passe pour\nles victimes quand vous commettez ce genre de choses.\nR\nE\nI\nH\nA\nC\n1\ne\nm\nè\nh\nT\nvingt et unI 21\nÉMUSÉR\nProduire\nVoir fiche méthodologique page 188\nRédigez un résumé de la tribune publiée dans le journal Le Monde (p.12). Il devra faire ¼ de la longueur du texte d’origine soit environ\n233 mots (+ ou – 10 %).\n12.\nRelisez la tribune (p. 12) et relevez les idées principales de chaque paragraphe comme dans l’exemple.\nExemple : Lignes 1 à 8 : Le fi lm Je verrai toujours vos visages, de Jeanne Herry, offre un merveilleux coup de\nprojecteur sur la justice restaurative. Il décrit parfaitement le parcours des personnes victimes et auteurs qui\ns’inscrivent dans cette démarche, pour accéder à la parole, entendre et comprendre mutuellement le pourquoi\net le comment de l’infraction, quelle que soit sa nature, et pour cheminer vers un horizon d’apaisement.\nI dées principales à conserver : fi lm sur justice restaurative, victimes et auteurs, parole, apaisement\nLignes 9 à 14 :\nLignes 15 à 23 :\nLignes 24 à 33 :\nLignes 34 à 41 :\nLignes 42 à 47 :\n13.\nReformulez à présent les idées essentielles paragraphe par paragraphe comme dans les exemples.\nPensez à vous aider de la titraille (reprise en gras dans le tableau) et du vocabulaire du thème.\nGrandes parties\nIdées principales\ndu texte\nDébut du texte\nL. 1 à 8 Le fi lm de Jeanne Herry Je verrai toujours vos visages met en lumière la justice restaurative, qui\nencourage le dialogue entre victimes et auteurs d’infractions pour parvenir à une paix intérieure.\nL. 9 à 14 Cette approche volontaire et complémentaire aux mesures judiciaires offre un espace sûr de\nrencontre et de compréhension mutuelle.\nL. 15 à 23"
+                },
+                {
+                  "type": "production_orale",
+                  "questions": [
+                    {
+                      "numero": 11,
+                      "texte": "Que pensez-vous de la justice restaurative ? Quels en sont, selon vous, les bénéfices pour le système judiciaire ? Dans quels cas pourrait-elle se substituer à la justice pénale ?",
+                      "type": "tache_ouverte"
+                    },
+                    {
+                      "numero": 12,
+                      "modalite": "À deux !",
+                      "type": "jeu_de_role",
+                      "consigne": "Lors d'un colloque, un(e) formateur(-trice) en justice restaurative rencontre un(e) magistrat(e). Le/La formateur(-trice) aimerait le/la convaincre de se former. Le/La magistrat(e) refuse. Formez des binômes. Tirez au sort votre rôle. Jouez la scène pendant 4 minutes.",
+                      "roles": {
+                        "formateur": "Vous expliquez les vertus réparatrices pour les victimes et les auteurs. Vous soulignez le rôle clé des juges dans le développement de la justice restaurative.",
+                        "magistrat": "Vous évoquez notamment le manque de moyens de la justice et la crainte de la perte d'efficacité du modèle de sanction."
+                      }
+                    },
+                    {
+                      "numero": 13,
+                      "titre": "Monologue suivi",
+                      "texte": "Vous vous renseignez sur le rôle de « membre de la communauté » dans des programmes de justice restaurative. En quoi cela consiste-t-il ? Aimeriez-vous le devenir ? Pourquoi ?",
+                      "type": "tache_ouverte"
+                    }
+                  ],
+                  "titre": "Production orale"
+                }
+              ]
+            },
+            {
+              "lettre": "C",
+              "titre": "C. L'équithérapie en prison",
+              "sections": [
+                {
+                  "type": "compréhension_orale",
+                  "questions": [
+                    {
+                      "numero": 1,
+                      "texte": "Selon Christine Charbonnier, pourquoi le travail sur l'altérité est essentiel pour des personnes effectuant de longues peines ?",
+                      "type": "tache_ouverte"
+                    },
+                    {
+                      "numero": 2,
+                      "texte": "Quelle anecdote révélatrice la directrice de prison raconte-t-elle ?",
+                      "type": "tache_ouverte"
+                    },
+                    {
+                      "numero": 3,
+                      "texte": "« Panser un cheval » signifie…",
+                      "type": "qcm",
+                      "choix": [
+                        "a. le nettoyer.",
+                        "b. monter dessus.",
+                        "c. le caresser."
+                      ],
+                      "bonne": 0
+                    },
+                    {
+                      "numero": 4,
+                      "texte": "Quel terme le présentateur emploie-t-il pour parler du moment où une réaction se déclenche ?",
+                      "type": "tache_ouverte"
+                    },
+                    {
+                      "numero": 5,
+                      "texte": "La chercheuse souhaitait comprendre pour quelles raisons cette journée d'activités poussait les détenus à s'investir.",
+                      "type": "vrai_faux",
+                      "justification_requise": true
+                    },
+                    {
+                      "numero": 6,
+                      "texte": "Comment les détenus réagissent-ils face à cette activité ?",
+                      "type": "qcm",
+                      "choix": [
+                        "a. s'interroger sur leurs émotions et s'entraider",
+                        "b. se remettre en question et envisager une thérapie",
+                        "c. témoigner de leur parcours"
+                      ],
+                      "bonne": 0
+                    },
+                    {
+                      "numero": 7,
+                      "texte": "La directrice a pu observer une transformation des rapports entre détenus.",
+                      "type": "vrai_faux",
+                      "justification_requise": true
+                    },
+                    {
+                      "numero": 8,
+                      "texte": "Comment se constituent les groupes et quel est leur but ?",
+                      "type": "tache_ouverte"
+                    },
+                    {
+                      "numero": 9,
+                      "texte": "Selon la directrice, quelle est l'origine des crimes commis par les détenus ?",
+                      "type": "tache_ouverte"
+                    },
+                    {
+                      "numero": 10,
+                      "texte": "Quelle est la « clé » pour l'avenir selon la directrice ?",
+                      "type": "tache_ouverte"
+                    }
+                  ],
+                  "titre": "Compréhension orale",
+                  "audio": "editoc1_piste_02.mp3"
+                },
+                {
+                  "type": "production_orale",
+                  "questions": [
+                    {
+                      "numero": 11,
+                      "modalite": "En groupes !",
+                      "texte": "Échangez à l'aide des questions suivantes :\na. Après ce type d'atelier, le psychologue de la prison est particulièrement attentif aux participants. À votre avis pourquoi ?\nb. En quoi l'interaction avec des animaux peut-elle favoriser la réinsertion sociale des détenus ?\nc. Quels autres types de projets pourraient être bénéfiques aux prisonniers ?",
+                      "type": "tache_ouverte"
+                    }
+                  ],
+                  "titre": "Production orale"
+                },
+                {
+                  "type": "production_ecrite",
+                  "titre": "Production écrite - Essai argumenté",
+                  "consigne": "La médiation animale n'a pas sa place en prison. Rédigez un essai argumenté de 250 mots pour défendre ou réfuter cette idée.",
+                  "questions": []
+                }
+              ]
+            }
+          ]
+        },
+        "cahier": {
+          "sections": [
+            {
+              "type": "grammaire",
+              "titre": "Grammaire - La voix passive",
+              "notion": "La voix passive",
+              "echauffement": "Observez les phrases suivantes : « Le juge a condamné l'accusé » et « L'accusé a été condamné par le juge ». Quelle est la différence ?",
+              "fonctionnement": "La voix passive se forme avec l'auxiliaire « être » + participe passé. Elle met en avant l'action ou l'objet, plutôt que celui qui la commet.",
+              "exercices_qcm": [
+                {
+                  "texte": "Transformez à la voix passive : « Le comité a approuvé le projet. »",
+                  "choix": [
+                    "Le projet a été approuvé par le comité.",
+                    "Le projet est approuvé par le comité.",
+                    "Le projet était approuvé par le comité.",
+                    "Le projet sera approuvé par le comité."
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "texte": "Complétez : « Le suspect a été arrêté ___ la police. »",
+                  "choix": [
+                    "par",
+                    "de",
+                    "à",
+                    "pour"
+                  ],
+                  "bonne": 0
+                }
+              ],
+              "production_ecrite": {
+                "consigne": "Rédigez un court paragraphe sur la réinsertion des anciens délinquants, en utilisant au moins deux fois la voix passive.",
+                "questions": []
+              }
+            },
+            {
+              "type": "vocabulaire",
+              "titre": "Les acteurs",
+              "flashcards": [
+                {
+                  "recto": "l'administration pénitentiaire",
+                  "verso": "Service de l'État chargé de la gestion des prisons.",
+                  "categorie": "Les acteurs",
+                  "image_url": "images/theme-1/administration-penitentiaire.jpg"
+                },
+                {
+                  "recto": "l'auteur",
+                  "verso": "Personne qui a commis une infraction.",
+                  "categorie": "Les acteurs",
+                  "image_url": "images/theme-1/auteur.jpg"
+                },
+                {
+                  "recto": "le criminel(le)",
+                  "verso": "Individu reconnu coupable d'un crime grave.",
+                  "categorie": "Les acteurs",
+                  "image_url": "images/theme-1/criminel.jpg"
+                },
+                {
+                  "recto": "le délinquant(e)",
+                  "verso": "Personne qui a commis un délit.",
+                  "categorie": "Les acteurs",
+                  "image_url": "images/theme-1/delinquant.jpg"
+                },
+                {
+                  "recto": "la victime",
+                  "verso": "Personne qui subit les conséquences d'une infraction.",
+                  "categorie": "Les acteurs",
+                  "image_url": "images/theme-1/victime.jpg"
+                },
+                {
+                  "recto": "le malfaiteur",
+                  "verso": "Personne qui commet des actes illégaux.",
+                  "categorie": "Les acteurs",
+                  "image_url": "images/theme-1/le-malfaiteur.jpg"
+                },
+                {
+                  "recto": "le complice",
+                  "verso": "Personne qui aide à commettre une infraction.",
+                  "categorie": "Les acteurs",
+                  "image_url": "images/theme-1/complice.jpg"
+                },
+                {
+                  "recto": "le détenu",
+                  "verso": "Personne incarcérée.",
+                  "categorie": "Les acteurs",
+                  "image_url": "images/theme-1/le-detenu.jpg"
+                },
+                {
+                  "recto": "l'enquêteur",
+                  "verso": "Officier de police qui conduit les investigations.",
+                  "categorie": "Les acteurs",
+                  "image_url": "images/theme-1/enqueteur.jpg"
+                },
+                {
+                  "recto": "le greffier",
+                  "verso": "Fonctionnaire qui assiste le magistrat.",
+                  "categorie": "Les acteurs",
+                  "image_url": "images/theme-1/greffier.jpg"
+                },
+                {
+                  "recto": "le juge",
+                  "verso": "Magistrat qui tranche les litiges.",
+                  "categorie": "Les acteurs",
+                  "image_url": "images/theme-1/le-juge.jpg"
+                },
+                {
+                  "recto": "les jurés",
+                  "verso": "Citoyens tirés au sort pour un procès.",
+                  "categorie": "Les acteurs",
+                  "image_url": "images/theme-1/jures.jpg"
+                },
+                {
+                  "recto": "le procureur",
+                  "verso": "Magistrat qui dirige l'action publique.",
+                  "categorie": "Les acteurs",
+                  "image_url": "images/theme-1/le-procureur.jpg"
+                },
+                {
+                  "recto": "l'avocat",
+                  "verso": "Professionnel qui défend les parties.",
+                  "categorie": "Les acteurs",
+                  "image_url": "images/theme-1/lavocat.jpg"
+                },
+                {
+                  "recto": "le prévenu",
+                  "verso": "Personne renvoyée devant le tribunal.",
+                  "categorie": "Les acteurs",
+                  "image_url": "images/theme-1/prevenu.jpg"
+                },
+                {
+                  "recto": "le mis en examen",
+                  "verso": "Personne suspectée d'avoir commis une infraction.",
+                  "categorie": "Les acteurs",
+                  "image_url": "images/theme-1/mis-en-examen.jpg"
+                },
+                {
+                  "recto": "le conseiller pénitentiaire d'insertion et de probation",
+                  "verso": "Professionnel qui suit les détenus.",
+                  "categorie": "Les acteurs",
+                  "image_url": "images/theme-1/conseiller-penitentiaire-d-insertion-et-de-probation.jpg"
+                }
+              ]
+            },
+            {
+              "type": "vocabulaire",
+              "titre": "Les faits",
+              "flashcards": [
+                {
+                  "recto": "attaquer",
+                  "verso": "Commettre une agression.",
+                  "categorie": "Les faits",
+                  "image_url": "images/theme-1/attaquer.jpg"
+                },
+                {
+                  "recto": "un attentat",
+                  "verso": "Action violente planifiée.",
+                  "categorie": "Les faits",
+                  "image_url": "images/theme-1/attentat.jpg"
+                },
+                {
+                  "recto": "le blanchiment d'argent",
+                  "verso": "Dissimuler l'origine illicite de fonds.",
+                  "categorie": "Les faits",
+                  "image_url": "images/theme-1/blanchiment-d-argent.jpg"
+                },
+                {
+                  "recto": "braquer",
+                  "verso": "Vol à main armée.",
+                  "categorie": "Les faits",
+                  "image_url": "images/theme-1/braquer.jpg"
+                },
+                {
+                  "recto": "la corruption",
+                  "verso": "Abus de pouvoir pour un avantage illégal.",
+                  "categorie": "Les faits",
+                  "image_url": "images/theme-1/corruption.jpg"
+                },
+                {
+                  "recto": "enfreindre",
+                  "verso": "Violer une loi.",
+                  "categorie": "Les faits",
+                  "image_url": "images/theme-1/enfreindre.jpg"
+                },
+                {
+                  "recto": "l'enlèvement",
+                  "verso": "Privation illégale de liberté.",
+                  "categorie": "Les faits",
+                  "image_url": "images/theme-1/enlevement.jpg"
+                },
+                {
+                  "recto": "l'escroquerie",
+                  "verso": "Manœuvre frauduleuse.",
+                  "categorie": "Les faits",
+                  "image_url": "images/theme-1/escroquerie.jpg"
+                },
+                {
+                  "recto": "l'évasion fiscale",
+                  "verso": "Éviter illégalement le paiement d'impôts.",
+                  "categorie": "Les faits",
+                  "image_url": "images/theme-1/evasion-fiscale.jpg"
+                },
+                {
+                  "recto": "la fraude",
+                  "verso": "Tromperie pour un avantage.",
+                  "categorie": "Les faits",
+                  "image_url": "images/theme-1/fraude.jpg"
+                },
+                {
+                  "recto": "le meurtre avec préméditation",
+                  "verso": "Homicide planifié.",
+                  "categorie": "Les faits",
+                  "image_url": "images/theme-1/meurtre-avec-premeditation.jpg"
+                },
+                {
+                  "recto": "la violence conjugale",
+                  "verso": "Violence au sein du couple.",
+                  "categorie": "Les faits",
+                  "image_url": "images/theme-1/violence-conjugale.jpg"
+                },
+                {
+                  "recto": "le vol",
+                  "verso": "Déprédation d'un bien.",
+                  "categorie": "Les faits",
+                  "image_url": "images/theme-1/le-vol.jpg"
+                },
+                {
+                  "recto": "le viol",
+                  "verso": "Acte de violence sexuelle.",
+                  "categorie": "Les faits",
+                  "image_url": "images/theme-1/viol.jpg"
+                },
+                {
+                  "recto": "la contravention",
+                  "verso": "Infraction la moins grave.",
+                  "categorie": "Les faits",
+                  "image_url": "images/theme-1/contravention.jpg"
+                },
+                {
+                  "recto": "le délit",
+                  "verso": "Infraction punie par la loi.",
+                  "categorie": "Les faits",
+                  "image_url": "images/theme-1/delit.jpg"
+                },
+                {
+                  "recto": "le crime",
+                  "verso": "Infraction la plus grave.",
+                  "categorie": "Les faits",
+                  "image_url": "images/theme-1/crime.jpg"
+                }
+              ]
+            },
+            {
+              "type": "vocabulaire",
+              "titre": "Les lieux",
+              "flashcards": [
+                {
+                  "recto": "le cabinet d'avocats",
+                  "verso": "Lieu où exercent les avocats.",
+                  "categorie": "Les lieux",
+                  "image_url": "images/theme-1/cabinet-d-avocats.jpg"
+                },
+                {
+                  "recto": "la cellule",
+                  "verso": "Pièce de prison.",
+                  "categorie": "Les lieux",
+                  "image_url": "images/theme-1/la-cellule.jpg"
+                },
+                {
+                  "recto": "l'établissement pénitentiaire",
+                  "verso": "Lieu d'incarcération.",
+                  "categorie": "Les lieux",
+                  "image_url": "images/theme-1/etablissement-penitentiaire.jpg"
+                },
+                {
+                  "recto": "la maison d'arrêt",
+                  "verso": "Établissement pour détention provisoire.",
+                  "categorie": "Les lieux",
+                  "image_url": "images/theme-1/maison-d-arret.jpg"
+                },
+                {
+                  "recto": "le palais de justice",
+                  "verso": "Bâtiment des tribunaux.",
+                  "categorie": "Les lieux",
+                  "image_url": "images/theme-1/palais-de-justice.jpg"
+                },
+                {
+                  "recto": "la salle d'audience",
+                  "verso": "Espace des débats.",
+                  "categorie": "Les lieux",
+                  "image_url": "images/theme-1/salle-d-audience.jpg"
+                },
+                {
+                  "recto": "le tribunal administratif",
+                  "verso": "Juge les litiges avec l'administration.",
+                  "categorie": "Les lieux",
+                  "image_url": "images/theme-1/tribunal-administratif.jpg"
+                },
+                {
+                  "recto": "la cour d'appel",
+                  "verso": "Réexamine les décisions.",
+                  "categorie": "Les lieux",
+                  "image_url": "images/theme-1/cour-d-appel.jpg"
+                },
+                {
+                  "recto": "la cour d'assises",
+                  "verso": "Juge les crimes.",
+                  "categorie": "Les lieux",
+                  "image_url": "images/theme-1/cour-d-assises.jpg"
+                },
+                {
+                  "recto": "le tribunal correctionnel",
+                  "verso": "Juge les délits.",
+                  "categorie": "Les lieux",
+                  "image_url": "images/theme-1/tribunal-correctionnel.jpg"
+                }
+              ]
+            },
+            {
+              "type": "vocabulaire",
+              "titre": "La procédure pénale",
+              "flashcards": [
+                {
+                  "recto": "accorder",
+                  "verso": "Octroyer une mesure.",
+                  "categorie": "La procédure pénale",
+                  "image_url": "images/theme-1/accorder.jpg"
+                },
+                {
+                  "recto": "un aménagement de peine",
+                  "verso": "Mesure pour adapter la peine.",
+                  "categorie": "La procédure pénale",
+                  "image_url": "images/theme-1/amenagement-de-peine.jpg"
+                },
+                {
+                  "recto": "délibérer",
+                  "verso": "Réfléchir avant de rendre un verdict.",
+                  "categorie": "La procédure pénale",
+                  "image_url": "images/theme-1/deliberer.jpg"
+                },
+                {
+                  "recto": "déposer",
+                  "verso": "Soumettre un document officiel.",
+                  "categorie": "La procédure pénale",
+                  "image_url": "images/theme-1/deposer.jpg"
+                },
+                {
+                  "recto": "être acquitté(e)",
+                  "verso": "Être déclaré non coupable.",
+                  "categorie": "La procédure pénale",
+                  "image_url": "images/theme-1/etre-acquitte.jpg"
+                },
+                {
+                  "recto": "être condamné(e)",
+                  "verso": "Être déclaré coupable.",
+                  "categorie": "La procédure pénale",
+                  "image_url": "images/theme-1/etre-condamne.jpg"
+                },
+                {
+                  "recto": "la présomption d'innocence",
+                  "verso": "Principe fondamental du droit.",
+                  "categorie": "La procédure pénale",
+                  "image_url": "images/theme-1/presomption-d-innocence.jpg"
+                },
+                {
+                  "recto": "la garde à vue",
+                  "verso": "Rétention par la police.",
+                  "categorie": "La procédure pénale",
+                  "image_url": "images/theme-1/garde-a-vue.jpg"
+                },
+                {
+                  "recto": "la mise en examen",
+                  "verso": "Statut d'un suspect.",
+                  "categorie": "La procédure pénale",
+                  "image_url": "images/theme-1/mise-en-examen.jpg"
+                },
+                {
+                  "recto": "la perquisition",
+                  "verso": "Fouille d'un lieu par la police.",
+                  "categorie": "La procédure pénale",
+                  "image_url": "images/theme-1/perquisition.jpg"
+                },
+                {
+                  "recto": "le réquisitoire",
+                  "verso": "Discours du procureur.",
+                  "categorie": "La procédure pénale",
+                  "image_url": "images/theme-1/le-requisitoire.jpg"
+                },
+                {
+                  "recto": "plaider",
+                  "verso": "Défendre une cause devant un tribunal.",
+                  "categorie": "La procédure pénale",
+                  "image_url": "images/theme-1/plaider.jpg"
+                },
+                {
+                  "recto": "relaxer",
+                  "verso": "Libérer un prévenu.",
+                  "categorie": "La procédure pénale",
+                  "image_url": "images/theme-1/relaxer.jpg"
+                },
+                {
+                  "recto": "la preuve",
+                  "verso": "Élément qui démontre un fait.",
+                  "categorie": "La procédure pénale",
+                  "image_url": "images/theme-1/preuve.jpg"
+                }
+              ]
+            },
+            {
+              "type": "vocabulaire",
+              "titre": "Les effets",
+              "flashcards": [
+                {
+                  "recto": "l'apaisement",
+                  "verso": "Atténuation des tensions.",
+                  "categorie": "Les effets",
+                  "image_url": "images/theme-1/apaisement.jpg"
+                },
+                {
+                  "recto": "la médiation restaurative",
+                  "verso": "Mode de résolution des conflits.",
+                  "categorie": "Les effets",
+                  "image_url": "images/theme-1/mediation-restaurative.jpg"
+                },
+                {
+                  "recto": "obtenir réparation",
+                  "verso": "Recevoir un dédommagement.",
+                  "categorie": "Les effets",
+                  "image_url": "images/theme-1/obtenir-reparation.jpg"
+                },
+                {
+                  "recto": "reconnaître ses actes",
+                  "verso": "Admettre sa culpabilité.",
+                  "categorie": "Les effets",
+                  "image_url": "images/theme-1/reconnaitre-ses-actes.jpg"
+                },
+                {
+                  "recto": "la réinsertion",
+                  "verso": "Retour dans la société.",
+                  "categorie": "Les effets",
+                  "image_url": "images/theme-1/la-reinsertion.jpg"
+                },
+                {
+                  "recto": "prévenir la récidive",
+                  "verso": "Empêcher de nouveaux crimes.",
+                  "categorie": "Les effets",
+                  "image_url": "images/theme-1/prevenir-la-recidive.jpg"
+                }
+              ]
+            },
+            {
+              "type": "vocabulaire",
+              "titre": "Les expressions",
+              "flashcards": [
+                {
+                  "recto": "juge et partie",
+                  "verso": "Être à la fois juge et accusé.",
+                  "categorie": "Expressions",
+                  "image_url": "images/theme-1/juge-et-partie.jpg"
+                },
+                {
+                  "recto": "ténor du barreau",
+                  "verso": "Avocat célèbre et éloquent.",
+                  "categorie": "Expressions",
+                  "image_url": "images/theme-1/tenor-du-barreau.jpg"
+                },
+                {
+                  "recto": "effets de manche",
+                  "verso": "Gestes théâtraux.",
+                  "categorie": "Expressions",
+                  "image_url": "images/theme-1/effets-de-manche.jpg"
+                },
+                {
+                  "recto": "avocat du diable",
+                  "verso": "Défendre une opinion contraire.",
+                  "categorie": "Expressions",
+                  "image_url": "images/theme-1/avocat-du-diable.jpg"
+                }
+              ]
+            },
+            {
+              "type": "compréhension_orale",
+              "titre": "Compréhension orale - Film & Équithérapie",
+              "questions": [
+                {
+                  "texte": "Dans le film « Je verrai toujours vos visages », quel est le rôle principal du médiateur lors de la rencontre entre victime et auteur ?",
+                  "choix": [
+                    "Imposer une sanction judiciaire",
+                    "Faciliter le dialogue et la compréhension mutuelle",
+                    "Déterminer la culpabilité de l’auteur",
+                    "Assurer la confidentialité des échanges"
+                  ],
+                  "bonne": 1
+                },
+                {
+                  "texte": "Quel sentiment la victime exprime-t-elle le plus souvent après la séance de justice restaurative dans le film ?",
+                  "choix": [
+                    "La colère persistante",
+                    "Le soulagement et la reconnaissance",
+                    "L’indifférence totale",
+                    "La peur de représailles"
+                  ],
+                  "bonne": 1
+                },
+                {
+                  "texte": "Dans le documentaire, quel élément est présenté comme un obstacle majeur à la mise en place de la justice restaurative en prison ?",
+                  "choix": [
+                    "Le manque de personnel qualifié",
+                    "L’absence de lois pénales",
+                    "Le désintérêt des détenus",
+                    "Le coût élevé des infrastructures"
+                  ],
+                  "bonne": 0
+                },
+                {
+                  "texte": "L’équithérapie en prison vise principalement à :",
+                  "choix": [
+                    "Former les détenus à devenir cavaliers professionnels",
+                    "Renforcer les liens sociaux et favoriser la régulation émotionnelle",
+                    "Réduire les dépenses de la prison en remplaçant les programmes éducatifs",
+                    "Augmenter la discipline grâce à la rigueur du travail équestre"
+                  ],
+                  "bonne": 1
+                },
+                {
+                  "texte": "Quel bénéfice, observé dans le film, l’équithérapie apporte-t-elle aux participants ?",
+                  "choix": [
+                    "Une amélioration de la condition physique uniquement",
+                    "Une diminution du taux de récidive grâce à la responsabilisation",
+                    "Un accès direct à la libération conditionnelle",
+                    "Une augmentation du temps de détention"
+                  ],
+                  "bonne": 1
+                }
+              ],
+              "video_url": "https://www.youtube.com/embed/YecNA3DW334",
+              "audio": "editoc1_piste_02.mp3"
+            },
+            {
+              "type": "compréhension_ecrite",
+              "titre": "Compréhension écrite - Justice restaurative",
+              "questions": [
+                {
+                  "texte": "Quel est l’objectif principal de la justice restaurative selon la tribune ?",
+                  "choix": [
+                    "Punir le délinquant afin de dissuader les futurs crimes",
+                    "Réparer le préjudice subi par la victime et réintégrer le délinquant dans la société",
+                    "Accroître le nombre d’incarcérations pour renforcer la sécurité publique",
+                    "Éliminer totalement le rôle des juges dans le processus judiciaire"
+                  ],
+                  "bonne": 1
+                },
+                {
+                  "texte": "Parmi les bénéfices cités dans la tribune, lequel n’est PAS mentionné ?",
+                  "choix": [
+                    "Réduction du taux de récidive",
+                    "Renforcement du sentiment de justice chez la victime",
+                    "Augmentation des coûts administratifs du système judiciaire",
+                    "Amélioration du dialogue entre parties prenantes"
+                  ],
+                  "bonne": 2
+                },
+                {
+                  "texte": "Quel procédé rhétorique l’auteur utilise‑t‑il pour souligner la nécessité d’un changement de paradigme ?",
+                  "choix": [
+                    "Une comparaison entre la justice restaurative et le sport d’équipe",
+                    "Une métaphore du « pont » entre victime et auteur",
+                    "Une hyperbole sur le nombre de prisons en France",
+                    "Une anaphore répétant le mot « justice »"
+                  ],
+                  "bonne": 1
+                },
+                {
+                  "texte": "Quel exemple concret est donné dans la tribune pour illustrer le succès de la justice restaurative ?",
+                  "choix": [
+                    "Le programme de médiation scolaire à Lyon",
+                    "Le cercle de parole mis en place dans la ville de Vancouver",
+                    "Le tribunal militaire de Strasbourg",
+                    "Le système de peines alternatives à Marseille"
+                  ],
+                  "bonne": 1
+                },
+                {
+                  "texte": "Selon l’auteur, quel est le principal obstacle à l’implantation de la justice restaurative en France ?",
+                  "choix": [
+                    "Le manque de volontaires parmi les victimes",
+                    "La méfiance des juristes traditionnels envers les pratiques non‑punitives",
+                    "L’insuffisance des infrastructures pénitentiaires",
+                    "Le coût élevé des formations des médiateurs"
+                  ],
+                  "bonne": 1
+                }
+              ],
+              "texte_lecture": "En France, la justice restaurative s’inscrit comme une alternative complémentaire au système pénal traditionnel. Elle vise à réparer le préjudice subi par la victime en rétablissant le dialogue entre les parties, plutôt qu’à se concentrer uniquement sur la sanction du délinquant. Depuis les années 2000, plusieurs dispositifs, tels que les médiations pénales, les conciliations et les cercles de parole, ont été expérimentés dans les tribunaux de proximité et les établissements pénitentiaires. L’objectif est de responsabiliser l’auteur, de reconnaître la souffrance de la victime et de favoriser la réinsertion sociale. Les résultats montrent une réduction du taux de récidive et une meilleure satisfaction des victimes, même si la mise en œuvre reste inégale selon les régions. Le cadre législatif, renforcé par la loi du 23 mars 2019, encourage les magistrats à proposer ces mesures, tout en préservant les garanties du droit pénal. Elle promet une société plus équitable et apaisée globalement."
+            },
+            {
+              "type": "a_batons_rompus",
+              "titre": "À bâtons rompus",
+              "questions": [
+                {
+                  "numero": 1,
+                  "texte": "Quel est le thème du film ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 2,
+                  "texte": "Quel est l’objectif de ce type de processus ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 3,
+                  "texte": "Quelles sont les trois « catégories » de personnes impliquées dans ce processus ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 4,
+                  "texte": "Quelles règles les animateurs doivent-ils respecter ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 5,
+                  "texte": "Deux façons de mettre en place ce processus sont abordées dans la bande-annonce. Lesquelles ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 6,
+                  "texte": "Qu’est-ce qui favorise l’émergence d’une parole authentique ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 7,
+                  "texte": "Qu’est-ce que la bande-annonce suggère des relations entre les personnes impliquées dans le processus ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 8,
+                  "modalite": "À deux !",
+                  "texte": "Cette bande-annonce vous a-t-elle donné envie de voir le film ? Pourquoi ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 9,
+                  "texte": "Quels films, séries ou romans en lien avec le monde judiciaire pourriez-vous recommander et pourquoi ?",
+                  "type": "tache_ouverte"
+                },
+                {
+                  "numero": 10,
+                  "texte": "Comment les médias influencent-ils la perception de la justice dans la société, d’après vous ? Donnez des exemples.",
+                  "type": "tache_ouverte"
+                }
+              ]
+            },
+            {
+              "type": "exercices_livre",
+              "titre": "Exercices officiels du livre",
+              "description": "Les exercices 1 à 15 du manuel (vocabulaire, grammaire, résumé).",
+              "exercices": [
+                {
+                  "id": 1,
+                  "type": "vocabulaire",
+                  "consigne": "Associez les mots aux définitions (Acteurs)."
+                },
+                {
+                  "id": 2,
+                  "type": "vocabulaire",
+                  "consigne": "Complétez les phrases avec les mots des Faits."
+                },
+                {
+                  "id": 3,
+                  "type": "vocabulaire",
+                  "consigne": "Classez les Lieux selon leur fonction."
+                },
+                {
+                  "id": 4,
+                  "type": "vocabulaire",
+                  "consigne": "Reliez la procédure pénale à ses étapes."
+                },
+                {
+                  "id": 5,
+                  "type": "vocabulaire",
+                  "consigne": "Trouvez les intrus dans les listes."
+                },
+                {
+                  "id": 6,
+                  "type": "grammaire",
+                  "consigne": "Transformez à la voix passive."
+                },
+                {
+                  "id": 7,
+                  "type": "grammaire",
+                  "consigne": "Complétez avec 'par' ou 'de'."
+                },
+                {
+                  "id": 8,
+                  "type": "grammaire",
+                  "consigne": "Accordez les participes passés."
+                },
+                {
+                  "id": 9,
+                  "type": "grammaire",
+                  "consigne": "Réécrivez les phrases à la forme impersonnelle."
+                },
+                {
+                  "id": 10,
+                  "type": "production_ecrite",
+                  "consigne": "Rédigez un texte sur l'équithérapie."
+                },
+                {
+                  "id": 11,
+                  "type": "a_batons_rompus",
+                  "consigne": "Tableau intonation, non-verbal, intentions (avec vidéo)."
+                },
+                {
+                  "id": 12,
+                  "type": "resume",
+                  "consigne": "Résumez la tribune en 233 mots."
+                },
+                {
+                  "id": 13,
+                  "type": "resume",
+                  "consigne": "Vérifiez votre résumé (un quart de la tribune)."
+                },
+                {
+                  "id": 14,
+                  "type": "resume",
+                  "consigne": "Comparez avec le résumé d'un camarade."
+                },
+                {
+                  "id": 15,
+                  "type": "resume",
+                  "consigne": "Auto-évaluation du résumé."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
