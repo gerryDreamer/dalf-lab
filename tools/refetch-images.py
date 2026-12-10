@@ -93,7 +93,7 @@ def process_theme(theme_num, json_path, force_words):
     for c in theme.get("parties", {}).get("manuel", {}).get("conteneurs", []):
         sections.extend(c.get("sections", []))
 
-    # Pré-normalisation de la liste des mots ciblés
+    # Pré-normalisation de la liste des mots ciblés (si fournie)
     force_norm = [normalize(w) for w in force_words]
 
     fixed = 0
@@ -103,19 +103,25 @@ def process_theme(theme_num, json_path, force_words):
             if not recto:
                 continue
 
-            # Comparaison normalisée (enlève articles, accents, pluriels)
-            recto_norm = normalize(recto)
-            if recto_norm not in force_norm:
-                continue
+            # Si force_words est vide, on télécharge TOUTES les images manquantes
+            # Sinon, on ne traite que les mots ciblés
+            if force_words:
+                recto_norm = normalize(recto)
+                if recto_norm not in force_norm:
+                    continue
+            else:
+                # En mode "tout télécharger", on ignore les images qui existent déjà
+                current_url = card.get("image_url", "")
+                if current_url and current_url != "images/placeholder.svg" and (ROOT / current_url).exists():
+                    continue
 
-            print(f"\n  🔄 Re-fetch : '{recto}'")
+            print(f"\n  🔄 Traitement : '{recto}'")
 
-            # 1. Cherche la référence dans le dictionnaire
-            #    D'abord avec le mot exact, puis avec le mot normalisé
+            # 1. Cherche la référence dans le dictionnaire (exact, puis normalisé)
             ref = IMAGE_REFS.get(recto.lower(), {})
             if not ref:
                 for key in IMAGE_REFS:
-                    if normalize(key) == recto_norm:
+                    if normalize(key) == normalize(recto):
                         ref = IMAGE_REFS[key]
                         break
 
@@ -125,9 +131,9 @@ def process_theme(theme_num, json_path, force_words):
                 queries.append(ref["en"])
                 if ref.get("context"):
                     queries.append(f"{ref['en']} {ref['context']}")
-            # Fallback : mot sans article
-            queries.append(recto_norm)
-            queries.append(f"{recto_norm} concept")
+            # Fallback : mot sans article, puis mot + concept
+            queries.append(normalize(recto))
+            queries.append(f"{normalize(recto)} concept")
 
             # 3. Teste les requêtes dans l'ordre
             success = False
@@ -146,7 +152,7 @@ def process_theme(theme_num, json_path, force_words):
                 time.sleep(DELAY)
 
             if not success:
-                print(f"     ⚠️  Aucune image trouvée")
+                print(f"     ⚠️  Aucune image trouvée pour '{recto}'")
 
     json_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     return fixed
@@ -156,15 +162,25 @@ if __name__ == "__main__":
         print("❌ Clé API manquante")
         exit(1)
 
-    # Séparer par thème
+    # Séparer par thème pour les re-fetch ciblés
     t1_words = [w for t, w in FORCE_REFETCH if t == 1]
     t2_words = [w for t, w in FORCE_REFETCH if t == 2]
 
     print("=" * 50)
+    
+    # Thème 1 (re-fetch ciblé)
     f1 = process_theme(1, ROOT / "data" / "edito-c1.final-tree.json", t1_words)
-    print(f"\n💾 Thème 1 : {f1} image(s) re-téléchargée(s)")
+    print(f"\n💾 Thème 1 : {f1} image(s) traitée(s)")
 
+    # Thème 2 (re-fetch ciblé)
     f2 = process_theme(2, ROOT / "data" / "theme2.json", t2_words)
-    print(f"💾 Thème 2 : {f2} image(s) re-téléchargée(s)")
+    print(f"\n💾 Thème 2 : {f2} image(s) traitée(s)")
+    
+    # Thème 3 (toutes les images manquantes)
+    f3 = process_theme(3, ROOT / "data" / "theme3.json", [])
+    print(f"\n💾 Thème 3 : {f3} image(s) téléchargée(s)")
 
-    print(f"\n{'='*50}\n✅ Total : {f1 + f2} image(s) corrigée(s)\n{'='*50}")
+    # Résumé final
+    print(f"\n{'='*50}")
+    print(f"✅ Total : {f1 + f2 + f3} image(s) traitée(s)")
+    print(f"{'='*50}")

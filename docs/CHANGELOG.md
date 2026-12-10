@@ -1,3 +1,6 @@
+### Modifié
+- **Thème 3 (Vocabulaire)** : La grosse section "Le changement" a été découpée en 6 sections distinctes (`1. Changer`, `2. Les facteurs...`, `3. Les aspirations`, `4. Les clés...`, `5. Les freins...`, `6. Les leurres & Expressions`) pour correspondre aux catégories du PDF et améliorer l'expérience utilisateur (style Duolingo).
+
 ## [0.8.0] — 2026-12-10 — `feat: Thème 3, moteur QCM Cahier, Stratégies interactives`
 
 ### Ajouté

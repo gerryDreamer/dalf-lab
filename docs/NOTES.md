@@ -1,3 +1,5 @@
+- **Thème 3** : ... (ajouter) Le vocabulaire du cahier est découpé en 6 bulles distinctes, avec les images générées par thème.
+
 # Notes de développement — DALF Lab
 
 ## 📅 Dernière mise à jour : 10/12/2026

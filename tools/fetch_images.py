@@ -149,17 +149,20 @@ def process_theme(theme_num, json_path):
 
 if __name__ == "__main__":
     if not PIXABAY_KEY:
-        print("❌ PIXABAY_API_KEY introuvable dans .env")
-        print("   Ajoute cette ligne dans ton fichier .env :")
-        print("   PIXABAY_API_KEY='ta_cle_pixabay'")
+        print("❌ Définis PIXABAY_API_KEY avant de lancer :")
+        print("   export PIXABAY_API_KEY='ta_cle_pixabay'")
+        print("   python3 tools/fetch-images-v2.py")
         exit(1)
 
-    print(f"🔑 Clé API chargée : {PIXABAY_KEY[:8]}...{PIXABAY_KEY[-4:]}")
-    
     total_fixed = 0
+    # Thème 1
     f1, _ = process_theme(1, ROOT / "data" / "edito-c1.final-tree.json")
     total_fixed += f1
+    # Thème 2
     f2, _ = process_theme(2, ROOT / "data" / "theme2.json")
     total_fixed += f2
+    # Thème 3 (AJOUT)
+    f3, _ = process_theme(3, ROOT / "data" / "theme3.json")
+    total_fixed += f3
 
     print(f"\n{'='*50}\n✅ {total_fixed} image(s) re-générée(s)\n{'='*50}")
