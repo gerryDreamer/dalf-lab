@@ -19,6 +19,38 @@ window.escapeHtml = function(text) {
   return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
 };
 
+// --- SYNCHRONISATION LOCALE (SIMULATION CLOUD) ---
+async function checkUserData() {
+  try {
+    // Vérifie si le fichier de progression utilisateur existe
+    const r = await fetch("user_data/progression.json");
+    if (r.ok) {
+      const data = await r.json();
+      console.log("☁️ Progression trouvée sur le 'cloud' :", data);
+      // On pourrait charger les XP/completed depuis ce fichier
+    }
+    else {
+     console.log("ℹ️ Pas de progression cloud, on repart de zéro.");
+    }
+  } catch (e) {
+    console.log("ℹ️ Pas de progression cloud, on repart de zéro.");
+  }
+}
+
+// Appelle cette fonction au démarrage (juste après loadData())
+//checkUserData();
+
+// Sauvegarde automatique toutes les 10 minutes
+setInterval(() => {
+  if (CURRENT_USER) {
+    console.log("⏰ Sauvegarde automatique (10 min)");
+    // Ici, on appellerait l'API Google Drive (ou un endpoint local)
+    // Pour l'instant, on sauvegarde dans localStorage
+    localStorage.setItem("xp", STATE.xp);
+    localStorage.setItem("completed", JSON.stringify(STATE.completed));
+  }
+}, 10 * 60 * 1000); // 10 minutes
+
 // Chargement initial
 async function loadData() {
   app.innerHTML = '<p style="text-align:center; padding:40px; color:var(--mu)">Chargement des thèmes...</p>';
@@ -1208,3 +1240,7 @@ window.checkAnswerCahier = function() {
 //window.currentLesson = () => currentLesson;  // ou window._getLesson = () => currentLesson
 // Démarrage de l'application
 loadData();
+
+// Appelle cette fonction au démarrage (juste après loadData())
+checkUserData();
+

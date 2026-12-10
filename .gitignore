@@ -48,3 +48,4 @@ audios/*.mp3
 *.bak*
 *.json.bak*
 .env
+user_data/
