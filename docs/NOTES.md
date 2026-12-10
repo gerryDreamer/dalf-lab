@@ -1,3 +1,69 @@
+# Notes de développement — DALF Lab
+
+## 📅 Dernière mise à jour : 10/12/2026
+
+## 🎯 État actuel du projet
+
+### ✅ Ce qui fonctionne (Thèmes 1, 2, 3)
+- **Thème 1** : 3 conteneurs, 6 sections vocab, grammaire, compréhensions, exercices. Images par thème.
+- **Thème 2** : Compréhensions, productions, flashcards (images générées).
+- **Thème 3** : "Osé, le changement !" — **100% interactif**.
+  - Manuel A (texte de Christophe André) : 9 questions + production orale (10 questions) + production écrite.
+  - Manuel B (CO sur le changement de métier) : 8 questions + productions.
+  - Manuel C (CO sur l'accompagnement) : 4 questions + production.
+  - Cahier : vocabulaire (100+ flashcards), grammaire (tout), CO (ponctuation), 22 exercices.
+  - **Stratégies DALF** : Exercice Type 1 (audio 11 + 11 questions) et Type 2 (audio 12 + 4 questions).
+
+### 🚧 En cours / À faire
+- Thème 4 à 12 : à générer avec la méthode "From Scratch" (prompt fourni).
+- Images du Thème 3 : à télécharger avec `fetch-images-v2.py` (dictionnaire à compléter).
+- Améliorer le rendu des flashcards (design).
+- Migration backend Rust (long terme).
+
+## 🛠️ Décisions techniques récentes
+- **Structure JSON standardisée** : chaque section a un `type`, un `titre`, et éventuellement `questions` ou `flashcards`.
+- **Moteur QCM unifié** : `renderQuestionCahier` (pour le cahier) et `renderQuestion` (pour le manuel) partagent la même logique.
+- **Mémorisation de section** : `window.currentExercicesCahierSection` pour les boutons de retour.
+- **Image par thème** : `images/theme-N/` avec dictionnaire bilingue pour éviter les faux-amis.
+
+## 🐛 Bugs connus (résolus)
+- ✅ Page blanche dans le Thème 3 (fonction `renderQuestionCahier` coupée).
+- ✅ Boutons "Quitter" qui ne marchaient pas dans les exercices du cahier.
+- ✅ Alertes JS en fin d'exercice.
+
+## [0.7.0] — 2026-12-10 — `feat: Nettoyage IA, images bilingues, refonte du JSON Thème 1 & 2`
+
+### Ajouté
+- **Dictionnaire bilingue d'images** (`tools/image_references.py`) : 117 entrées (français → anglais + contexte) pour éviter les faux-amis (ex: "avocat" ≠ 🥑). Utilisé par `tools/fetch-images-v2.py` et `tools/refetch-images.py`.
+- **Architecture d'images par thème** : les images sont maintenant dans `images/theme-1/`, `images/theme-2/`, etc.
+- **Scripts de maintenance** : `tools/move-images.py` (déplacement), `tools/cleanup-images.py` (nettoyage), `tools/refetch-images.py` (re-téléchargement ciblé).
+- **Champs de traçabilité IA** dans le JSON : `"origine": "pdf"` vs `"origine": "genere"`, et `"source_pdf": false` pour les exercices inventés.
+- **Moteur `renderExercicesCahier`** : gère l'affichage des 15 exercices du cahier et des exercices générés.
+- **Affichage des rôles** dans `renderProductionOrale` pour les jeux de rôle.
+- **Nettoyage complet du JSON Thème 1** via audit IA + PDF (fidélité restaurée, questions manquantes récupérées, textes bruités nettoyés).
+
+### Modifié
+- **`app.js`** : 
+  - Routeur `startLesson` robuste (normalisation des types avec/sans accents, gestion de `comprehension_audiovisuelle`, `exercices_cahier`, `exercices_generes`, `a_batons_rompus`).
+  - `renderProductionOrale` et `renderProductionEcrite` gèrent plusieurs champs (`consigne`, `texte`, `questions`).
+  - Ajout de `renderExercicesCahier`.
+- **`data/edito-c1.final-tree.json`** : structure hybride (compatible `app.js` + fidèle au PDF).
+
+### Corrigé
+- **Bugs d'affichage** : flashcards, texte de compréhension écrite, lecteur audio.
+- **Erreur 403 Pixabay** : ajout du `User-Agent` dans les requêtes.
+- **Faux-amis d'images** : "avocat" (fruit → professionnel), "juge" (arbre → magistrat), "vol" (avion → larcin), "cellule" (biologie → prison).
+- **Crash `typeNormalized is not defined`** dans `startLesson`.
+
+## 🚧 En cours : Raffinement du Thème 2
+
+La prochaine session sera dédiée au **raffinement du Thème 2** :
+- Audit PDF vs JSON (comme pour le Thème 1).
+- Vérification des audios (pistes 03, 04, 05, 06, 07).
+- Images manquantes (11 mots abstraits).
+- Corrigés IA à valider avec l'audio.
+- UI/UX (texte tribune, lecteurs audio).
+
 ## ✅ État des Thèmes
 
 ### Thème 1 — Justice, quelles alternatives ?

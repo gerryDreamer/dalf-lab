@@ -1,3 +1,59 @@
+## [0.8.0] — 2026-12-10 — `feat: Thème 3, moteur QCM Cahier, Stratégies interactives`
+
+### Ajouté
+- **Thème 3 ("Osé, le changement !")** : génération complète du JSON à partir du PDF (From Scratch) avec l'IA, fidèle au contenu original.
+  - 3 conteneurs (A, B, C) avec compréhension écrite/orale et productions.
+  - 100+ flashcards (Changer, Facteurs, Aspirations, Clés, Freins, Leurres, Expressions).
+  - Leçon de grammaire sur "tout" avec exercices QCM.
+  - 22 exercices du cahier (dont les stratégies DALF).
+- **Moteur interactif pour les exercices du cahier** (`renderExercicesCahier`, `renderQuestionCahier`, `checkAnswerCahier`) :
+  - Affiche les QCM avec boutons cliquables.
+  - Affiche les questions ouvertes avec zone de texte.
+  - Gère le lecteur audio pour les exercices de compréhension orale.
+  - Écran de fin avec score (sans alerte JS).
+- **Section "DALF C1 – Stratégies : Compréhension de l'oral"** :
+  - Exercice "Stratégies" (texte d'introduction).
+  - Exercice "Type 1" (11 questions + audio piste 11).
+  - Exercice "Type 2" (4 questions + audio piste 12).
+- **Mémorisation de la section** (`window.currentExercicesCahierSection`) pour que les boutons "Quitter" et "Retour" fonctionnent correctement.
+
+### Modifié
+- **`app.js`** :
+  - `loadData()` charge maintenant le Thème 3.
+  - `startLesson()` gère les types `exercices_cahier` et `exercices_generes`.
+  - `renderProductionOrale` et `renderProductionEcrite` gèrent les champs multiples (`consigne`, `texte`, `questions`, `sous_questions`, `roles`).
+  - `renderExercicesCahier` affiche la liste des exercices et permet de les lancer individuellement.
+- **`data/theme3.json`** : nouvelle structure interactive pour la section Stratégies.
+
+### Corrigé
+- **Bug de la page blanche** dans `renderQuestionCahier` (fonction coupée, il manquait la fin).
+- **Boutons "Quitter" et "Retour"** dans les exercices du cahier (utilisent maintenant une variable de section mémorisée).
+- **Alertes JS intempestives** en fin d'exercice (remplacées par un écran de score).
+
+## [0.7.0] — 2026-12-10 — `feat: Nettoyage IA, images bilingues, refonte du JSON Thème 1 & 2`
+
+### Ajouté
+- **Dictionnaire bilingue d'images** (`tools/image_references.py`) : 117 entrées (français → anglais + contexte) pour éviter les faux-amis (ex: "avocat" ≠ 🥑). Utilisé par `tools/fetch-images-v2.py` et `tools/refetch-images.py`.
+- **Architecture d'images par thème** : les images sont maintenant dans `images/theme-1/`, `images/theme-2/`, etc.
+- **Scripts de maintenance** : `tools/move-images.py` (déplacement), `tools/cleanup-images.py` (nettoyage), `tools/refetch-images.py` (re-téléchargement ciblé).
+- **Champs de traçabilité IA** dans le JSON : `"origine": "pdf"` vs `"origine": "genere"`, et `"source_pdf": false` pour les exercices inventés.
+- **Moteur `renderExercicesCahier`** : gère l'affichage des 15 exercices du cahier et des exercices générés.
+- **Affichage des rôles** dans `renderProductionOrale` pour les jeux de rôle.
+- **Nettoyage complet du JSON Thème 1** via audit IA + PDF (fidélité restaurée, questions manquantes récupérées, textes bruités nettoyés).
+
+### Modifié
+- **`app.js`** : 
+  - Routeur `startLesson` robuste (normalisation des types avec/sans accents, gestion de `comprehension_audiovisuelle`, `exercices_cahier`, `exercices_generes`, `a_batons_rompus`).
+  - `renderProductionOrale` et `renderProductionEcrite` gèrent plusieurs champs (`consigne`, `texte`, `questions`).
+  - Ajout de `renderExercicesCahier`.
+- **`data/edito-c1.final-tree.json`** : structure hybride (compatible `app.js` + fidèle au PDF).
+
+### Corrigé
+- **Bugs d'affichage** : flashcards, texte de compréhension écrite, lecteur audio.
+- **Erreur 403 Pixabay** : ajout du `User-Agent` dans les requêtes.
+- **Faux-amis d'images** : "avocat" (fruit → professionnel), "juge" (arbre → magistrat), "vol" (avion → larcin), "cellule" (biologie → prison).
+- **Crash `typeNormalized is not defined`** dans `startLesson`.
+
 ## [0.7.1] — 2026-12-06 — `feat(theme2): Thème 2 complet`
 
 ### Ajouté

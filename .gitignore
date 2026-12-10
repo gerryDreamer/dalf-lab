@@ -47,3 +47,4 @@ audios/*.mp3
 # Backups
 *.bak*
 *.json.bak*
+.env
