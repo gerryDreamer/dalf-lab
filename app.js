@@ -51,11 +51,16 @@ if (r3.ok) {
   if (data3.theme) themes3 = [data3];
   else if (data3.themes) themes3 = data3.themes;
 }
-    
-    // Fusion en mémoire
-    DATA = {
-      themes: [...data1.themes, ...themes2, ...themes3]
-    };
+
+const r4 = await fetch("data/theme4.json");
+let themes4 = [];
+if (r4.ok) {
+  const data4 = await r4.json();
+  if (data4.theme) themes4 = [data4];
+  else if (data4.themes) themes4 = data4.themes;
+}
+    // Fusion en mémoire (UNE SEULE FOIS, avec tous les thèmes)   
+DATA = { themes: [...data1.themes, ...themes2, ...themes3, ...themes4] };
     
     console.log(`✅ ${DATA.themes.length} thème(s) chargé(s)`);
     DATA.themes.forEach(t => console.log(`   - Thème ${t.theme} : ${t.titre}`));
@@ -472,6 +477,31 @@ if (typeNormalized === "a_batons_rompus" && (!section.questions || section.quest
   return;
 }
 
+// --- CAS 8 : Sections textuelles (information, strategies, mediation) ---
+if (typeNormalized === "information" || typeNormalized === "strategies" || typeNormalized === "mediation") {
+  let html = `<div class="player-screen">
+    <div class="progress-bar"><i style="width:100%"></i></div>
+    <button class="sec" onclick="window.showTheme(window.currentThemeId)" style="margin-bottom:20px;">✕ Quitter</button>
+    <h2>📖 ${window.escapeHtml(section.titre || "")}</h2>
+    <div style="background:var(--cd); padding:20px; border-radius:10px; margin-top:20px; line-height:1.7; white-space:pre-wrap;">
+      ${section.texte ? `<p>${window.escapeHtml(section.texte)}</p>` : ""}
+      ${section.objectif ? `<p><b>Objectif :</b> ${window.escapeHtml(section.objectif)}</p>` : ""}
+      ${section.situation ? `<p><b>Situation :</b> ${window.escapeHtml(section.situation)}</p>` : ""}
+      ${section.objectifs ? `<p><b>Objectifs :</b></p><ul>${section.objectifs.map(o => `<li>${window.escapeHtml(o)}</li>`).join('')}</ul>` : ""}
+      ${section.exercices ? section.exercices.map(ex => `
+        <div style="margin-top:15px; border-top:1px solid var(--ln); padding-top:10px;">
+          <b>${window.escapeHtml(ex.titre || "Exercice")}</b>
+          <p>${window.escapeHtml(ex.consigne || "")}</p>
+          ${ex.expressions ? `<ul>${ex.expressions.map(e => `<li>${window.escapeHtml(e)}</li>`).join('')}</ul>` : ""}
+        </div>
+      `).join('') : ""}
+    </div>
+    <button class="btn-primary" style="margin-top:30px;" onclick="window.completeLesson()">Terminer</button>
+  </div>`;
+  app.innerHTML = html;
+  return;
+}
+
   validQuestions = (section.questions || []).filter(q => 
     q.texte && q.texte.trim() !== "" && q.texte.toLowerCase() !== "undefined"
   );
@@ -691,20 +721,26 @@ window.renderGrammaire = function() {
 
   let contenu = "";
 
+  // ÉTAPE 1 : ÉCHAUFFEMENT
   if (etape === "echauffement") {
     const e = g.echauffement;
     let texte = typeof e === "string" ? e : (e?.consigne || e?.texte || "");
+    // Amélioration : on ajoute des retours à la ligne pour aérer
+    texte = texte.replace(/\n/g, '<br>');
     contenu = `<h2>🔥 Échauffement</h2><p>Notion : <b>${window.escapeHtml(g.notion || "")}</b></p>
-      ${texte ? `<div style="background:var(--cd); padding:15px; border-radius:10px; border:1px solid var(--ln);">${window.escapeHtml(texte)}</div>` : ""}`;
+      ${texte ? `<div style="background:var(--cd); padding:15px; border-radius:10px; border:1px solid var(--ln); line-height:1.8;">${texte}</div>` : ""}`;
   }
 
+  // ÉTAPE 2 : FONCTIONNEMENT
   if (etape === "fonctionnement") {
     const f = g.fonctionnement;
     let texte = typeof f === "string" ? f : (f?.regle || f?.texte || "");
+    texte = texte.replace(/\n/g, '<br>');
     contenu = `<h2>📝 Règle de grammaire</h2><p>Notion : <b>${window.escapeHtml(g.notion || "")}</b></p>
-      ${texte ? `<div style="background:var(--ac-light); padding:15px; border-radius:10px; border-left:4px solid var(--ac);">${window.escapeHtml(texte)}</div>` : ""}`;
+      ${texte ? `<div style="background:var(--ac-light); padding:15px; border-radius:10px; border-left:4px solid var(--ac); line-height:1.8;">${texte}</div>` : ""}`;
   }
 
+  // ÉTAPE 3 : ENTRAÎNEMENT (ou Production orale s'il n'y a pas de QCM)
   if (etape === "entrainement") {
     if (g.exercices_qcm && g.exercices_qcm.length > 0) {
       validQuestions = g.exercices_qcm;
@@ -714,7 +750,12 @@ window.renderGrammaire = function() {
       validQuestions = g.questions;
       currentQuestionIndex = 0; currentScore = 0; window.renderQuestion(); return;
     }
-    contenu = `<h2>🎯 Entraînement</h2><p style="color:var(--mu);">Exercices à venir.</p>`;
+    // S'il n'y a pas de QCM, on affiche la production orale (si elle existe) ou un message
+    if (g.production_orale) {
+      contenu = `<h2>🎯 Entraînement</h2><p>${window.escapeHtml(g.production_orale)}</p>`;
+    } else {
+      contenu = `<h2>🎯 Entraînement</h2><p style="color:var(--mu);">Exercices à venir.</p>`;
+    }
   }
 
   let btnLabel = etape === "entrainement" ? "Terminer" : "Suivant";
