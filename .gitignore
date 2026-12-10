@@ -97,3 +97,9 @@ IA/
 # - "data/theme*.json" ignore TOUS les fichiers themeN.json du dossier data.
 # - Attention : le code source (app.js, index.html, etc.) et les JSON
 #   de structure (data/edito-c1.final-tree.json) restent versionnés.
+
+
+# Exceptions : ne pas ignorer les icônes PWA
+!icon-192.png
+!icon-512.png
+!manifest.json
