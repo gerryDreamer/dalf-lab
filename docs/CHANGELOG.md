@@ -1,3 +1,34 @@
+## [0.9.0] — 2026-12-10 — `feat: Thème 4 complet + images générées + dépôt GitHub propre`
+
+### Ajouté
+- **Thème 4 ("Souffler le chaud et le froid")** : génération complète du JSON à partir du PDF, avec 6 conteneurs (A à F) et 8 catégories de vocabulaire.
+  - Conteneurs : A (eau), B (chaleur), C (chauffage), D (Kumulus), E (Tahiti), F (AMAP).
+  - Vocabulaire : La chaleur, L'eau, L'habitat, Les énergies, Le textile, Les causes et conséquences, Les solutions, Expressions.
+  - Grammaire sur "si" (les différentes valeurs).
+  - Sections spéciales : Stratégies (Débattre) et Atelier médiation.
+- **Moteur pour les sections textuelles** (`information`, `strategies`, `mediation`) : affichage du texte, des objectifs, des consignes et des expressions.
+- **Dictionnaire bilingue d'images** enrichi (`tools/image_references.py`) : 310 entrées (ajout des mots du Thème 4).
+- **Images du Thème 4** : ~70 images générées via Pixabay (sur 77 flashcards).
+- **Correspondance partielle** dans `build_queries` : le script nettoie les `recto` (enlève les parenthèses, genres, etc.) pour trouver la traduction même si le mot est écrit avec des précisions.
+- **Fichier `.gitignore` propre** : ignore les images, audios, vidéos, PDF, ZIP, `user_data/` et secrets.
+- **Archive ZIP** (`dalf-lab_backup.zip`, 227 Mo) pour le transfert complet de l'application.
+
+### Modifié
+- **`app.js`** : 
+  - `loadData()` charge le Thème 4.
+  - Ajout du CAS 8 dans `startLesson` pour les types `information`, `strategies`, `mediation`.
+  - `renderProductionOrale` gère les sous-questions et les rôles.
+- **`tools/fetch_images.py`** : ajout de la correspondance partielle pour les mots avec parenthèses.
+
+### Corrigé
+- **Suppression des images/audios/ZIP de l'historique Git** via `git filter-repo` (`.git` passé de 145 Mo à 856 Ko).
+- **Remote `origin` restauré** après le nettoyage de l'historique.
+- **Vidéo YouTube** (Tahiti) : format `/embed/` pour éviter le blocage.
+- **Question 4 du Manuel F** : fusion des doublons en une seule question avec sous-questions (a, b, c).
+
+### Nettoyage
+- **Dépôt GitHub** : les médias sont désormais ignorés (`.gitignore`), le ZIP est hébergé dans les Releases.
+
 ### Modifié
 - **Thème 3 (Vocabulaire)** : La grosse section "Le changement" a été découpée en 6 sections distinctes (`1. Changer`, `2. Les facteurs...`, `3. Les aspirations`, `4. Les clés...`, `5. Les freins...`, `6. Les leurres & Expressions`) pour correspondre aux catégories du PDF et améliorer l'expérience utilisateur (style Duolingo).
 

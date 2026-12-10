@@ -245,5 +245,112 @@ IMAGE_REFS = {
     "prendre ses cliques et ses claques": {"en": "pack up and leave", "context": "expression"},
     "se mettre au vert": {"en": "go to the countryside", "context": "expression"},
     "tourner la page": {"en": "turn the page", "context": "expression"},
-}
+
+    # ============ THÈME 4 : ENVIRONNEMENT ============
+    # --- La chaleur ---
+    "le cagnard": {"en": "scorching sun heat", "context": "hot weather"},
+    "l'étuve": {"en": "steamy sauna heat", "context": "hot weather"},
+    "la fournaise": {"en": "furnace extreme heat", "context": "hot weather"},
+    "la chaleur accablante": {"en": "oppressive heat", "context": "hot weather"},
+    "la déshydratation": {"en": "dehydration", "context": "health heat"},
+    "le mercure grimpe": {"en": "thermometer rising heat", "context": "hot weather"},
+    "le pic de chaleur": {"en": "heat peak", "context": "hot weather"},
+    "la vague de chaleur": {"en": "heatwave", "context": "hot weather"},
+    "le stress thermique": {"en": "heat stress", "context": "hot weather"},
+
+    # --- L'eau ---
+    "l'aridité des sols": {"en": "arid dry soil", "context": "drought"},
+    "l'arrosage": {"en": "watering irrigation", "context": "agriculture"},
+    "l'aspersion": {"en": "sprinkler irrigation", "context": "agriculture"},
+    "le goutte à goutte": {"en": "drip irrigation", "context": "agriculture"},
+    "le déficit pluviométrique": {"en": "rainfall deficit", "context": "drought"},
+    "une denrée rare": {"en": "rare resource", "context": "water scarcity"},
+    "l'eau douce": {"en": "fresh water", "context": "water"},
+    "l'eau potable": {"en": "drinking water", "context": "water"},
+    "l'eau de mer": {"en": "sea water", "context": "water"},
+    "l'empreinte eau": {"en": "water footprint", "context": "water"},
+    "l'évaporation": {"en": "evaporation", "context": "water cycle"},
+    "l'infiltration": {"en": "water infiltration", "context": "water cycle"},
+    "l'irrigation": {"en": "irrigation", "context": "agriculture"},
+    "la nappe phréatique": {"en": "groundwater aquifer", "context": "water"},
+    "la pénurie d'eau": {"en": "water shortage", "context": "drought"},
+    "pomper de l'eau": {"en": "water pump", "context": "water"},
+    "le ruissellement": {"en": "water runoff", "context": "water cycle"},
+    "la sécheresse": {"en": "drought", "context": "climate"},
+    "un sol imperméabilisé": {"en": "impermeable soil", "context": "urban"},
+    "le stress hydrique": {"en": "water stress", "context": "drought"},
+
+    # --- L'habitat ---
+    "le double vitrage": {"en": "double glazing window", "context": "housing"},
+    "l'îlot de chaleur": {"en": "urban heat island", "context": "city"},
+    "les isolants thermiques": {"en": "thermal insulation", "context": "housing"},
+    "isoler son logement": {"en": "home insulation", "context": "housing"},
+    "les combles": {"en": "attic roof", "context": "housing"},
+    "la laine de verre": {"en": "glass wool insulation", "context": "housing"},
+    "la laine de roche": {"en": "rock wool insulation", "context": "housing"},
+    "la passoire": {"en": "colander", "context": "kitchen"},
+    "la bouilloire thermique": {"en": "thermos kettle", "context": "kitchen"},
+    "la pompe à chaleur": {"en": "heat pump", "context": "housing"},
+    "la végétalisation": {"en": "urban greening", "context": "city"},
+
+    # --- Les énergies ---
+    "la centrale hydraulique": {"en": "hydroelectric plant", "context": "energy"},
+    "la centrale nucléaire": {"en": "nuclear plant", "context": "energy"},
+    "la décarbonation": {"en": "decarbonization", "context": "energy"},
+    "l'énergie fossile": {"en": "fossil energy", "context": "energy"},
+    "l'énergie renouvelable": {"en": "renewable energy", "context": "energy"},
+    "la géothermie": {"en": "geothermal energy", "context": "energy"},
+    "le mix énergétique": {"en": "energy mix", "context": "energy"},
+    "le solaire photovoltaïque": {"en": "solar photovoltaic", "context": "energy"},
+    "le bois": {"en": "wood fuel", "context": "energy"},
+    "le charbon": {"en": "coal", "context": "energy"},
+    "le gaz": {"en": "gas", "context": "energy"},
+    "l'hydrogène": {"en": "hydrogen", "context": "energy"},
+    "le pétrole": {"en": "oil petroleum", "context": "energy"},
+
+    # --- Le textile ---
+    "le chanvre": {"en": "hemp plant", "context": "textile"},
+    "le coton": {"en": "cotton plant", "context": "textile"},
+    "la laine": {"en": "wool sheep", "context": "textile"},
+    "le lin": {"en": "flax linen", "context": "textile"},
+    "le col roulé": {"en": "turtleneck sweater", "context": "clothing"},
+    "la laine polaire": {"en": "fleece jacket", "context": "clothing"},
+    "les fibres écologiques": {"en": "ecological fibers", "context": "textile"},
+    "les matières synthétiques": {"en": "synthetic fabrics", "context": "textile"},
+    "le vêtement molletonné": {"en": "padded jacket", "context": "clothing"},
+
+    # --- Les causes et conséquences ---
+    "la conséquence dévastatrice": {"en": "devastating consequence", "context": "climate"},
+    "le dégât irréversible": {"en": "irreversible damage", "context": "climate"},
+    "se dégrader": {"en": "degrade worsen", "context": "environment"},
+    "s'intensifier": {"en": "intensify", "context": "environment"},
+    "s'accentuer": {"en": "accentuate worsen", "context": "environment"},
+    "entraîner": {"en": "cause lead to", "context": "environment"},
+    "le facteur d'explication": {"en": "explanatory factor", "context": "environment"},
+    "franchir un palier": {"en": "cross threshold", "context": "environment"},
+    "l'impact négatif": {"en": "negative impact", "context": "environment"},
+
+    # --- Les solutions ---
+    "déployer des solutions": {"en": "deploy solutions", "context": "environment"},
+    "l'écogeste": {"en": "eco gesture", "context": "environment"},
+    "l'incitation à la sobriété": {"en": "sobriety incentive", "context": "environment"},
+    "le levier d'action": {"en": "action lever", "context": "environment"},
+    "la stratégie adaptative": {"en": "adaptation strategy", "context": "environment"},
+    "optimiser les ressources": {"en": "optimize resources", "context": "environment"},
+    "le dispositif": {"en": "device system", "context": "environment"},
+    "la restriction": {"en": "restriction", "context": "environment"},
+    "la rationalisation": {"en": "rationalization", "context": "environment"},
+
+    # --- Expressions ---
+    "c'est de la poudre aux yeux": {"en": "smoke and mirrors", "context": "expression"},
+    "changer de cap": {"en": "change course", "context": "expression"},
+    "crever de chaud": {"en": "extremely hot", "context": "expression"},
+    "être dans une impasse": {"en": "dead end", "context": "expression"},
+    "être touché de plein fouet": {"en": "hit hard", "context": "expression"},
+    "miser sur la technologie": {"en": "bet on technology", "context": "expression"},
+    "la partie immergée de l'iceberg": {"en": "tip of the iceberg", "context": "expression"},
+    "un soleil de plomb": {"en": "blazing sun", "context": "expression"},
+    "tirer la sonnette d'alarme": {"en": "sound the alarm", "context": "expression"},
+    
+       }
 

@@ -1,3 +1,50 @@
+# Notes de développement — DALF Lab
+
+## 📅 Dernière mise à jour : 10/12/2026
+
+## 🎯 État actuel du projet
+
+### ✅ Ce qui fonctionne (Thèmes 1, 2, 3, 4)
+- **Thème 1 (Justice)** : 3 conteneurs, 6 sections vocab, grammaire, compréhensions, exercices. Images par thème.
+- **Thème 2 (Démocratie)** : Compréhensions, productions, flashcards (images générées).
+- **Thème 3 (Changement)** : Manuel A/B/C, 6 bulles de vocabulaire, grammaire sur "tout", exercices interactifs.
+- **Thème 4 (Environnement)** : 6 conteneurs (A-F), 8 bulles de vocabulaire, grammaire sur "si", sections Stratégies et Médiation.
+
+### 📁 Fichiers clés
+- `data/edito-c1.final-tree.json` : Thème 1.
+- `data/theme2.json` : Thème 2.
+- `data/theme3.json` : Thème 3.
+- `data/theme4.json` : Thème 4.
+- `app.js` : UI et moteurs de leçons (QCM, flashcards, grammaire, productions, exercices).
+- `images/theme-N/` : Images par thème (générées via Pixabay).
+- `audios/` : Fichiers audio (pistes 01 à 44).
+
+### 🚧 En cours / À faire
+- **Thème 5 à 12** : à générer avec la méthode "From Scratch" (prompt fourni).
+- **Synchronisation Google Drive** : préparée (dossier `user_data/`, fonction `checkUserData`), mais pas encore connectée à l'API Google.
+- **Archive ZIP** : à uploader dans une Release GitHub.
+- **Icônes PWA** : à restaurer (elles ont été supprimées par erreur par le `.gitignore`).
+- **Migration backend Rust** (long terme).
+
+## 🛠️ Décisions techniques récentes
+- **Structure JSON standardisée** : chaque section a un `type`, un `titre`, et éventuellement `questions`, `flashcards` ou `exercices`.
+- **Moteurs unifiés** : `renderQuestion` (manuel), `renderQuestionCahier` (cahier), `renderExercicesCahier` (exercices).
+- **Correspondance partielle** : le script `fetch_images.py` nettoie les `recto` pour trouver la traduction.
+- **Images par thème** : `images/theme-N/` avec dictionnaire bilingue pour éviter les faux-amis.
+
+## 🐛 Bugs connus (résolus)
+- ✅ Page blanche dans le Thème 3 (fonction `renderQuestionCahier` coupée).
+- ✅ Boutons "Quitter" qui ne marchaient pas dans les exercices du cahier.
+- ✅ Doublons de la Question 4 dans le Thème 4.
+- ✅ Vidéo YouTube bloquée (format `/embed/`).
+- ✅ Dépôt GitHub surchargé (nettoyé via `git filter-repo`).
+
+## 🗺️ Prochains thèmes (dans l'ordre)
+1. Thème 5 : ...
+2. Thème 6 : ...
+...
+12. Thème 12 : ...
+
 - **Thème 3** : ... (ajouter) Le vocabulaire du cahier est découpé en 6 bulles distinctes, avec les images générées par thème.
 
 # Notes de développement — DALF Lab
