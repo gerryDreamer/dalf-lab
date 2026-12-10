@@ -1,51 +1,99 @@
-# Contenus protégés : ne jamais publier les manuels ni les médias
+# ==========================================
+# 1. MÉDIAS ET CONTENUS PROTÉGÉS
+# ==========================================
+# (Ne jamais versionner : trop lourds ou droits d'auteur)
+images/
+audios/
+videos/
+media/
 manuels/
 audio/
 video/
-*.pdf
+assets/medias/
+
+# Fichiers médias (même hors des dossiers)
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.svg
 *.mp3
-*.mp4
 *.wav
-# Secrets
+*.ogg
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.pdf
+
+# ==========================================
+# 2. ARCHIVES ET FICHIERS ZIP
+# ==========================================
+*.zip
+*.tar.gz
+*.7z
+
+# ==========================================
+# 3. DONNÉES GÉNÉRÉES / PERSONNELLES
+# ==========================================
+data/theme*.json
+data/*.bak
+data/*.BACKUP.json
+data/*_clean.json
+user_data/
+
+# ==========================================
+# 4. ENVIRONNEMENT ET SECRETS
+# ==========================================
 .env
+.env.local
 *.key
-# Système
+
+# ==========================================
+# 5. DÉPENDANCES ET SYSTÈME
+# ==========================================
 node_modules/
 .DS_Store
-oldapp.js
-oldindex.html
-*.cassé
-*.casse
-old.sw.js
-python-server.txt
-tools/extract.v1.py.bak
-tools/extract.v2.py.bak
-text-editor.txt
-text-edito.txt
-text-edito.txt
-old-text-edito.txt
+Thumbs.db
 __pycache__/
 *.pyc
 tools/__pycache__/
+
+# ==========================================
+# 6. FICHIERS TEMPORAIRES / ARCHIVÉS
+# ==========================================
+*~
+*.bak*
+*.json.bak*
+*.cassé
+*.casse
+oldapp.js
+oldindex.html
+old.sw.js
 edito.html
 oldREADME.md
-# Outils archivés / temporaires
+python-server.txt
+text-editor.txt
+text-edito.txt
+old-text-edito.txt
+
+# ==========================================
+# 7. OUTILS ARCHIVÉS / TEMPORAIRES
+# ==========================================
 tools/debug-theme.py
 tools/poc.mjs
 tools/test-layout.py
 tools/out/
 docs/*.old
 docs/parser.txt
-IA/gemini
 IA/
-audios/*.mp3
-#images/*.jpg
-#images/*.png
-#images/*.jpeg
-*~
 
-# Backups
-*.bak*
-*.json.bak*
-.env
-user_data/
+# ==========================================
+# 8. NOTES SUR CE FICHIER
+# ==========================================
+# - Les lignes avec "#" au début sont des commentaires.
+# - "images/" ignore tout le dossier images.
+# - "data/theme*.json" ignore TOUS les fichiers themeN.json du dossier data.
+# - Attention : le code source (app.js, index.html, etc.) et les JSON
+#   de structure (data/edito-c1.final-tree.json) restent versionnés.
